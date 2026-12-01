@@ -109,15 +109,17 @@ export function generateLiveAemSnippet({
   <style>
     #${uid} { font-family: Inter, Arial, sans-serif; color: #1E293B; }
     #${uid} h3, #${uid} .kpmg-chart-title { font-size: 16px; margin: 0 0 10px 0; color: #666666; font-weight: 600; line-height: 1.35; }
+    #${uid} h3.kpmg-page-title, #${uid} .kpmg-page-title { font-size: 20px; margin: 0 0 18px 0; color: #333333; font-weight: 600; line-height: 1.35; }
     #${uid} .overview-dashboard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 28px 24px; padding: 12px 0; }
+    #${uid} .kpmg-dual-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 40px 30px; align-items: start; }
     #${uid} .overview-chart-card { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 10px; padding: 20px 18px; box-sizing: border-box; }
     @media (max-width: 900px) {
-      #${uid} .overview-dashboard-grid { gap: 20px; }
+      #${uid} .overview-dashboard-grid, #${uid} .kpmg-dual-grid { gap: 20px; }
       #${uid} .overview-chart-card { padding: 16px 14px; }
     }
     @media (max-width: 600px) {
       #${uid} { padding: 8px 4px; }
-      #${uid} .overview-dashboard-grid { grid-template-columns: 1fr; gap: 16px; padding: 6px 0; }
+      #${uid} .overview-dashboard-grid, #${uid} .kpmg-dual-grid { grid-template-columns: 1fr; gap: 16px; padding: 6px 0; }
       #${uid} .overview-chart-card { padding: 14px 10px; }
     }
     #${uid} .atlas-table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 4px 0; line-height: 21px; }
@@ -175,6 +177,16 @@ export function generateLiveAemSnippet({
       var d = new Date(iso);
       var q = Math.floor(d.getMonth() / 3) + 1;
       return "Q" + q + " " + d.getFullYear();
+    }
+    function fmtDateStr(iso) {
+      var fallback = lang === "DE" ? "30.09.2026" : "30/09/2026";
+      if (!iso) return fallback;
+      var parts = String(iso).split("T")[0].split("-");
+      if (parts.length !== 3) return fallback;
+      return lang === "DE" ? (parts[2] + "." + parts[1] + "." + parts[0]) : (parts[2] + "/" + parts[1] + "/" + parts[0]);
+    }
+    function getLatestIsoDate(rows, field) {
+      return (rows || []).reduce(function(m, r) { return (r[field] && r[field] > m) ? r[field] : m; }, "");
     }
     function escapeXml(str) {
       if (!str) return "";
@@ -1195,17 +1207,23 @@ export function generateLiveAemSnippet({
         fetch(u2).then(function(r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
       ]).then(function(resArr) {
         var mrpRows = resArr[0], bzRows = resArr[1];
+        var mrpDateStr = fmtDateStr(getLatestIsoDate(mrpRows, "Date"));
+        var mrpHeading = lang === "DE" ? ("Marktrisikoprämie zum " + mrpDateStr) : ("Market risk premium as at " + mrpDateStr);
         if (stage) {
+          var hSlot = stage.querySelector('[data-widget-slot="page_heading"]');
           var tSlot = stage.querySelector('[data-widget-slot="mrp_trend"]');
           var sSlot = stage.querySelector('[data-widget-slot="mrp_step"]');
           if (tSlot && sSlot) {
+            if (hSlot) hSlot.textContent = mrpHeading;
             tSlot.innerHTML = buildMrp3Line(mrpRows, false);
             sSlot.innerHTML = buildTenureStepCurve(bzRows);
           } else {
-            stage.innerHTML = '<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap:40px 30px; align-items:start;">' +
-              '<div data-widget-slot="mrp_trend" style="padding:6px 0;">' + buildMrp3Line(mrpRows, false) + '</div>' +
-              '<div data-widget-slot="mrp_step" style="padding:6px 0;">' + buildTenureStepCurve(bzRows) + '</div>' +
-            '</div>';
+            stage.innerHTML = '<div style="background:#fff; padding:0;">' +
+              '<h3 class="kpmg-page-title" data-widget-slot="page_heading">' + mrpHeading + '</h3>' +
+              '<div class="kpmg-dual-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap:40px 30px; align-items:start;">' +
+                '<div data-widget-slot="mrp_trend" style="padding:6px 0;">' + buildMrp3Line(mrpRows, false) + '</div>' +
+                '<div data-widget-slot="mrp_step" style="padding:6px 0;">' + buildTenureStepCurve(bzRows) + '</div>' +
+              '</div></div>';
           }
         }
         updateDynamicSchema(mrpRows, bzRows);
@@ -1223,17 +1241,23 @@ export function generateLiveAemSnippet({
         fetch(u2).then(function(r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
       ]).then(function(resArr) {
         var lrpRows = resArr[0], ctryRows = resArr[1];
+        var crpDateStr = fmtDateStr(getLatestIsoDate(lrpRows, "Date"));
+        var crpHeading = lang === "DE" ? ("Länderrisikoprämien zum " + crpDateStr) : ("Country risk premia as at " + crpDateStr);
         if (stage) {
+          var hSlot = stage.querySelector('[data-widget-slot="page_heading"]');
           var rSlot = stage.querySelector('[data-widget-slot="crp_rating_lines"]');
           var cSlot = stage.querySelector('[data-widget-slot="crp_countries"]');
           if (rSlot && cSlot) {
+            if (hSlot) hSlot.textContent = crpHeading;
             rSlot.innerHTML = buildCrpRatingLines(lrpRows);
             cSlot.innerHTML = buildCrpCountriesTable(ctryRows);
           } else {
-            stage.innerHTML = '<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap:40px 30px; align-items:start;">' +
-              '<div data-widget-slot="crp_rating_lines" style="padding:6px 0;">' + buildCrpRatingLines(lrpRows) + '</div>' +
-              '<div data-widget-slot="crp_countries" style="padding:6px 0;">' + buildCrpCountriesTable(ctryRows) + '</div>' +
-            '</div>';
+            stage.innerHTML = '<div style="background:#fff; padding:0;">' +
+              '<h3 class="kpmg-page-title" data-widget-slot="page_heading">' + crpHeading + '</h3>' +
+              '<div class="kpmg-dual-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap:40px 30px; align-items:start;">' +
+                '<div data-widget-slot="crp_rating_lines" style="padding:6px 0;">' + buildCrpRatingLines(lrpRows) + '</div>' +
+                '<div data-widget-slot="crp_countries" style="padding:6px 0;">' + buildCrpCountriesTable(ctryRows) + '</div>' +
+              '</div></div>';
           }
         }
         updateDynamicSchema(lrpRows, ctryRows);
@@ -1255,23 +1279,29 @@ export function generateLiveAemSnippet({
         fetch(u4).then(function(r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
       ]).then(function(resArr) {
         var waccRows = resArr[0], multRows = resArr[1], mrpRows = resArr[2], crpRows = resArr[3];
+        var ovDateStr = fmtDateStr(getLatestIsoDate(waccRows, "Date_Data"));
+        var ovHeading = lang === "DE" ? ("Kapitalmarktdaten zum " + ovDateStr) : ("Capital market data as at " + ovDateStr);
         if (stage) {
+          var hSlot = stage.querySelector('[data-widget-slot="page_heading"]');
           var waccSlot = stage.querySelector('[data-widget-slot="ov_wacc"]');
           var multSlot = stage.querySelector('[data-widget-slot="ov_multiples"]');
           var mrpSlot = stage.querySelector('[data-widget-slot="ov_mrp"]');
           var crpSlot = stage.querySelector('[data-widget-slot="ov_crp"]');
           if (waccSlot && multSlot && mrpSlot && crpSlot) {
+            if (hSlot) hSlot.textContent = ovHeading;
             waccSlot.innerHTML = buildOvWaccHoriz(waccRows);
             multSlot.innerHTML = buildOvMultiplesHoriz(multRows);
             mrpSlot.innerHTML = buildMrp3Line(mrpRows, true);
             crpSlot.innerHTML = buildOvCrpBars(crpRows);
           } else {
-            stage.innerHTML = '<div class="overview-dashboard-grid">' +
-              '<div class="overview-chart-card" data-widget-slot="ov_wacc">' + buildOvWaccHoriz(waccRows) + '</div>' +
-              '<div class="overview-chart-card" data-widget-slot="ov_multiples">' + buildOvMultiplesHoriz(multRows) + '</div>' +
-              '<div class="overview-chart-card" data-widget-slot="ov_mrp">' + buildMrp3Line(mrpRows, true) + '</div>' +
-              '<div class="overview-chart-card" data-widget-slot="ov_crp">' + buildOvCrpBars(crpRows) + '</div>' +
-            '</div>';
+            stage.innerHTML = '<div style="background:#fff; padding:0;">' +
+              '<h3 class="kpmg-page-title" data-widget-slot="page_heading">' + ovHeading + '</h3>' +
+              '<div class="overview-dashboard-grid">' +
+                '<div class="overview-chart-card" data-widget-slot="ov_wacc">' + buildOvWaccHoriz(waccRows) + '</div>' +
+                '<div class="overview-chart-card" data-widget-slot="ov_multiples">' + buildOvMultiplesHoriz(multRows) + '</div>' +
+                '<div class="overview-chart-card" data-widget-slot="ov_mrp">' + buildMrp3Line(mrpRows, true) + '</div>' +
+                '<div class="overview-chart-card" data-widget-slot="ov_crp">' + buildOvCrpBars(crpRows) + '</div>' +
+              '</div></div>';
           }
         }
         updateDynamicSchema(waccRows);

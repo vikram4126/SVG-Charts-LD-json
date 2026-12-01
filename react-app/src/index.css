@@ -589,8 +589,8 @@ body {
 }
 
 /* Grid layout for Dashboard & Multi-chart views */
-.stage-body > div[style*="display:grid"],
-.stage-body > div[style*="display: grid"] {
+.stage-body div[style*="display:grid"],
+.stage-body div[style*="display: grid"] {
   gap: 40px 30px !important;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)) !important;
 }
@@ -605,8 +605,8 @@ body {
   .stage-body {
     padding: 18px 12px;
   }
-  .stage-body > div[style*="display:grid"],
-  .stage-body > div[style*="display: grid"] {
+  .stage-body div[style*="display:grid"],
+  .stage-body div[style*="display: grid"] {
     grid-template-columns: 1fr !important;
     gap: 30px 16px !important;
   }
@@ -864,7 +864,17 @@ body {
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* Unified Graph Headline Class across Main Page & Industry Sub-Pages */
+/* Unified Page/Section Headline & Graph Headline Classes */
+.kpmg-page-title {
+  font-size: 20px !important;
+  font-weight: 600 !important;
+  color: #333333 !important;
+  margin-top: 0 !important;
+  margin-bottom: 18px !important;
+  line-height: 1.35 !important;
+  font-family: inherit !important;
+}
+
 .kpmg-chart-title {
   font-size: 16px !important;
   font-weight: 600 !important;

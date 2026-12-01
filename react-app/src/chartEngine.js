@@ -284,6 +284,18 @@ const TEMPLATES = {
       const q = Math.floor(d.getMonth() / 3) + 1;
       return `Q${q} ${d.getFullYear()}`;
     };
+    const fmtDateStr = (iso, l = currentRenderLang) => {
+      const fallback = l === "DE" ? "30.09.2026" : "30/09/2026";
+      if (!iso) return fallback;
+      const datePart = String(iso).split("T")[0];
+      const parts = datePart.split("-");
+      if (parts.length !== 3) return fallback;
+      const [yyyy, mm, dd] = parts;
+      return l === "DE" ? `${dd}.${mm}.${yyyy}` : `${dd}/${mm}/${yyyy}`;
+    };
+    const getLatestIsoDate = (rows, field) => {
+      return (rows || []).reduce((m, r) => (r[field] && r[field] > m ? r[field] : m), "");
+    };
     const escapeXml = (str) => {
       if (!str) return "";
       return String(str)
@@ -1035,10 +1047,18 @@ const TEMPLATES = {
 
     // 9b. Complete MRP Page Container (Side-by-side Left and Right Layout)
     function renderFullMrpPage(lang = "EN") {
+      const latestDate = getLatestIsoDate(DB.MRP_BZ, "Date");
+      const dateStr = fmtDateStr(latestDate, lang);
+      const heading = lang === "DE"
+        ? `Marktrisikoprämie zum ${dateStr}`
+        : `Market risk premium as at ${dateStr}`;
       return `
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap:40px 30px; align-items:start;">
-          <div data-widget-slot="mrp_trend" style="padding:6px 0;">${renderMrp3LineTrend(lang)}</div>
-          <div data-widget-slot="mrp_step" style="padding:6px 0;">${renderTenureStepCurve(lang)}</div>
+        <div style="background:#fff; padding:0;">
+          <h3 class="kpmg-page-title" data-widget-slot="page_heading">${heading}</h3>
+          <div class="kpmg-dual-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap:40px 30px; align-items:start;">
+            <div data-widget-slot="mrp_trend" style="padding:6px 0;">${renderMrp3LineTrend(lang)}</div>
+            <div data-widget-slot="mrp_step" style="padding:6px 0;">${renderTenureStepCurve(lang)}</div>
+          </div>
         </div>
       `;
     }
@@ -1263,10 +1283,18 @@ const TEMPLATES = {
 
     // 14. Full Country Risk Page (Side-by-side Left and Right Layout)
     function renderFullCrpPage(lang = "EN") {
+      const latestDate = getLatestIsoDate(DB.LRP_AverageOverTime, "Date");
+      const dateStr = fmtDateStr(latestDate, lang);
+      const heading = lang === "DE"
+        ? `Länderrisikoprämien zum ${dateStr}`
+        : `Country risk premia as at ${dateStr}`;
       return `
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap:40px 30px; align-items:start;">
-          <div data-widget-slot="crp_rating_lines" style="padding:6px 0;">${renderCrpRatingLines(lang)}</div>
-          <div data-widget-slot="crp_countries" style="padding:6px 0;">${renderSelectedCountriesCrpTable(lang)}</div>
+        <div style="background:#fff; padding:0;">
+          <h3 class="kpmg-page-title" data-widget-slot="page_heading">${heading}</h3>
+          <div class="kpmg-dual-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap:40px 30px; align-items:start;">
+            <div data-widget-slot="crp_rating_lines" style="padding:6px 0;">${renderCrpRatingLines(lang)}</div>
+            <div data-widget-slot="crp_countries" style="padding:6px 0;">${renderSelectedCountriesCrpTable(lang)}</div>
+          </div>
         </div>
       `;
     }
@@ -1478,12 +1506,20 @@ const TEMPLATES = {
 
     // 18. Full Overview Dashboard Grid
     function renderFullOverviewGrid(lang = "EN") {
+      const latestDate = getLatestIsoDate(DB.WACC_Values, "Date_Data");
+      const dateStr = fmtDateStr(latestDate, lang);
+      const heading = lang === "DE"
+        ? `Kapitalmarktdaten zum ${dateStr}`
+        : `Capital market data as at ${dateStr}`;
       return `
-        <div class="overview-dashboard-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap:32px 24px; box-sizing:border-box; width:100%;">
-          <div class="overview-chart-card" data-widget-slot="ov_wacc">${renderOverviewWaccHoriz(lang)}</div>
-          <div class="overview-chart-card" data-widget-slot="ov_multiples">${renderOverviewMultiplesHoriz(lang)}</div>
-          <div class="overview-chart-card" data-widget-slot="ov_mrp">${renderMrp3LineTrend(lang, true)}</div>
-          <div class="overview-chart-card" data-widget-slot="ov_crp">${renderOverviewCrpBars(lang)}</div>
+        <div style="background:#fff; padding:0;">
+          <h3 class="kpmg-page-title" data-widget-slot="page_heading">${heading}</h3>
+          <div class="overview-dashboard-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap:32px 24px; box-sizing:border-box; width:100%;">
+            <div class="overview-chart-card" data-widget-slot="ov_wacc">${renderOverviewWaccHoriz(lang)}</div>
+            <div class="overview-chart-card" data-widget-slot="ov_multiples">${renderOverviewMultiplesHoriz(lang)}</div>
+            <div class="overview-chart-card" data-widget-slot="ov_mrp">${renderMrp3LineTrend(lang, true)}</div>
+            <div class="overview-chart-card" data-widget-slot="ov_crp">${renderOverviewCrpBars(lang)}</div>
+          </div>
         </div>
       `;
     }
@@ -1785,7 +1821,9 @@ const TEMPLATES = {
   <style>
     .kpmg-atlas-chart-container { box-sizing: border-box; width: 100%; padding: 20px 16px; }
     .kpmg-atlas-chart-container h3, .kpmg-chart-title { font-size: 16px !important; font-family: inherit !important; font-weight: 600 !important; color: #666666 !important; margin: 0 0 10px 0 !important; line-height: 1.35 !important; }
+    .kpmg-atlas-chart-container h3.kpmg-page-title, .kpmg-page-title { font-size: 20px !important; font-family: inherit !important; font-weight: 600 !important; color: #333333 !important; margin: 0 0 18px 0 !important; line-height: 1.35 !important; }
     .overview-dashboard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 32px 24px; box-sizing: border-box; width: 100%; }
+    .kpmg-dual-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 40px 30px; box-sizing: border-box; width: 100%; }
     .overview-dashboard-grid > div, .overview-chart-card { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 10px; padding: 20px 18px; box-sizing: border-box; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04); }
     .kpmg-atlas-chart-container .atlas-table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 4px 0; line-height: 21px; }
     .kpmg-atlas-chart-container .atlas-table tr { line-height: 21px; }
@@ -1794,7 +1832,7 @@ const TEMPLATES = {
     .kpmg-atlas-chart-container .atlas-table .num-col { text-align: right; font-weight: 400; color: #333; line-height: 21px; }
     @media (max-width: 768px) {
       .kpmg-atlas-chart-container { padding: 16px 12px !important; }
-      .overview-dashboard-grid { grid-template-columns: 1fr !important; gap: 20px !important; }
+      .overview-dashboard-grid, .kpmg-dual-grid { grid-template-columns: 1fr !important; gap: 20px !important; }
       .overview-dashboard-grid > div, .overview-chart-card { padding: 16px 14px !important; border-radius: 8px; }
     }
     @media (max-width: 480px) {
@@ -2197,7 +2235,9 @@ export function generateAemSnippetForReact(renderedMarkup, chartTitle, templateI
   <style>
     .kpmg-atlas-chart-container { box-sizing: border-box; width: 100%; padding: 20px 16px; }
     .kpmg-atlas-chart-container h3, .kpmg-chart-title { font-size: 16px !important; font-family: inherit !important; font-weight: 600 !important; color: #666666 !important; margin: 0 0 10px 0 !important; line-height: 1.35 !important; }
+    .kpmg-atlas-chart-container h3.kpmg-page-title, .kpmg-page-title { font-size: 20px !important; font-family: inherit !important; font-weight: 600 !important; color: #333333 !important; margin: 0 0 18px 0 !important; line-height: 1.35 !important; }
     .overview-dashboard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 32px 24px; box-sizing: border-box; width: 100%; }
+    .kpmg-dual-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 40px 30px; box-sizing: border-box; width: 100%; }
     .overview-dashboard-grid > div, .overview-chart-card { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 10px; padding: 20px 18px; box-sizing: border-box; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04); }
     .kpmg-atlas-chart-container .atlas-table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 4px 0; line-height: 21px; }
     .kpmg-atlas-chart-container .atlas-table tr { line-height: 21px; }
@@ -2206,7 +2246,7 @@ export function generateAemSnippetForReact(renderedMarkup, chartTitle, templateI
     .kpmg-atlas-chart-container .atlas-table .num-col { text-align: right; font-weight: 400; color: #333; line-height: 21px; }
     @media (max-width: 768px) {
       .kpmg-atlas-chart-container { padding: 16px 12px !important; }
-      .overview-dashboard-grid { grid-template-columns: 1fr !important; gap: 20px !important; }
+      .overview-dashboard-grid, .kpmg-dual-grid { grid-template-columns: 1fr !important; gap: 20px !important; }
       .overview-dashboard-grid > div, .overview-chart-card { padding: 16px 14px !important; border-radius: 8px; }
     }
     @media (max-width: 480px) {
