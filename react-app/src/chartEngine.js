@@ -318,7 +318,7 @@ const renderCardHeader = (titleText, ctaKey, lang = "EN", showCta = false) => {
   return `
         <div class="kpmg-card-header">
           <h3 class="kpmg-chart-title">${titleText}</h3>
-          <a class="kpmg-cta-btn" href="${cta.url}">${cta.label}</a>
+          <a class="kpmg-cta-btn" href="${cta.url}" target="_blank" rel="noopener noreferrer">${cta.label}</a>
         </div>
       `;
 };
@@ -1850,7 +1850,7 @@ function updateGeneratedCode(renderedMarkup, chartTitle, templateId, sector, tem
     .kpmg-atlas-chart-container h3.kpmg-page-title, .kpmg-page-title { font-size: 20px !important; font-family: inherit !important; font-weight: 600 !important; color: #333333 !important; margin: 0 0 18px 0 !important; line-height: 1.35 !important; }
     .kpmg-card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 0 0 10px 0; }
     .kpmg-atlas-chart-container .kpmg-card-header h3.kpmg-chart-title, .kpmg-card-header .kpmg-chart-title { margin: 0 !important; flex: 1 1 160px; min-width: 0; }
-    .kpmg-cta-btn { display: inline-flex; align-items: center; justify-content: center; background: #1e49e2; color: #FFFFFF !important; text-decoration: none !important; font-size: 12px; font-weight: 600; line-height: 1.2; padding: 7px 14px; border-radius: 999px; white-space: nowrap; flex-shrink: 0; transition: background 0.15s ease; box-shadow: 0 1px 3px rgba(30, 73, 226, 0.22); }
+    .kpmg-cta-btn { display: inline-flex; align-items: center; justify-content: center; background: #1e49e2; color: #FFFFFF !important; text-decoration: none !important; font-size: 12px; font-weight: 600; line-height: 1.2; padding: 8px 20px 10px 20px; border-radius: 999px; white-space: nowrap; flex-shrink: 0; transition: background 0.15s ease; box-shadow: 0 1px 3px rgba(30, 73, 226, 0.22); }
     .kpmg-cta-btn:hover { background: #1537b0; color: #FFFFFF !important; text-decoration: none !important; }
     .overview-dashboard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 32px 24px; box-sizing: border-box; width: 100%; }
     .kpmg-dual-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 40px 30px; box-sizing: border-box; width: 100%; }
@@ -2270,7 +2270,7 @@ export function generateAemSnippetForReact(renderedMarkup, chartTitle, templateI
     .kpmg-atlas-chart-container h3.kpmg-page-title, .kpmg-page-title { font-size: 20px !important; font-family: inherit !important; font-weight: 600 !important; color: #333333 !important; margin: 0 0 18px 0 !important; line-height: 1.35 !important; }
     .kpmg-card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 0 0 10px 0; }
     .kpmg-atlas-chart-container .kpmg-card-header h3.kpmg-chart-title, .kpmg-card-header .kpmg-chart-title { margin: 0 !important; flex: 1 1 160px; min-width: 0; }
-    .kpmg-cta-btn { display: inline-flex; align-items: center; justify-content: center; background: #1e49e2; color: #FFFFFF !important; text-decoration: none !important; font-size: 12px; font-weight: 600; line-height: 1.2; padding: 7px 14px; border-radius: 999px; white-space: nowrap; flex-shrink: 0; transition: background 0.15s ease; box-shadow: 0 1px 3px rgba(30, 73, 226, 0.22); }
+    .kpmg-cta-btn { display: inline-flex; align-items: center; justify-content: center; background: #1e49e2; color: #FFFFFF !important; text-decoration: none !important; font-size: 12px; font-weight: 600; line-height: 1.2; padding: 8px 20px 10px 20px; border-radius: 999px; white-space: nowrap; flex-shrink: 0; transition: background 0.15s ease; box-shadow: 0 1px 3px rgba(30, 73, 226, 0.22); }
     .kpmg-cta-btn:hover { background: #1537b0; color: #FFFFFF !important; text-decoration: none !important; }
     .overview-dashboard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 32px 24px; box-sizing: border-box; width: 100%; }
     .kpmg-dual-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 40px 30px; box-sizing: border-box; width: 100%; }

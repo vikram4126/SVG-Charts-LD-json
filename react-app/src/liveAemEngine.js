@@ -112,7 +112,7 @@ export function generateLiveAemSnippet({
     #${uid} h3.kpmg-page-title, #${uid} .kpmg-page-title { font-size: 20px; margin: 0 0 18px 0; color: #333333; font-weight: 600; line-height: 1.35; }
     #${uid} .kpmg-card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 0 0 10px 0; }
     #${uid} .kpmg-card-header h3.kpmg-chart-title, #${uid} .kpmg-card-header .kpmg-chart-title { margin: 0; flex: 1 1 160px; min-width: 0; }
-    #${uid} .kpmg-cta-btn { display: inline-flex; align-items: center; justify-content: center; background: #1e49e2; color: #FFFFFF; text-decoration: none; font-size: 12px; font-weight: 600; line-height: 1.2; padding: 7px 14px; border-radius: 999px; white-space: nowrap; flex-shrink: 0; transition: background 0.15s ease; box-shadow: 0 1px 3px rgba(30, 73, 226, 0.22); }
+    #${uid} .kpmg-cta-btn { display: inline-flex; align-items: center; justify-content: center; background: #1e49e2; color: #FFFFFF; text-decoration: none; font-size: 12px; font-weight: 600; line-height: 1.2; padding: 8px 20px 10px 20px; border-radius: 999px; white-space: nowrap; flex-shrink: 0; transition: background 0.15s ease; box-shadow: 0 1px 3px rgba(30, 73, 226, 0.22); }
     #${uid} .kpmg-cta-btn:hover { background: #1537b0; color: #FFFFFF; text-decoration: none; }
     #${uid} .overview-dashboard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 28px 24px; padding: 12px 0; }
     #${uid} .kpmg-dual-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 40px 30px; align-items: start; }
@@ -215,7 +215,7 @@ export function generateLiveAemSnippet({
       var cta = OVERVIEW_CTAS[ctaKey][lang === "DE" ? "DE" : "EN"];
       return '<div class="kpmg-card-header">' +
         '<h3 class="kpmg-chart-title">' + titleText + '</h3>' +
-        '<a class="kpmg-cta-btn" href="' + cta.url + '">' + cta.label + '</a>' +
+        '<a class="kpmg-cta-btn" href="' + cta.url + '" target="_blank" rel="noopener noreferrer">' + cta.label + '</a>' +
       '</div>';
     }
     function escapeXml(str) {
