@@ -110,6 +110,10 @@ export function generateLiveAemSnippet({
     #${uid} { font-family: Inter, Arial, sans-serif; color: #1E293B; }
     #${uid} h3, #${uid} .kpmg-chart-title { font-size: 16px; margin: 0 0 10px 0; color: #666666; font-weight: 600; line-height: 1.35; }
     #${uid} h3.kpmg-page-title, #${uid} .kpmg-page-title { font-size: 20px; margin: 0 0 18px 0; color: #333333; font-weight: 600; line-height: 1.35; }
+    #${uid} .kpmg-card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 0 0 10px 0; }
+    #${uid} .kpmg-card-header h3.kpmg-chart-title, #${uid} .kpmg-card-header .kpmg-chart-title { margin: 0; flex: 1 1 160px; min-width: 0; }
+    #${uid} .kpmg-cta-btn { display: inline-flex; align-items: center; justify-content: center; background: #1e49e2; color: #FFFFFF; text-decoration: none; font-size: 12px; font-weight: 600; line-height: 1.2; padding: 7px 14px; border-radius: 999px; white-space: nowrap; flex-shrink: 0; transition: background 0.15s ease; box-shadow: 0 1px 3px rgba(30, 73, 226, 0.22); }
+    #${uid} .kpmg-cta-btn:hover { background: #1537b0; color: #FFFFFF; text-decoration: none; }
     #${uid} .overview-dashboard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 28px 24px; padding: 12px 0; }
     #${uid} .kpmg-dual-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 40px 30px; align-items: start; }
     #${uid} .overview-chart-card { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 10px; padding: 20px 18px; box-sizing: border-box; }
@@ -121,6 +125,8 @@ export function generateLiveAemSnippet({
       #${uid} { padding: 8px 4px; }
       #${uid} .overview-dashboard-grid, #${uid} .kpmg-dual-grid { grid-template-columns: 1fr; gap: 16px; padding: 6px 0; }
       #${uid} .overview-chart-card { padding: 14px 10px; }
+      #${uid} .kpmg-card-header { gap: 8px 10px; align-items: center; }
+      #${uid} .kpmg-cta-btn { font-size: 11.5px; padding: 6px 12px; }
     }
     #${uid} .atlas-table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 4px 0; line-height: 21px; }
     #${uid} .atlas-table tr { line-height: 21px; }
@@ -187,6 +193,30 @@ export function generateLiveAemSnippet({
     }
     function getLatestIsoDate(rows, field) {
       return (rows || []).reduce(function(m, r) { return (r[field] && r[field] > m) ? r[field] : m; }, "");
+    }
+    var OVERVIEW_CTAS = {
+      multiples: {
+        DE: { label: "Zu den Branchendaten", url: "https://kpmg.com/de/de/dienstleistungen/advisory/deals-und-performance/kapitalkosten-und-multiplikatoren.html#branchen" },
+        EN: { label: "Go to Industry Data", url: "https://kpmg.com/de/en/services/advisory/deals-and-performance/cost-of-capital-and-multiples.html#industries" }
+      },
+      mrp: {
+        DE: { label: "Zu den Marktdaten", url: "https://kpmg.com/de/de/dienstleistungen/advisory/deals-und-performance/marktrisikopraemie-und-basiszins.html" },
+        EN: { label: "Go to Market Data", url: "https://kpmg.com/de/en/services/advisory/deals-and-performance/market-risk-premium.html" }
+      },
+      crp: {
+        DE: { label: "Zu den Länderdaten", url: "https://kpmg.com/de/de/dienstleistungen/advisory/deals-und-performance/laenderrisikopraemie.html" },
+        EN: { label: "Go to Country Data", url: "https://kpmg.com/de/en/services/advisory/deals-and-performance/country-risk-premium.html" }
+      }
+    };
+    function renderCardHeader(titleText, ctaKey, showCta) {
+      if (!showCta || !OVERVIEW_CTAS[ctaKey]) {
+        return '<h3 class="kpmg-chart-title">' + titleText + '</h3>';
+      }
+      var cta = OVERVIEW_CTAS[ctaKey][lang === "DE" ? "DE" : "EN"];
+      return '<div class="kpmg-card-header">' +
+        '<h3 class="kpmg-chart-title">' + titleText + '</h3>' +
+        '<a class="kpmg-cta-btn" href="' + cta.url + '">' + cta.label + '</a>' +
+      '</div>';
     }
     function escapeXml(str) {
       if (!str) return "";
@@ -400,7 +430,7 @@ export function generateLiveAemSnippet({
         '</table></div>';
     }
 
-    function buildMrp3Line(liveRows, isDashboard) {
+    function buildMrp3Line(liveRows, isDashboard, showCta) {
       var rows = (liveRows || []).slice().sort(function(a, b) { return (a.Date || "").localeCompare(b.Date || ""); });
       var w = 640, h = 340, pL = 55, pR = 25, pT = 30, pB = 65;
       var cW = w - pL - pR, cH = h - pT - pB;
@@ -457,7 +487,7 @@ export function generateLiveAemSnippet({
       '</g>';
 
       return '<div style="background:#fff; padding:6px 0;">' +
-        '<h3 class="kpmg-chart-title">' + (lang === "DE" ? "Marktrisikoprämie, Basiszinssatz & Gesamtrendite" : "Total Return, Risk-Free Rate & MRP") + '</h3>' +
+        renderCardHeader((lang === "DE" ? "Marktrisikoprämie, Basiszinssatz & Gesamtrendite" : "Total Return, Risk-Free Rate & MRP"), "mrp", showCta) +
         '<svg viewBox="0 0 ' + w + ' ' + h + '" style="width:100%; height:auto;">' +
           '<line x1="' + pL + '" y1="' + pT + '" x2="' + pL + '" y2="' + (pT + cH) + '" stroke="#CBD5E1" stroke-width="1"/>' +
           '<line x1="' + pL + '" y1="' + (pT + cH) + '" x2="' + (w - pR) + '" y2="' + (pT + cH) + '" stroke="#CBD5E1" stroke-width="1"/>' +
@@ -595,7 +625,7 @@ export function generateLiveAemSnippet({
         '</svg></div>';
     }
 
-    function buildOvCrpBars(liveRows) {
+    function buildOvCrpBars(liveRows, showCta) {
       var rows = liveRows || [];
       var order = ["CCC", "B", "BB", "BBB", "A", "AA"];
       var sortedRows = rows.slice().sort(function(a, b) {
@@ -627,7 +657,7 @@ export function generateLiveAemSnippet({
       });
 
       return '<div style="background:#fff; padding:6px 0;">' +
-        '<h3 class="kpmg-chart-title">' + (lang === "DE" ? "Aktuelle Länderrisikoprämie nach Rating" : "Current country risk premium per rating") + '</h3>' +
+        renderCardHeader((lang === "DE" ? "Aktuelle Länderrisikoprämie nach Rating" : "Current country risk premium per rating"), "crp", showCta) +
         '<svg viewBox="0 0 ' + w + ' ' + h + '" style="width:100%; height:auto;">' +
           gridLines + bars +
           '<g transform="translate(' + (w / 2 - (lang === "DE" ? 115 : 95)) + ', ' + (pT + cH + 40) + ')">' +
@@ -830,7 +860,7 @@ export function generateLiveAemSnippet({
         '</svg></div>';
     }
 
-    function buildOvWaccHoriz(liveRows) {
+    function buildOvWaccHoriz(liveRows, showCta) {
       var latestDate = (liveRows || []).reduce(function(m, r) { return (r.Date_Data && r.Date_Data > m) ? r.Date_Data : m; }, "");
       var items = (liveRows || []).filter(function(r) { return r.Date_Data === latestDate; });
 
@@ -860,7 +890,7 @@ export function generateLiveAemSnippet({
       });
 
       return '<div style="background:#fff; padding:6px 0;">' +
-        '<h3 class="kpmg-chart-title">' + (lang === "DE" ? "Aktuelle gewichtete durchschnittliche Kapitalkosten (WACC)" : "Current weighted average cost of capital (WACC)") + '</h3>' +
+        renderCardHeader((lang === "DE" ? "Aktuelle gewichtete durchschnittliche Kapitalkosten (WACC)" : "Current weighted average cost of capital (WACC)"), "multiples", showCta) +
         '<svg viewBox="0 0 ' + w + ' ' + h + '" style="width:100%; height:auto;">' +
           gridLines + bars +
           '<g transform="translate(' + (w / 2 - 80) + ', ' + (pT + cH + 40) + ')">' +
@@ -869,7 +899,7 @@ export function generateLiveAemSnippet({
         '</svg></div>';
     }
 
-    function buildOvMultiplesHoriz(liveRows) {
+    function buildOvMultiplesHoriz(liveRows, showCta) {
       var latestDate = (liveRows || []).reduce(function(m, r) { return (r.Date_Data && r.Date_Data > m) ? r.Date_Data : m; }, "");
       var allRows = (liveRows || []).filter(function(r) { return r.Date_Data === latestDate; });
       var secKey = lang === "DE" ? "Sector_name_DE" : "Sector_name_EN";
@@ -916,7 +946,7 @@ export function generateLiveAemSnippet({
       });
 
       return '<div style="background:#fff; padding:6px 0;">' +
-        '<h3 class="kpmg-chart-title">' + (lang === "DE" ? "Aktuelle Bandbreiten der Branchenmultiplikatoren" : "Current Industry Multiple Ranges") + '</h3>' +
+        renderCardHeader((lang === "DE" ? "Aktuelle Bandbreiten der Branchenmultiplikatoren" : "Current Industry Multiple Ranges"), "multiples", showCta) +
         '<svg viewBox="0 0 ' + w + ' ' + h + '" style="width:100%; height:auto;">' +
           gridLines + bars +
           '<g transform="translate(' + (w / 2 - (lang === 'DE' ? 260 : 190)) + ', ' + (pT + cH + 42) + ')">' +
@@ -1289,18 +1319,18 @@ export function generateLiveAemSnippet({
           var crpSlot = stage.querySelector('[data-widget-slot="ov_crp"]');
           if (waccSlot && multSlot && mrpSlot && crpSlot) {
             if (hSlot) hSlot.textContent = ovHeading;
-            waccSlot.innerHTML = buildOvWaccHoriz(waccRows);
-            multSlot.innerHTML = buildOvMultiplesHoriz(multRows);
-            mrpSlot.innerHTML = buildMrp3Line(mrpRows, true);
-            crpSlot.innerHTML = buildOvCrpBars(crpRows);
+            waccSlot.innerHTML = buildOvWaccHoriz(waccRows, true);
+            multSlot.innerHTML = buildOvMultiplesHoriz(multRows, true);
+            mrpSlot.innerHTML = buildMrp3Line(mrpRows, true, true);
+            crpSlot.innerHTML = buildOvCrpBars(crpRows, true);
           } else {
             stage.innerHTML = '<div style="background:#fff; padding:0;">' +
               '<h3 class="kpmg-page-title" data-widget-slot="page_heading">' + ovHeading + '</h3>' +
               '<div class="overview-dashboard-grid">' +
-                '<div class="overview-chart-card" data-widget-slot="ov_wacc">' + buildOvWaccHoriz(waccRows) + '</div>' +
-                '<div class="overview-chart-card" data-widget-slot="ov_multiples">' + buildOvMultiplesHoriz(multRows) + '</div>' +
-                '<div class="overview-chart-card" data-widget-slot="ov_mrp">' + buildMrp3Line(mrpRows, true) + '</div>' +
-                '<div class="overview-chart-card" data-widget-slot="ov_crp">' + buildOvCrpBars(crpRows) + '</div>' +
+                '<div class="overview-chart-card" data-widget-slot="ov_wacc">' + buildOvWaccHoriz(waccRows, true) + '</div>' +
+                '<div class="overview-chart-card" data-widget-slot="ov_multiples">' + buildOvMultiplesHoriz(multRows, true) + '</div>' +
+                '<div class="overview-chart-card" data-widget-slot="ov_mrp">' + buildMrp3Line(mrpRows, true, true) + '</div>' +
+                '<div class="overview-chart-card" data-widget-slot="ov_crp">' + buildOvCrpBars(crpRows, true) + '</div>' +
               '</div></div>';
           }
         }

@@ -56,7 +56,7 @@ export function resetActiveDb() {
     try {
       localStorage.removeItem("kpmg_custom_db");
       localStorage.removeItem("kpmg_custom_db_meta");
-    } catch (e) {}
+    } catch (e) { }
   }
   return DB;
 }
@@ -235,303 +235,335 @@ export const I18N = {
 
 
 const TEMPLATES = {
-      cost_of_capital: [
-        { id: "wacc_band_over_time", name: "WACC Over Time (Area Band + Median Line)", nameDE: "WACC im Zeitverlauf (Bereichsband + Median)", ep: "/WACC_Values", needsSector: true },
-        { id: "wacc_params_table", name: "Parameter Breakdown Table (Equity & Debt Beta, Rf)", nameDE: "Parameterübersicht (Eigen- & Fremdkapital, Rf)", ep: "/WACC_Values", needsSector: true },
-        { id: "wacc_countries_table", name: "Origin of Companies Table", nameDE: "Herkunft der Unternehmen (Tabelle)", ep: "/WACC_Countries", needsSector: true },
-        { id: "wacc_subindustries_table", name: "Sub-Sectors Breakdown Table", nameDE: "Teilsektoren-Aufschlüsselung (Tabelle)", ep: "/WACC_SubIndustries", needsSector: true },
-        { id: "wacc_full_grid", name: "Complete Cost of Capital Dashboard", nameDE: "Gesamtes Kapitalkosten-Dashboard", ep: "/WACC_Values", needsSector: true },
-      ],
-      multiples: [
-        { id: "multiples_columns_over_time", name: "Average Multiples Over Time (Dual Columns)", nameDE: "Durchschnittliche Multiples im Zeitverlauf (Säulen)", ep: "/Multiples_Values", needsSector: true },
-        { id: "multiples_forecast_bars", name: "Multiples Forecasts (+1y, +2y Horizon Bars)", nameDE: "Multiples-Prognosen (+1J, +2J Balken)", ep: "/Multiples_Values", needsSector: true },
-        { id: "multiples_countries_table", name: "Origin of Companies Table", nameDE: "Herkunft der Unternehmen (Tabelle)", ep: "/Multiples_Countries", needsSector: true },
-        { id: "multiples_subindustries_table", name: "Sub-Sectors Breakdown Table", nameDE: "Teilsektoren-Aufschlüsselung (Tabelle)", ep: "/Multiples_SubIndustries", needsSector: true },
-        { id: "multiples_full_grid", name: "Complete Multiples Dashboard", nameDE: "Gesamtes Multiples-Dashboard", ep: "/Multiples_Values", needsSector: true },
-      ],
-      mrp: [
-        { id: "mrp_3line_trend", name: "Total Return, Risk-Free & MRP Trend (3 Lines)", nameDE: "Gesamtrendite, Basiszinssatz & MRP Trend (3 Linien)", ep: "/MRP_BZ", needsSector: false },
-        { id: "mrp_tenure_step_curve", name: "Current Risk-Free Rate Step Curve (Tenure 1-30)", nameDE: "Aktuelle Basiszinssatz-Stufenkurve (Laufzeit 1-30)", ep: "/BZ_CreditSpread", needsSector: false },
-        { id: "mrp_full_page", name: "Complete MRP & Risk-Free Page", nameDE: "Gesamte MRP- & Basiszinssatz-Seite", ep: "/MRP_BZ", needsSector: false },
-      ],
-      country_risk: [
-        { id: "crp_rating_lines", name: "Country Risk Premium Over Time (BBB-, BBB, BBB+)", nameDE: "Länderrisikoprämie im Zeitverlauf (BBB-, BBB, BBB+)", ep: "/LRP_AverageOverTime", needsSector: false },
-        { id: "crp_countries_table", name: "Selected Countries Reporting Table", nameDE: "Länderrisikoprämie ausgewählter Länder (6M, 1J, 2J)", ep: "/LRP_SelectedCountries", needsSector: false },
-        { id: "crp_full_page", name: "Complete Country Risk Page", nameDE: "Gesamte Länderrisiko-Seite", ep: "/LRP_AverageOverTime", needsSector: false },
-      ],
-      overview: [
-        { id: "ov_wacc_horiz", name: "Current WACC by Industry (Horizontal Range Bars)", nameDE: "WACC nach Branchen (Horizontale Balken)", ep: "/WACC_Values", needsSector: false },
-        { id: "ov_multiples_horiz", name: "Current Industry Multiple Ranges (Horizontal Dual Bars)", nameDE: "Multiples-Bandbreiten nach Branchen (Doppelbalken)", ep: "/Multiples_Values", needsSector: false },
-        { id: "ov_mrp_trend", name: "Market Risk Premium Trend", nameDE: "MRP & Rendite-Trend (Letzte 2 Jahre)", ep: "/MRP_BZ", needsSector: false },
-        { id: "ov_crp_bars", name: "Country Risk Premium by Rating (Floating Bands)", nameDE: "Länderrisiko nach Rating (Schwebende Balken)", ep: "/LRP_AverageLRPs", needsSector: false },
-        { id: "ov_full_grid", name: "Complete Overview Dashboard", nameDE: "Vollständiges Gesamtübersicht-Dashboard", ep: "/WACC_Values", needsSector: false },
-      ]
-    };
+  cost_of_capital: [
+    { id: "wacc_band_over_time", name: "WACC Over Time (Area Band + Median Line)", nameDE: "WACC im Zeitverlauf (Bereichsband + Median)", ep: "/WACC_Values", needsSector: true },
+    { id: "wacc_params_table", name: "Parameter Breakdown Table (Equity & Debt Beta, Rf)", nameDE: "Parameterübersicht (Eigen- & Fremdkapital, Rf)", ep: "/WACC_Values", needsSector: true },
+    { id: "wacc_countries_table", name: "Origin of Companies Table", nameDE: "Herkunft der Unternehmen (Tabelle)", ep: "/WACC_Countries", needsSector: true },
+    { id: "wacc_subindustries_table", name: "Sub-Sectors Breakdown Table", nameDE: "Teilsektoren-Aufschlüsselung (Tabelle)", ep: "/WACC_SubIndustries", needsSector: true },
+    { id: "wacc_full_grid", name: "Complete Cost of Capital Dashboard", nameDE: "Gesamtes Kapitalkosten-Dashboard", ep: "/WACC_Values", needsSector: true },
+  ],
+  multiples: [
+    { id: "multiples_columns_over_time", name: "Average Multiples Over Time (Dual Columns)", nameDE: "Durchschnittliche Multiples im Zeitverlauf (Säulen)", ep: "/Multiples_Values", needsSector: true },
+    { id: "multiples_forecast_bars", name: "Multiples Forecasts (+1y, +2y Horizon Bars)", nameDE: "Multiples-Prognosen (+1J, +2J Balken)", ep: "/Multiples_Values", needsSector: true },
+    { id: "multiples_countries_table", name: "Origin of Companies Table", nameDE: "Herkunft der Unternehmen (Tabelle)", ep: "/Multiples_Countries", needsSector: true },
+    { id: "multiples_subindustries_table", name: "Sub-Sectors Breakdown Table", nameDE: "Teilsektoren-Aufschlüsselung (Tabelle)", ep: "/Multiples_SubIndustries", needsSector: true },
+    { id: "multiples_full_grid", name: "Complete Multiples Dashboard", nameDE: "Gesamtes Multiples-Dashboard", ep: "/Multiples_Values", needsSector: true },
+  ],
+  mrp: [
+    { id: "mrp_3line_trend", name: "Total Return, Risk-Free & MRP Trend (3 Lines)", nameDE: "Gesamtrendite, Basiszinssatz & MRP Trend (3 Linien)", ep: "/MRP_BZ", needsSector: false },
+    { id: "mrp_tenure_step_curve", name: "Current Risk-Free Rate Step Curve (Tenure 1-30)", nameDE: "Aktuelle Basiszinssatz-Stufenkurve (Laufzeit 1-30)", ep: "/BZ_CreditSpread", needsSector: false },
+    { id: "mrp_full_page", name: "Complete MRP & Risk-Free Page", nameDE: "Gesamte MRP- & Basiszinssatz-Seite", ep: "/MRP_BZ", needsSector: false },
+  ],
+  country_risk: [
+    { id: "crp_rating_lines", name: "Country Risk Premium Over Time (BBB-, BBB, BBB+)", nameDE: "Länderrisikoprämie im Zeitverlauf (BBB-, BBB, BBB+)", ep: "/LRP_AverageOverTime", needsSector: false },
+    { id: "crp_countries_table", name: "Selected Countries Reporting Table", nameDE: "Länderrisikoprämie ausgewählter Länder (6M, 1J, 2J)", ep: "/LRP_SelectedCountries", needsSector: false },
+    { id: "crp_full_page", name: "Complete Country Risk Page", nameDE: "Gesamte Länderrisiko-Seite", ep: "/LRP_AverageOverTime", needsSector: false },
+  ],
+  overview: [
+    { id: "ov_wacc_horiz", name: "Current WACC by Industry (Horizontal Range Bars)", nameDE: "WACC nach Branchen (Horizontale Balken)", ep: "/WACC_Values", needsSector: false },
+    { id: "ov_multiples_horiz", name: "Current Industry Multiple Ranges (Horizontal Dual Bars)", nameDE: "Multiples-Bandbreiten nach Branchen (Doppelbalken)", ep: "/Multiples_Values", needsSector: false },
+    { id: "ov_mrp_trend", name: "Market Risk Premium Trend", nameDE: "MRP & Rendite-Trend (Letzte 2 Jahre)", ep: "/MRP_BZ", needsSector: false },
+    { id: "ov_crp_bars", name: "Country Risk Premium by Rating (Floating Bands)", nameDE: "Länderrisiko nach Rating (Schwebende Balken)", ep: "/LRP_AverageLRPs", needsSector: false },
+    { id: "ov_full_grid", name: "Complete Overview Dashboard", nameDE: "Vollständiges Gesamtübersicht-Dashboard", ep: "/WACC_Values", needsSector: false },
+  ]
+};
 
-    let currentRenderLang = "EN";
-    // Formatters
-    const fmtPct = (val, l = currentRenderLang) => {
-      const s = (Number(val) * 100).toFixed(2);
-      return (l === "DE" ? s.replace(".", ",") : s) + "%";
-    };
-    const fmtNum = (val, d = 1, l = currentRenderLang) => {
-      const s = Number(val).toFixed(d);
-      return l === "DE" ? s.replace(".", ",") : s;
-    };
-    const fmtDateQ = (iso) => {
-      if (!iso) return "";
-      const d = new Date(iso);
-      const q = Math.floor(d.getMonth() / 3) + 1;
-      return `Q${q} ${d.getFullYear()}`;
-    };
-    const fmtDateStr = (iso, l = currentRenderLang) => {
-      const fallback = l === "DE" ? "30.09.2026" : "30/09/2026";
-      if (!iso) return fallback;
-      const datePart = String(iso).split("T")[0];
-      const parts = datePart.split("-");
-      if (parts.length !== 3) return fallback;
-      const [yyyy, mm, dd] = parts;
-      return l === "DE" ? `${dd}.${mm}.${yyyy}` : `${dd}/${mm}/${yyyy}`;
-    };
-    const getLatestIsoDate = (rows, field) => {
-      return (rows || []).reduce((m, r) => (r[field] && r[field] > m ? r[field] : m), "");
-    };
-    const escapeXml = (str) => {
-      if (!str) return "";
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&apos;");
-    };
+let currentRenderLang = "EN";
+// Formatters
+const fmtPct = (val, l = currentRenderLang) => {
+  const s = (Number(val) * 100).toFixed(2);
+  return (l === "DE" ? s.replace(".", ",") : s) + "%";
+};
+const fmtNum = (val, d = 1, l = currentRenderLang) => {
+  const s = Number(val).toFixed(d);
+  return l === "DE" ? s.replace(".", ",") : s;
+};
+const fmtDateQ = (iso) => {
+  if (!iso) return "";
+  const d = new Date(iso);
+  const q = Math.floor(d.getMonth() / 3) + 1;
+  return `Q${q} ${d.getFullYear()}`;
+};
+const fmtDateStr = (iso, l = currentRenderLang) => {
+  const fallback = l === "DE" ? "30.09.2026" : "30/09/2026";
+  if (!iso) return fallback;
+  const datePart = String(iso).split("T")[0];
+  const parts = datePart.split("-");
+  if (parts.length !== 3) return fallback;
+  const [yyyy, mm, dd] = parts;
+  return l === "DE" ? `${dd}.${mm}.${yyyy}` : `${dd}/${mm}/${yyyy}`;
+};
+const getLatestIsoDate = (rows, field) => {
+  return (rows || []).reduce((m, r) => (r[field] && r[field] > m ? r[field] : m), "");
+};
+const OVERVIEW_CTAS = {
+  multiples: {
+    DE: { label: "Branchendaten", url: "https://kpmg.com/de/de/dienstleistungen/advisory/deals-und-performance/kapitalkosten-und-multiplikatoren.html#branchen" },
+    EN: { label: "Industry Data", url: "https://kpmg.com/de/en/services/advisory/deals-and-performance/cost-of-capital-and-multiples.html#industries" }
+        DE: { label: "Zu den Branchendaten", url: "https://kpmg.com/de/de/dienstleistungen/advisory/deals-und-performance/kapitalkosten-und-multiplikatoren.html#branchen" },
+    EN: { label: "Go to Industry Data", url: "https://kpmg.com/de/en/services/advisory/deals-and-performance/cost-of-capital-and-multiples.html#industries" }
+  },
+  mrp: {
+    DE: { label: "Marktdaten", url: "https://kpmg.com/de/de/dienstleistungen/advisory/deals-und-performance/marktrisikopraemie-und-basiszins.html" },
+    EN: { label: "Market Data", url: "https://kpmg.com/de/en/services/advisory/deals-and-performance/market-risk-premium.html" }
+        DE: { label: "Zu den Marktdaten", url: "https://kpmg.com/de/de/dienstleistungen/advisory/deals-und-performance/marktrisikopraemie-und-basiszins.html" },
+    EN: { label: "Go to Market Data", url: "https://kpmg.com/de/en/services/advisory/deals-and-performance/market-risk-premium.html" }
+  },
+  crp: {
+    DE: { label: "Länderdaten", url: "https://kpmg.com/de/de/dienstleistungen/advisory/deals-und-performance/laenderrisikopraemie.html" },
+    EN: { label: "Country Data", url: "https://kpmg.com/de/en/services/advisory/deals-and-performance/country-risk-premium.html" }
+        DE: { label: "Zu den Länderdaten", url: "https://kpmg.com/de/de/dienstleistungen/advisory/deals-und-performance/laenderrisikopraemie.html" },
+    EN: { label: "Go to Country Data", url: "https://kpmg.com/de/en/services/advisory/deals-and-performance/country-risk-premium.html" }
+  }
+};
+const renderCardHeader = (titleText, ctaKey, lang = "EN", showCta = false) => {
+  if (!showCta || !OVERVIEW_CTAS[ctaKey]) {
+    return `<h3 class="kpmg-chart-title">${titleText}</h3>`;
+  }
+  const cta = OVERVIEW_CTAS[ctaKey][lang === "DE" ? "DE" : "EN"];
+  return `
+        <div class="kpmg-card-header">
+          <h3 class="kpmg-chart-title">${titleText}</h3>
+          <a class="kpmg-cta-btn" href="${cta.url}">${cta.label}</a>
+        </div>
+      `;
+};
+const escapeXml = (str) => {
+  if (!str) return "";
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&apos;");
+};
 
-    function onCategoryChange() {
-      const cat = document.getElementById("categorySelect").value;
-      const tSelect = document.getElementById("templateSelect");
-      const templates = TEMPLATES[cat] || [];
+function onCategoryChange() {
+  const cat = document.getElementById("categorySelect").value;
+  const tSelect = document.getElementById("templateSelect");
+  const templates = TEMPLATES[cat] || [];
 
-      tSelect.innerHTML = templates.map(t => `<option value="${t.id}">${t.name}</option>`).join("");
-      renderPreview();
-    }
+  tSelect.innerHTML = templates.map(t => `<option value="${t.id}">${t.name}</option>`).join("");
+  renderPreview();
+}
 
-    function renderPreview() {
-      const cat = document.getElementById("categorySelect").value;
-      const templateId = document.getElementById("templateSelect").value;
-      const sector = document.getElementById("industrySelect").value;
-      const includeDropdown = document.getElementById("includeDropdownCheck").checked;
+function renderPreview() {
+  const cat = document.getElementById("categorySelect").value;
+  const templateId = document.getElementById("templateSelect").value;
+  const sector = document.getElementById("industrySelect").value;
+  const includeDropdown = document.getElementById("includeDropdownCheck").checked;
 
-      const templateObj = (TEMPLATES[cat] || []).find(t => t.id === templateId);
-      const sectorGroup = document.getElementById("sectorControlGroup");
-      if (templateObj && templateObj.needsSector) {
-        sectorGroup.style.display = "flex";
-      } else {
-        sectorGroup.style.display = "none";
+  const templateObj = (TEMPLATES[cat] || []).find(t => t.id === templateId);
+  const sectorGroup = document.getElementById("sectorControlGroup");
+  if (templateObj && templateObj.needsSector) {
+    sectorGroup.style.display = "flex";
+  } else {
+    sectorGroup.style.display = "none";
+  }
+
+  document.getElementById("endpointBadge").textContent = templateObj ? templateObj.ep : "";
+
+  let renderedHtml = "";
+  let title = "";
+  let subtitle = "";
+
+  // Route to template renderer
+  switch (templateId) {
+    case "wacc_band_over_time":
+      {
+        title = `${sector} - Weighted average cost of capital over time`;
+        subtitle = "Range of WACC (Teal Band) and Median of WACC (Navy Line) over quarters";
+        renderedHtml = renderWaccBandOverTime(sector, lang);
+        break;
       }
-
-      document.getElementById("endpointBadge").textContent = templateObj ? templateObj.ep : "";
-
-      let renderedHtml = "";
-      let title = "";
-      let subtitle = "";
-
-      // Route to template renderer
-      switch(templateId) {
-        case "wacc_band_over_time":
-          {
-            title = `${sector} - Weighted average cost of capital over time`;
-            subtitle = "Range of WACC (Teal Band) and Median of WACC (Navy Line) over quarters";
-            renderedHtml = renderWaccBandOverTime(sector, lang);
-            break;
-          }
-        case "wacc_params_table":
-          {
-            title = `${sector} - Weighted average cost of capital as at 30/09/2026`;
-            subtitle = "Detailed financial parameter breakdown (Cost of Equity & Cost of Debt)";
-            renderedHtml = renderWaccParamsTable(sector, lang);
-            break;
-          }
-        case "wacc_countries_table":
-          {
-            title = `${sector} - Origin of all companies included in the entire database`;
-            subtitle = "Number of analyzed companies grouped by country of origin";
-            renderedHtml = renderCountriesTable("WACC_Countries", sector, lang);
-            break;
-          }
-        case "wacc_subindustries_table":
-          {
-            title = `${sector} - Sub-sectors included in the entire database`;
-            subtitle = "Granular industry breakdown and sample count";
-            renderedHtml = renderSubIndustriesTable("WACC_SubIndustries", sector, lang);
-            break;
-          }
-        case "wacc_full_grid":
-          {
-            title = `${sector} - Complete Cost of Capital Dashboard`;
-            subtitle = "Comprehensive multi-component view for Cost of Capital";
-            renderedHtml = renderFullWaccGrid(sector);
-            break;
-          }
-        case "multiples_columns_over_time":
-          {
-            title = `${sector} - Average multiples over time`;
-            subtitle = "Dual column chart: Range of EBITDA (Navy) & EBIT (Cyan) multiples";
-            renderedHtml = renderMultiplesColumnsOverTime(sector);
-            break;
-          }
-        case "multiples_forecast_bars":
-          {
-            title = `${sector} - Average multiples as at 30/09/2026`;
-            subtitle = "Horizontal range comparisons: Actual (2026), +1Y Estimate (2027), +2Y Estimate (2028)";
-            renderedHtml = renderMultiplesForecastBars(sector);
-            break;
-          }
-        case "multiples_countries_table":
-          {
-            title = `${sector} - Origin of all companies (Multiples Database)`;
-            subtitle = "Companies count by country";
-            renderedHtml = renderCountriesTable("Multiples_Countries", sector);
-            break;
-          }
-        case "multiples_subindustries_table":
-          {
-            title = `${sector} - Sub-sectors included (Multiples Database)`;
-            subtitle = "Sub-industries breakdown";
-            renderedHtml = renderSubIndustriesTable("Multiples_SubIndustries", sector);
-            break;
-          }
-        case "multiples_full_grid":
-          {
-            title = `${sector} - Complete Multiples Dashboard`;
-            subtitle = "Multi-component view with columns, forecast bars, and origin tables";
-            renderedHtml = renderFullMultiplesGrid(sector);
-            break;
-          }
-        case "mrp_3line_trend":
-          {
-            title = "Total rate of return, risk-free rate and market risk premium for Germany over time";
-            subtitle = "Historical 3-line trend from Q3 2024 to Q3 2026";
-            renderedHtml = renderMrp3LineTrend();
-            break;
-          }
-        case "mrp_tenure_step_curve":
-          {
-            title = "Current risk-free rates";
-            subtitle = "Risk-free rate (rounded) step curve by Tenure (1 to 30 years)";
-            renderedHtml = renderTenureStepCurve();
-            break;
-          }
-        case "mrp_full_page":
-          {
-            title = "Market risk premium as at 30/09/2026";
-            subtitle = "The market risk premium for Germany proposed by KPMG as at 30/09/2026 is 5.25%.";
-            renderedHtml = renderFullMrpPage();
-            break;
-          }
-        case "crp_rating_lines":
-          {
-            title = "Country risk premium over time for countries with BBB rating codes";
-            subtitle = "Trends across BBB-, BBB, and BBB+ ratings";
-            renderedHtml = renderCrpRatingLines();
-            break;
-          }
-        case "crp_countries_table":
-          {
-            title = "Country risk premium for selected countries at current reporting date";
-            subtitle = "6 Months, 1 Year, and 2 Years tenor spreads";
-            renderedHtml = renderSelectedCountriesCrpTable();
-            break;
-          }
-        case "crp_full_page":
-          {
-            title = "Country risk premia as at 30/09/2026";
-            subtitle = "Average country risk premium for BBB rating is 1.10%";
-            renderedHtml = renderFullCrpPage();
-            break;
-          }
-        case "ov_wacc_horiz":
-          {
-            title = "Current weighted average cost of capital (WACC)";
-            subtitle = "Horizontal range bars across all 13 industries";
-            renderedHtml = renderOverviewWaccHoriz();
-            break;
-          }
-        case "ov_multiples_horiz":
-          {
-            title = "Current Industry Multiple Ranges";
-            subtitle = "Horizontal dual range bars (EBITDA & EBIT) across all industries";
-            renderedHtml = renderOverviewMultiplesHoriz();
-            break;
-          }
-        case "ov_crp_bars":
-          {
-            title = "Current country risk premium per rating";
-            subtitle = "Stepped floating range bars (AA to CCC)";
-            renderedHtml = renderOverviewCrpBars();
-            break;
-          }
-        case "ov_full_grid":
-          {
-            title = "Cost of Capital & Multiples Overview Dashboard";
-            subtitle = "Complete Executive Overview Dashboard";
-            renderedHtml = renderFullOverviewGrid();
-            break;
-          }
-        default:
-          renderedHtml = `<p>Please select a template</p>`;
+    case "wacc_params_table":
+      {
+        title = `${sector} - Weighted average cost of capital as at 30/09/2026`;
+        subtitle = "Detailed financial parameter breakdown (Cost of Equity & Cost of Debt)";
+        renderedHtml = renderWaccParamsTable(sector, lang);
+        break;
       }
+    case "wacc_countries_table":
+      {
+        title = `${sector} - Origin of all companies included in the entire database`;
+        subtitle = "Number of analyzed companies grouped by country of origin";
+        renderedHtml = renderCountriesTable("WACC_Countries", sector, lang);
+        break;
+      }
+    case "wacc_subindustries_table":
+      {
+        title = `${sector} - Sub-sectors included in the entire database`;
+        subtitle = "Granular industry breakdown and sample count";
+        renderedHtml = renderSubIndustriesTable("WACC_SubIndustries", sector, lang);
+        break;
+      }
+    case "wacc_full_grid":
+      {
+        title = `${sector} - Complete Cost of Capital Dashboard`;
+        subtitle = "Comprehensive multi-component view for Cost of Capital";
+        renderedHtml = renderFullWaccGrid(sector);
+        break;
+      }
+    case "multiples_columns_over_time":
+      {
+        title = `${sector} - Average multiples over time`;
+        subtitle = "Dual column chart: Range of EBITDA (Navy) & EBIT (Cyan) multiples";
+        renderedHtml = renderMultiplesColumnsOverTime(sector);
+        break;
+      }
+    case "multiples_forecast_bars":
+      {
+        title = `${sector} - Average multiples as at 30/09/2026`;
+        subtitle = "Horizontal range comparisons: Actual (2026), +1Y Estimate (2027), +2Y Estimate (2028)";
+        renderedHtml = renderMultiplesForecastBars(sector);
+        break;
+      }
+    case "multiples_countries_table":
+      {
+        title = `${sector} - Origin of all companies (Multiples Database)`;
+        subtitle = "Companies count by country";
+        renderedHtml = renderCountriesTable("Multiples_Countries", sector);
+        break;
+      }
+    case "multiples_subindustries_table":
+      {
+        title = `${sector} - Sub-sectors included (Multiples Database)`;
+        subtitle = "Sub-industries breakdown";
+        renderedHtml = renderSubIndustriesTable("Multiples_SubIndustries", sector);
+        break;
+      }
+    case "multiples_full_grid":
+      {
+        title = `${sector} - Complete Multiples Dashboard`;
+        subtitle = "Multi-component view with columns, forecast bars, and origin tables";
+        renderedHtml = renderFullMultiplesGrid(sector);
+        break;
+      }
+    case "mrp_3line_trend":
+      {
+        title = "Total rate of return, risk-free rate and market risk premium for Germany over time";
+        subtitle = "Historical 3-line trend from Q3 2024 to Q3 2026";
+        renderedHtml = renderMrp3LineTrend();
+        break;
+      }
+    case "mrp_tenure_step_curve":
+      {
+        title = "Current risk-free rates";
+        subtitle = "Risk-free rate (rounded) step curve by Tenure (1 to 30 years)";
+        renderedHtml = renderTenureStepCurve();
+        break;
+      }
+    case "mrp_full_page":
+      {
+        title = "Market risk premium as at 30/09/2026";
+        subtitle = "The market risk premium for Germany proposed by KPMG as at 30/09/2026 is 5.25%.";
+        renderedHtml = renderFullMrpPage();
+        break;
+      }
+    case "crp_rating_lines":
+      {
+        title = "Country risk premium over time for countries with BBB rating codes";
+        subtitle = "Trends across BBB-, BBB, and BBB+ ratings";
+        renderedHtml = renderCrpRatingLines();
+        break;
+      }
+    case "crp_countries_table":
+      {
+        title = "Country risk premium for selected countries at current reporting date";
+        subtitle = "6 Months, 1 Year, and 2 Years tenor spreads";
+        renderedHtml = renderSelectedCountriesCrpTable();
+        break;
+      }
+    case "crp_full_page":
+      {
+        title = "Country risk premia as at 30/09/2026";
+        subtitle = "Average country risk premium for BBB rating is 1.10%";
+        renderedHtml = renderFullCrpPage();
+        break;
+      }
+    case "ov_wacc_horiz":
+      {
+        title = "Current weighted average cost of capital (WACC)";
+        subtitle = "Horizontal range bars across all 13 industries";
+        renderedHtml = renderOverviewWaccHoriz();
+        break;
+      }
+    case "ov_multiples_horiz":
+      {
+        title = "Current Industry Multiple Ranges";
+        subtitle = "Horizontal dual range bars (EBITDA & EBIT) across all industries";
+        renderedHtml = renderOverviewMultiplesHoriz();
+        break;
+      }
+    case "ov_crp_bars":
+      {
+        title = "Current country risk premium per rating";
+        subtitle = "Stepped floating range bars (AA to CCC)";
+        renderedHtml = renderOverviewCrpBars();
+        break;
+      }
+    case "ov_full_grid":
+      {
+        title = "Cost of Capital & Multiples Overview Dashboard";
+        subtitle = "Complete Executive Overview Dashboard";
+        renderedHtml = renderFullOverviewGrid();
+        break;
+      }
+    default:
+      renderedHtml = `<p>Please select a template</p>`;
+  }
 
-      document.getElementById("stageTitleHeading").textContent = title;
-      document.getElementById("stageSubtitleText").textContent = subtitle;
-      document.getElementById("stageContainer").innerHTML = renderedHtml;
+  document.getElementById("stageTitleHeading").textContent = title;
+  document.getElementById("stageSubtitleText").textContent = subtitle;
+  document.getElementById("stageContainer").innerHTML = renderedHtml;
 
-      // Generate the self-contained code snippet for AEM with FULL JSON-LD DATA
-      updateGeneratedCode(renderedHtml, title, templateId, sector, templateObj);
-    }
+  // Generate the self-contained code snippet for AEM with FULL JSON-LD DATA
+  updateGeneratedCode(renderedHtml, title, templateId, sector, templateObj);
+}
 
-    /* =========================================================================
-       TEMPLATE RENDERERS
-       ========================================================================= */
+/* =========================================================================
+   TEMPLATE RENDERERS
+   ========================================================================= */
 
-    // 1. WACC Area Band + Median Line Over Time
-    function renderWaccBandOverTime(sector, lang = "EN") {
-      const rows = (DB.WACC_Values || []).filter(d => (d.Sector_name_EN === sector || d.Sector_name_DE === sector)).sort((a,b) => a.Date_Data.localeCompare(b.Date_Data));
-      if (!rows.length) return `<p>No WACC data for ${sector}</p>`;
+// 1. WACC Area Band + Median Line Over Time
+function renderWaccBandOverTime(sector, lang = "EN") {
+  const rows = (DB.WACC_Values || []).filter(d => (d.Sector_name_EN === sector || d.Sector_name_DE === sector)).sort((a, b) => a.Date_Data.localeCompare(b.Date_Data));
+  if (!rows.length) return `<p>No WACC data for ${sector}</p>`;
 
-      const w = 640, h = 340;
-      const pL = 75, pR = 30, pT = 25, pB = 65;
-      const cW = w - pL - pR, cH = h - pT - pB;
+  const w = 640, h = 340;
+  const pL = 75, pR = 30, pT = 25, pB = 65;
+  const cW = w - pL - pR, cH = h - pT - pB;
 
-      const minVal = 0.04, maxVal = 0.12; // 4.00% to 12.00% matching KPMG reference
-      const scaleX = (i) => pL + (i / (rows.length - 1)) * cW;
-      const scaleY = (v) => pT + cH - ((v - minVal) / (maxVal - minVal)) * cH;
+  const minVal = 0.04, maxVal = 0.12; // 4.00% to 12.00% matching KPMG reference
+  const scaleX = (i) => pL + (i / (rows.length - 1)) * cW;
+  const scaleY = (v) => pT + cH - ((v - minVal) / (maxVal - minVal)) * cH;
 
-      let gridLines = "";
-      for (let v = 0.04; v <= 0.1201; v += 0.01) {
-        const y = scaleY(v);
-        gridLines += `
+  let gridLines = "";
+  for (let v = 0.04; v <= 0.1201; v += 0.01) {
+    const y = scaleY(v);
+    gridLines += `
           <line x1="${pL}" y1="${y}" x2="${w - pR}" y2="${y}" stroke="#E2E8F0" stroke-width="1"/>
           <text x="${pL - 10}" y="${y + 4}" fill="#666" font-size="10.5" text-anchor="end">${fmtNum(v * 100, 2, lang)} %</text>
         `;
-      }
+  }
 
-      let upperPts = rows.map((r, i) => `${scaleX(i)},${scaleY(r.WACC_Value_Upper)}`).join(" ");
-      let lowerPts = rows.slice().reverse().map((r, i) => `${scaleX(rows.length - 1 - i)},${scaleY(r.WACC_Value_Lower)}`).join(" ");
-      let bandD = `M ${upperPts} L ${lowerPts} Z`;
-      let medD = rows.map((r, i) => `${i === 0 ? 'M' : 'L'} ${scaleX(i)} ${scaleY(r.WACC_Value_Median)}`).join(" ");
+  let upperPts = rows.map((r, i) => `${scaleX(i)},${scaleY(r.WACC_Value_Upper)}`).join(" ");
+  let lowerPts = rows.slice().reverse().map((r, i) => `${scaleX(rows.length - 1 - i)},${scaleY(r.WACC_Value_Lower)}`).join(" ");
+  let bandD = `M ${upperPts} L ${lowerPts} Z`;
+  let medD = rows.map((r, i) => `${i === 0 ? 'M' : 'L'} ${scaleX(i)} ${scaleY(r.WACC_Value_Median)}`).join(" ");
 
-      // Two-row centered Quarter & Year labels (Q on 1st row, Year on 2nd row)
-      let xLabels = rows.map((r, i) => {
-        const parts = fmtDateQ(r.Date_Data).split(" ");
-        const qStr = parts[0] || "";
-        const yrStr = parts[1] || "";
-        return `
+  // Two-row centered Quarter & Year labels (Q on 1st row, Year on 2nd row)
+  let xLabels = rows.map((r, i) => {
+    const parts = fmtDateQ(r.Date_Data).split(" ");
+    const qStr = parts[0] || "";
+    const yrStr = parts[1] || "";
+    return `
           <text x="${scaleX(i)}" y="${pT + cH + 16}" fill="#666" font-size="10.5" font-weight="500" text-anchor="middle">${qStr}</text>
           <text x="${scaleX(i)}" y="${pT + cH + 29}" fill="#666" font-size="10" text-anchor="middle">${yrStr}</text>
         `;
-      }).join("");
+  }).join("");
 
-      const legend = `
+  const legend = `
         <g transform="translate(${w / 2 - 120}, ${pT + cH + 48})">
           <rect x="0" y="-3" width="22" height="6" fill="#00338D"/>
           <text x="28" y="3" font-size="11" fill="#333" font-family="Inter, Arial, sans-serif">${(I18N[lang] || I18N.EN).median_wacc}</text>
@@ -540,7 +572,7 @@ const TEMPLATES = {
         </g>
       `;
 
-      return `
+  return `
         <div style="background:#fff; padding:6px 0;">
           <h3 class="kpmg-chart-title">${sector} - ${(I18N[lang] || I18N.EN).wacc_band_title}</h3>
           <svg viewBox="0 0 ${w} ${h}" style="width:100%; height:auto;">
@@ -556,139 +588,139 @@ const TEMPLATES = {
 
             <!-- Range of WACC Hitboxes (Triggers ONLY when hovering on the light blue area) -->
             ${rows.map((r, i) => {
-              const parts = fmtDateQ(r.Date_Data).split(" ");
-              const qHeader = `${parts[0] || ""} ${parts[1] || ""}`;
-              const colW = cW / (rows.length - 1);
-              const xL = scaleX(i) - colW / 2;
-              const yTop = scaleY(r.WACC_Value_Upper);
-              const yBottom = scaleY(r.WACC_Value_Lower);
-              const bandH = Math.max(yBottom - yTop, 8);
-              const rangeTip = `&lt;div style='font-weight:700; color:#FFFFFF; margin-bottom:5px; font-size:12px;'&gt;${qHeader}&lt;/div&gt;&lt;div style='display:flex; align-items:center; gap:6px; font-size:11.5px; color:#E2E8F0;'&gt;&lt;span style='display:inline-block; width:10px; height:10px; background:#00b8f5; border:1px solid #FFFFFF; border-radius:0px; box-sizing:border-box; flex-shrink:0;'&gt;&lt;/span&gt;&lt;span&gt;${(I18N[lang] || I18N.EN).range_wacc}: &lt;span style='color:#FFFFFF; font-weight:normal;'&gt;[${fmtPct(r.WACC_Value_Lower, lang)}, ${fmtPct(r.WACC_Value_Upper, lang)}]&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;`;
-              return `
+    const parts = fmtDateQ(r.Date_Data).split(" ");
+    const qHeader = `${parts[0] || ""} ${parts[1] || ""}`;
+    const colW = cW / (rows.length - 1);
+    const xL = scaleX(i) - colW / 2;
+    const yTop = scaleY(r.WACC_Value_Upper);
+    const yBottom = scaleY(r.WACC_Value_Lower);
+    const bandH = Math.max(yBottom - yTop, 8);
+    const rangeTip = `&lt;div style='font-weight:700; color:#FFFFFF; margin-bottom:5px; font-size:12px;'&gt;${qHeader}&lt;/div&gt;&lt;div style='display:flex; align-items:center; gap:6px; font-size:11.5px; color:#E2E8F0;'&gt;&lt;span style='display:inline-block; width:10px; height:10px; background:#00b8f5; border:1px solid #FFFFFF; border-radius:0px; box-sizing:border-box; flex-shrink:0;'&gt;&lt;/span&gt;&lt;span&gt;${(I18N[lang] || I18N.EN).range_wacc}: &lt;span style='color:#FFFFFF; font-weight:normal;'&gt;[${fmtPct(r.WACC_Value_Lower, lang)}, ${fmtPct(r.WACC_Value_Upper, lang)}]&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;`;
+    return `
                 <g class="has-tooltip" data-tooltip="${rangeTip}" style="cursor:pointer;">
                   <rect x="${xL}" y="${yTop}" width="${colW}" height="${bandH}" fill="transparent" />
                 </g>
               `;
-            }).join("")}
+  }).join("")}
 
             <!-- Median of WACC Hitboxes (Placed on top so hovering on the navy line triggers ONLY Median) -->
             ${rows.map((r, i) => {
-              const parts = fmtDateQ(r.Date_Data).split(" ");
-              const qHeader = `${parts[0] || ""} ${parts[1] || ""}`;
-              const colW = cW / (rows.length - 1);
-              const xL = scaleX(i) - colW / 2;
-              const yMed = scaleY(r.WACC_Value_Median);
-              const medTip = `&lt;div style='font-weight:700; color:#FFFFFF; margin-bottom:5px; font-size:12px;'&gt;${qHeader}&lt;/div&gt;&lt;div style='display:flex; align-items:center; gap:6px; font-size:11.5px; color:#E2E8F0;'&gt;&lt;span style='display:inline-block; width:10px; height:10px; background:#00338D; border:1px solid #FFFFFF; border-radius:0px; box-sizing:border-box; flex-shrink:0;'&gt;&lt;/span&gt;&lt;span&gt;${(I18N[lang] || I18N.EN).median_wacc}: &lt;span style='color:#FFFFFF; font-weight:normal;'&gt;${fmtPct(r.WACC_Value_Median, lang)}&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;`;
-              return `
+    const parts = fmtDateQ(r.Date_Data).split(" ");
+    const qHeader = `${parts[0] || ""} ${parts[1] || ""}`;
+    const colW = cW / (rows.length - 1);
+    const xL = scaleX(i) - colW / 2;
+    const yMed = scaleY(r.WACC_Value_Median);
+    const medTip = `&lt;div style='font-weight:700; color:#FFFFFF; margin-bottom:5px; font-size:12px;'&gt;${qHeader}&lt;/div&gt;&lt;div style='display:flex; align-items:center; gap:6px; font-size:11.5px; color:#E2E8F0;'&gt;&lt;span style='display:inline-block; width:10px; height:10px; background:#00338D; border:1px solid #FFFFFF; border-radius:0px; box-sizing:border-box; flex-shrink:0;'&gt;&lt;/span&gt;&lt;span&gt;${(I18N[lang] || I18N.EN).median_wacc}: &lt;span style='color:#FFFFFF; font-weight:normal;'&gt;${fmtPct(r.WACC_Value_Median, lang)}&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;`;
+    return `
                 <g class="has-tooltip median-point" data-tooltip="${medTip}" style="cursor:pointer;">
                   <rect x="${xL}" y="${yMed - 10}" width="${colW}" height="20" fill="transparent" />
                 </g>
               `;
-            }).join("")}
+  }).join("")}
             ${xLabels}
             ${legend}
             <!-- Rotated Y-axis label with plenty of clearance from percentage values -->
-            <text x="18" y="${pT + cH/2}" fill="#666" font-size="11" transform="rotate(-90 18 ${pT + cH/2})" text-anchor="middle">WACC (in %)</text>
+            <text x="18" y="${pT + cH / 2}" fill="#666" font-size="11" transform="rotate(-90 18 ${pT + cH / 2})" text-anchor="middle">WACC (in %)</text>
           </svg>
         </div>
       `;
+}
+
+// 2. Multiples Over Time Dual Columns
+function renderMultiplesColumnsOverTime(sector, lang = "EN") {
+  const dict = I18N[lang] || I18N.EN;
+  const ebitLabel = lang === "DE" ? "Bandbreite der EBIT-Multiplikatoren" : "Range of EBIT multiples";
+  const ebitdaLabel = lang === "DE" ? "Bandbreite der EBITDA-Multiplikatoren" : "Range of EBITDA multiples";
+  const allRows = (DB.Multiples_Values || []).filter(d => (d.Sector_name_EN === sector || d.Sector_name_DE === sector));
+  const dates = [...new Set(allRows.map(d => d.Date_Data))].sort();
+
+  const w = 620, h = 320;
+  const pL = 50, pR = 25, pT = 30, pB = 60;
+  const cW = w - pL - pR, cH = h - pT - pB;
+
+  // Check max value for this sector
+  const maxDataVal = Math.max(
+    ...allRows.map(r => Math.max(Number(r.Multiple_Value_Upper || 0), Number(r.Multiple_Value_Lower || 0))),
+    0
+  );
+
+  // Tiered Y-axis scale:
+  // value 20+ -> 25.0x, 25+ -> 30.0x, 30+ -> 35.0x, 35+ -> 40.0x, 40+ -> 45.0x, 45+ -> 50.0x, 50+ -> 60.0x
+  let maxVal = 25.0;
+  let step = 5.0;
+  if (maxDataVal > 50.0) {
+    maxVal = 60.0;
+    step = 10.0;
+    if (maxDataVal > 60.0) {
+      maxVal = Math.ceil(maxDataVal / 10) * 10;
     }
+  } else if (maxDataVal > 45.0) {
+    maxVal = 50.0;
+    step = 5.0;
+  } else if (maxDataVal > 40.0) {
+    maxVal = 45.0;
+    step = 5.0;
+  } else if (maxDataVal > 35.0) {
+    maxVal = 40.0;
+    step = 5.0;
+  } else if (maxDataVal > 30.0) {
+    maxVal = 35.0;
+    step = 5.0;
+  } else if (maxDataVal > 25.0) {
+    maxVal = 30.0;
+    step = 5.0;
+  } else if (maxDataVal > 20.0) {
+    maxVal = 25.0;
+    step = 5.0;
+  } else {
+    maxVal = 20.0;
+    step = 5.0;
+  }
 
-    // 2. Multiples Over Time Dual Columns
-    function renderMultiplesColumnsOverTime(sector, lang = "EN") {
-      const dict = I18N[lang] || I18N.EN;
-      const ebitLabel = lang === "DE" ? "Bandbreite der EBIT-Multiplikatoren" : "Range of EBIT multiples";
-      const ebitdaLabel = lang === "DE" ? "Bandbreite der EBITDA-Multiplikatoren" : "Range of EBITDA multiples";
-      const allRows = (DB.Multiples_Values || []).filter(d => (d.Sector_name_EN === sector || d.Sector_name_DE === sector));
-      const dates = [...new Set(allRows.map(d => d.Date_Data))].sort();
+  const scaleY = (v) => pT + cH - (v / maxVal) * cH;
+  const colGroupW = cW / (dates.length || 1);
 
-      const w = 620, h = 320;
-      const pL = 50, pR = 25, pT = 30, pB = 60;
-      const cW = w - pL - pR, cH = h - pT - pB;
-
-      // Check max value for this sector
-      const maxDataVal = Math.max(
-        ...allRows.map(r => Math.max(Number(r.Multiple_Value_Upper || 0), Number(r.Multiple_Value_Lower || 0))),
-        0
-      );
-
-      // Tiered Y-axis scale:
-      // value 20+ -> 25.0x, 25+ -> 30.0x, 30+ -> 35.0x, 35+ -> 40.0x, 40+ -> 45.0x, 45+ -> 50.0x, 50+ -> 60.0x
-      let maxVal = 25.0;
-      let step = 5.0;
-      if (maxDataVal > 50.0) {
-        maxVal = 60.0;
-        step = 10.0;
-        if (maxDataVal > 60.0) {
-          maxVal = Math.ceil(maxDataVal / 10) * 10;
-        }
-      } else if (maxDataVal > 45.0) {
-        maxVal = 50.0;
-        step = 5.0;
-      } else if (maxDataVal > 40.0) {
-        maxVal = 45.0;
-        step = 5.0;
-      } else if (maxDataVal > 35.0) {
-        maxVal = 40.0;
-        step = 5.0;
-      } else if (maxDataVal > 30.0) {
-        maxVal = 35.0;
-        step = 5.0;
-      } else if (maxDataVal > 25.0) {
-        maxVal = 30.0;
-        step = 5.0;
-      } else if (maxDataVal > 20.0) {
-        maxVal = 25.0;
-        step = 5.0;
-      } else {
-        maxVal = 20.0;
-        step = 5.0;
-      }
-
-      const scaleY = (v) => pT + cH - (v / maxVal) * cH;
-      const colGroupW = cW / (dates.length || 1);
-
-      let gridLines = "";
-      for (let v = 0; v <= maxVal + 0.01; v += step) {
-        const y = scaleY(v);
-        gridLines += `
+  let gridLines = "";
+  for (let v = 0; v <= maxVal + 0.01; v += step) {
+    const y = scaleY(v);
+    gridLines += `
           <line x1="${pL}" y1="${y}" x2="${w - pR}" y2="${y}" stroke="#E2E8F0" stroke-width="1"/>
           <text x="${pL - 8}" y="${y + 4}" fill="#666" font-size="10.5" text-anchor="end">${fmtNum(v, 1, lang)} x</text>
         `;
-      }
+  }
 
-      let bars = "";
-      dates.forEach((d, i) => {
-        const gX = pL + i * colGroupW;
-        const ebitda = allRows.find(x => x.Multiple_Name === "EBITDA-Multiple" && x.Date_Data === d);
-        const ebit = allRows.find(x => x.Multiple_Name === "EBIT-Multiple" && x.Date_Data === d);
+  let bars = "";
+  dates.forEach((d, i) => {
+    const gX = pL + i * colGroupW;
+    const ebitda = allRows.find(x => x.Multiple_Name === "EBITDA-Multiple" && x.Date_Data === d);
+    const ebit = allRows.find(x => x.Multiple_Name === "EBIT-Multiple" && x.Date_Data === d);
 
-        const parts = fmtDateQ(d).split(" ");
-        const qStr = parts[0] || "";
-        const yrStr = parts[1] || "";
-        const qHeader = `${qStr}, ${yrStr}`;
+    const parts = fmtDateQ(d).split(" ");
+    const qStr = parts[0] || "";
+    const yrStr = parts[1] || "";
+    const qHeader = `${qStr}, ${yrStr}`;
 
-        const bW = 10;
-        if (ebitda) {
-          const yU = scaleY(ebitda.Multiple_Value_Upper);
-          const yL = scaleY(ebitda.Multiple_Value_Lower);
-          const ebitdaTip = `&lt;div style='font-weight:700; color:#FFFFFF; margin-bottom:5px; font-size:12px;'&gt;${qHeader}&lt;/div&gt;&lt;div style='display:flex; align-items:center; gap:6px; font-size:11.5px; color:#E2E8F0;'&gt;&lt;span style='display:inline-block; width:10px; height:10px; background:#00338D; border:1px solid #FFFFFF; border-radius:0px; box-sizing:border-box;'&gt;&lt;/span&gt;&lt;span&gt;${ebitdaLabel} [${fmtNum(ebitda.Multiple_Value_Lower, 1, lang)}x, ${fmtNum(ebitda.Multiple_Value_Upper, 1, lang)}x]&lt;/span&gt;&lt;/div&gt;`;
-          bars += `<rect class="has-tooltip" data-tooltip="${ebitdaTip}" x="${gX + colGroupW*0.25 - bW/2}" y="${yU}" width="${bW}" height="${Math.max(yL - yU, 4)}" fill="#00338D" style="cursor:pointer;"/>`;
-        }
-        if (ebit) {
-          const yU = scaleY(ebit.Multiple_Value_Upper);
-          const yL = scaleY(ebit.Multiple_Value_Lower);
-          const ebitTip = `&lt;div style='font-weight:700; color:#FFFFFF; margin-bottom:5px; font-size:12px;'&gt;${qHeader}&lt;/div&gt;&lt;div style='display:flex; align-items:center; gap:6px; font-size:11.5px; color:#E2E8F0;'&gt;&lt;span style='display:inline-block; width:10px; height:10px; background:#00b8f5; border:1px solid #FFFFFF; border-radius:0px; box-sizing:border-box;'&gt;&lt;/span&gt;&lt;span&gt;${ebitLabel} [${fmtNum(ebit.Multiple_Value_Lower, 1, lang)}x, ${fmtNum(ebit.Multiple_Value_Upper, 1, lang)}x]&lt;/span&gt;&lt;/div&gt;`;
-          bars += `<rect class="has-tooltip" data-tooltip="${ebitTip}" x="${gX + colGroupW*0.65 - bW/2}" y="${yU}" width="${bW}" height="${Math.max(yL - yU, 4)}" fill="#00b8f5" style="cursor:pointer;"/>`;
-        }
+    const bW = 10;
+    if (ebitda) {
+      const yU = scaleY(ebitda.Multiple_Value_Upper);
+      const yL = scaleY(ebitda.Multiple_Value_Lower);
+      const ebitdaTip = `&lt;div style='font-weight:700; color:#FFFFFF; margin-bottom:5px; font-size:12px;'&gt;${qHeader}&lt;/div&gt;&lt;div style='display:flex; align-items:center; gap:6px; font-size:11.5px; color:#E2E8F0;'&gt;&lt;span style='display:inline-block; width:10px; height:10px; background:#00338D; border:1px solid #FFFFFF; border-radius:0px; box-sizing:border-box;'&gt;&lt;/span&gt;&lt;span&gt;${ebitdaLabel} [${fmtNum(ebitda.Multiple_Value_Lower, 1, lang)}x, ${fmtNum(ebitda.Multiple_Value_Upper, 1, lang)}x]&lt;/span&gt;&lt;/div&gt;`;
+      bars += `<rect class="has-tooltip" data-tooltip="${ebitdaTip}" x="${gX + colGroupW * 0.25 - bW / 2}" y="${yU}" width="${bW}" height="${Math.max(yL - yU, 4)}" fill="#00338D" style="cursor:pointer;"/>`;
+    }
+    if (ebit) {
+      const yU = scaleY(ebit.Multiple_Value_Upper);
+      const yL = scaleY(ebit.Multiple_Value_Lower);
+      const ebitTip = `&lt;div style='font-weight:700; color:#FFFFFF; margin-bottom:5px; font-size:12px;'&gt;${qHeader}&lt;/div&gt;&lt;div style='display:flex; align-items:center; gap:6px; font-size:11.5px; color:#E2E8F0;'&gt;&lt;span style='display:inline-block; width:10px; height:10px; background:#00b8f5; border:1px solid #FFFFFF; border-radius:0px; box-sizing:border-box;'&gt;&lt;/span&gt;&lt;span&gt;${ebitLabel} [${fmtNum(ebit.Multiple_Value_Lower, 1, lang)}x, ${fmtNum(ebit.Multiple_Value_Upper, 1, lang)}x]&lt;/span&gt;&lt;/div&gt;`;
+      bars += `<rect class="has-tooltip" data-tooltip="${ebitTip}" x="${gX + colGroupW * 0.65 - bW / 2}" y="${yU}" width="${bW}" height="${Math.max(yL - yU, 4)}" fill="#00b8f5" style="cursor:pointer;"/>`;
+    }
 
-        bars += `
-          <text x="${gX + colGroupW/2}" y="${h - pB + 16}" fill="#666" font-size="10" font-weight="500" text-anchor="middle">${qStr}</text>
-          <text x="${gX + colGroupW/2}" y="${h - pB + 29}" fill="#666" font-size="9.5" text-anchor="middle">${yrStr}</text>
+    bars += `
+          <text x="${gX + colGroupW / 2}" y="${h - pB + 16}" fill="#666" font-size="10" font-weight="500" text-anchor="middle">${qStr}</text>
+          <text x="${gX + colGroupW / 2}" y="${h - pB + 29}" fill="#666" font-size="9.5" text-anchor="middle">${yrStr}</text>
         `;
-      });
+  });
 
-      const legend = `
+  const legend = `
         <g transform="translate(${lang === "DE" ? w / 2 - 260 : w / 2 - 190}, ${h - 15})">
           <rect x="0" y="0" width="12" height="12" fill="#00338D"/>
           <text x="18" y="10" font-size="11" fill="#333">${ebitdaLabel}</text>
@@ -697,7 +729,7 @@ const TEMPLATES = {
         </g>
       `;
 
-      return `
+  return `
         <div style="background:#fff; padding:6px 0;">
           <h3 class="kpmg-chart-title">${sector} - ${dict.multiples_trend_title}</h3>
           <svg viewBox="0 0 ${w} ${h}" style="width:100%; height:auto;">
@@ -710,100 +742,100 @@ const TEMPLATES = {
           </svg>
         </div>
       `;
+}
+
+// 3. Multiples Forecast Horizon Bars
+function renderMultiplesForecastBars(sector, lang = "EN") {
+  const dict = I18N[lang] || I18N.EN;
+  const ebitLabel = lang === "DE" ? "Bandbreite der EBIT-Multiplikatoren" : "Range of EBIT multiples";
+  const ebitdaLabel = lang === "DE" ? "Bandbreite der EBITDA-Multiplikatoren" : "Range of EBITDA multiples";
+  const allRows = (DB.Multiples_Values || []).filter(d => (d.Sector_name_EN === sector || d.Sector_name_DE === sector));
+  const latestDate = allRows.reduce((m, r) => r.Date_Data > m ? r.Date_Data : m, "");
+  const currentRows = allRows.filter(r => r.Date_Data === latestDate);
+
+  const horizons = [
+    { label: lang === "DE" ? "+2J Prognose (2028)" : "+2 Year Estimate (2028)", date: "2028-12-31" },
+    { label: lang === "DE" ? "+1J Prognose (2027)" : "+1 Year Estimate (2027)", date: "2027-12-31" },
+    { label: lang === "DE" ? "Ist (2026)" : "Actual (2026)", date: "2026-12-31" }
+  ];
+
+  const w = 620, h = 260;
+  const pL = 160, pR = 30, pT = 20, pB = 60;
+  const cW = w - pL - pR, cH = h - pT - pB;
+
+  // Check max value for current forecast rows
+  const maxDataX = Math.max(
+    ...currentRows.map(r => Math.max(Number(r.Multiple_Value_Upper || 0), Number(r.Multiple_Value_Lower || 0))),
+    0
+  );
+  // Tiered X-axis scale:
+  // value 20+ -> 25.0x, 25+ -> 30.0x, 30+ -> 35.0x, 35+ -> 40.0x, 40+ -> 45.0x, 45+ -> 50.0x, 50+ -> 60.0x
+  let maxX = 25.0;
+  let stepX = 5.0;
+  if (maxDataX > 50.0) {
+    maxX = 60.0;
+    stepX = 10.0;
+    if (maxDataX > 60.0) {
+      maxX = Math.ceil(maxDataX / 10) * 10;
     }
+  } else if (maxDataX > 45.0) {
+    maxX = 50.0;
+    stepX = 5.0;
+  } else if (maxDataX > 40.0) {
+    maxX = 45.0;
+    stepX = 5.0;
+  } else if (maxDataX > 35.0) {
+    maxX = 40.0;
+    stepX = 5.0;
+  } else if (maxDataX > 30.0) {
+    maxX = 35.0;
+    stepX = 5.0;
+  } else if (maxDataX > 25.0) {
+    maxX = 30.0;
+    stepX = 5.0;
+  } else if (maxDataX > 20.0) {
+    maxX = 25.0;
+    stepX = 5.0;
+  } else {
+    maxX = 20.0;
+    stepX = 5.0;
+  }
 
-    // 3. Multiples Forecast Horizon Bars
-    function renderMultiplesForecastBars(sector, lang = "EN") {
-      const dict = I18N[lang] || I18N.EN;
-      const ebitLabel = lang === "DE" ? "Bandbreite der EBIT-Multiplikatoren" : "Range of EBIT multiples";
-      const ebitdaLabel = lang === "DE" ? "Bandbreite der EBITDA-Multiplikatoren" : "Range of EBITDA multiples";
-      const allRows = (DB.Multiples_Values || []).filter(d => (d.Sector_name_EN === sector || d.Sector_name_DE === sector));
-      const latestDate = allRows.reduce((m, r) => r.Date_Data > m ? r.Date_Data : m, "");
-      const currentRows = allRows.filter(r => r.Date_Data === latestDate);
+  const scaleX = (v) => pL + (v / maxX) * cW;
 
-      const horizons = [
-        { label: lang === "DE" ? "+2J Prognose (2028)" : "+2 Year Estimate (2028)", date: "2028-12-31" },
-        { label: lang === "DE" ? "+1J Prognose (2027)" : "+1 Year Estimate (2027)", date: "2027-12-31" },
-        { label: lang === "DE" ? "Ist (2026)" : "Actual (2026)", date: "2026-12-31" }
-      ];
-
-      const w = 620, h = 260;
-      const pL = 160, pR = 30, pT = 20, pB = 60;
-      const cW = w - pL - pR, cH = h - pT - pB;
-
-      // Check max value for current forecast rows
-      const maxDataX = Math.max(
-        ...currentRows.map(r => Math.max(Number(r.Multiple_Value_Upper || 0), Number(r.Multiple_Value_Lower || 0))),
-        0
-      );
-      // Tiered X-axis scale:
-      // value 20+ -> 25.0x, 25+ -> 30.0x, 30+ -> 35.0x, 35+ -> 40.0x, 40+ -> 45.0x, 45+ -> 50.0x, 50+ -> 60.0x
-      let maxX = 25.0;
-      let stepX = 5.0;
-      if (maxDataX > 50.0) {
-        maxX = 60.0;
-        stepX = 10.0;
-        if (maxDataX > 60.0) {
-          maxX = Math.ceil(maxDataX / 10) * 10;
-        }
-      } else if (maxDataX > 45.0) {
-        maxX = 50.0;
-        stepX = 5.0;
-      } else if (maxDataX > 40.0) {
-        maxX = 45.0;
-        stepX = 5.0;
-      } else if (maxDataX > 35.0) {
-        maxX = 40.0;
-        stepX = 5.0;
-      } else if (maxDataX > 30.0) {
-        maxX = 35.0;
-        stepX = 5.0;
-      } else if (maxDataX > 25.0) {
-        maxX = 30.0;
-        stepX = 5.0;
-      } else if (maxDataX > 20.0) {
-        maxX = 25.0;
-        stepX = 5.0;
-      } else {
-        maxX = 20.0;
-        stepX = 5.0;
-      }
-
-      const scaleX = (v) => pL + (v / maxX) * cW;
-
-      let gridLines = "";
-      for (let v = 0; v <= maxX + 0.01; v += stepX) {
-        const x = scaleX(v);
-        gridLines += `
+  let gridLines = "";
+  for (let v = 0; v <= maxX + 0.01; v += stepX) {
+    const x = scaleX(v);
+    gridLines += `
           <line x1="${x}" y1="${pT}" x2="${x}" y2="${h - pB}" stroke="#E2E8F0" stroke-width="1"/>
           <text x="${x}" y="${h - pB + 16}" fill="#666" font-size="10.5" text-anchor="middle">${fmtNum(v, 1, lang)} x</text>
         `;
-      }
+  }
 
-      let bars = "";
-      horizons.forEach((hItem, idx) => {
-        const yCenter = pT + (idx + 0.5) * (cH / horizons.length);
-        const ebitda = currentRows.find(r => r.Multiple_Name === "EBITDA-Multiple" && (r.Multiple_Date || "").startsWith(hItem.date.slice(0,4))) || currentRows.find(r => r.Multiple_Name === "EBITDA-Multiple");
-        const ebit = currentRows.find(r => r.Multiple_Name === "EBIT-Multiple" && (r.Multiple_Date || "").startsWith(hItem.date.slice(0,4))) || currentRows.find(r => r.Multiple_Name === "EBIT-Multiple");
+  let bars = "";
+  horizons.forEach((hItem, idx) => {
+    const yCenter = pT + (idx + 0.5) * (cH / horizons.length);
+    const ebitda = currentRows.find(r => r.Multiple_Name === "EBITDA-Multiple" && (r.Multiple_Date || "").startsWith(hItem.date.slice(0, 4))) || currentRows.find(r => r.Multiple_Name === "EBITDA-Multiple");
+    const ebit = currentRows.find(r => r.Multiple_Name === "EBIT-Multiple" && (r.Multiple_Date || "").startsWith(hItem.date.slice(0, 4))) || currentRows.find(r => r.Multiple_Name === "EBIT-Multiple");
 
-        bars += `<text x="${pL - 14}" y="${yCenter + 4}" fill="#333" font-size="11" font-weight="500" text-anchor="end">${hItem.label}</text>`;
+    bars += `<text x="${pL - 14}" y="${yCenter + 4}" fill="#333" font-size="11" font-weight="500" text-anchor="end">${hItem.label}</text>`;
 
-        if (ebitda) {
-          const x1 = scaleX(ebitda.Multiple_Value_Lower);
-          const x2 = scaleX(ebitda.Multiple_Value_Upper);
-          const ebitdaTip = `&lt;div style='font-weight:700; color:#FFFFFF; margin-bottom:5px; font-size:12px;'&gt;${hItem.label}&lt;/div&gt;&lt;div style='display:flex; align-items:center; gap:6px; font-size:11.5px; color:#E2E8F0;'&gt;&lt;span style='display:inline-block; width:10px; height:10px; background:#00338D; border:1px solid #FFFFFF; border-radius:0px; box-sizing:border-box;'&gt;&lt;/span&gt;&lt;span&gt;${ebitdaLabel} [${fmtNum(ebitda.Multiple_Value_Lower, 1, lang)}x, ${fmtNum(ebitda.Multiple_Value_Upper, 1, lang)}x]&lt;/span&gt;&lt;/div&gt;`;
-          bars += `<rect class="has-tooltip" data-tooltip="${ebitdaTip}" x="${x1}" y="${yCenter - 14}" width="${Math.max(x2 - x1, 4)}" height="11" fill="#00338D" style="cursor:pointer;"/>`;
-        }
+    if (ebitda) {
+      const x1 = scaleX(ebitda.Multiple_Value_Lower);
+      const x2 = scaleX(ebitda.Multiple_Value_Upper);
+      const ebitdaTip = `&lt;div style='font-weight:700; color:#FFFFFF; margin-bottom:5px; font-size:12px;'&gt;${hItem.label}&lt;/div&gt;&lt;div style='display:flex; align-items:center; gap:6px; font-size:11.5px; color:#E2E8F0;'&gt;&lt;span style='display:inline-block; width:10px; height:10px; background:#00338D; border:1px solid #FFFFFF; border-radius:0px; box-sizing:border-box;'&gt;&lt;/span&gt;&lt;span&gt;${ebitdaLabel} [${fmtNum(ebitda.Multiple_Value_Lower, 1, lang)}x, ${fmtNum(ebitda.Multiple_Value_Upper, 1, lang)}x]&lt;/span&gt;&lt;/div&gt;`;
+      bars += `<rect class="has-tooltip" data-tooltip="${ebitdaTip}" x="${x1}" y="${yCenter - 14}" width="${Math.max(x2 - x1, 4)}" height="11" fill="#00338D" style="cursor:pointer;"/>`;
+    }
 
-        if (ebit) {
-          const x1 = scaleX(ebit.Multiple_Value_Lower);
-          const x2 = scaleX(ebit.Multiple_Value_Upper);
-          const ebitTip = `&lt;div style='font-weight:700; color:#FFFFFF; margin-bottom:5px; font-size:12px;'&gt;${hItem.label}&lt;/div&gt;&lt;div style='display:flex; align-items:center; gap:6px; font-size:11.5px; color:#E2E8F0;'&gt;&lt;span style='display:inline-block; width:10px; height:10px; background:#00b8f5; border:1px solid #FFFFFF; border-radius:0px; box-sizing:border-box;'&gt;&lt;/span&gt;&lt;span&gt;${ebitLabel} [${fmtNum(ebit.Multiple_Value_Lower, 1, lang)}x, ${fmtNum(ebit.Multiple_Value_Upper, 1, lang)}x]&lt;/span&gt;&lt;/div&gt;`;
-          bars += `<rect class="has-tooltip" data-tooltip="${ebitTip}" x="${x1}" y="${yCenter + 3}" width="${Math.max(x2 - x1, 4)}" height="11" fill="#00b8f5" style="cursor:pointer;"/>`;
-        }
-      });
+    if (ebit) {
+      const x1 = scaleX(ebit.Multiple_Value_Lower);
+      const x2 = scaleX(ebit.Multiple_Value_Upper);
+      const ebitTip = `&lt;div style='font-weight:700; color:#FFFFFF; margin-bottom:5px; font-size:12px;'&gt;${hItem.label}&lt;/div&gt;&lt;div style='display:flex; align-items:center; gap:6px; font-size:11.5px; color:#E2E8F0;'&gt;&lt;span style='display:inline-block; width:10px; height:10px; background:#00b8f5; border:1px solid #FFFFFF; border-radius:0px; box-sizing:border-box;'&gt;&lt;/span&gt;&lt;span&gt;${ebitLabel} [${fmtNum(ebit.Multiple_Value_Lower, 1, lang)}x, ${fmtNum(ebit.Multiple_Value_Upper, 1, lang)}x]&lt;/span&gt;&lt;/div&gt;`;
+      bars += `<rect class="has-tooltip" data-tooltip="${ebitTip}" x="${x1}" y="${yCenter + 3}" width="${Math.max(x2 - x1, 4)}" height="11" fill="#00b8f5" style="cursor:pointer;"/>`;
+    }
+  });
 
-      const legend = `
+  const legend = `
         <g transform="translate(${lang === "DE" ? w / 2 - 260 : w / 2 - 190}, ${h - 15})">
           <rect x="0" y="0" width="12" height="12" fill="#00338D"/>
           <text x="18" y="10" font-size="11" fill="#333">${ebitdaLabel}</text>
@@ -812,7 +844,7 @@ const TEMPLATES = {
         </g>
       `;
 
-      return `
+  return `
         <div style="background:#fff; padding:6px 0;">
           <h3 class="kpmg-chart-title">${sector} - ${dict.multiples_bars_title}</h3>
           <svg viewBox="0 0 ${w} ${h}" style="width:100%; height:auto;">
@@ -825,14 +857,14 @@ const TEMPLATES = {
           </svg>
         </div>
       `;
-    }
+}
 
-    // 4. Parameter Breakdown Table (Matches user's exact photo with ${(I18N[lang] || I18N.EN).wacc_label} row!)
-    function renderWaccParamsTable(sector, lang = "EN") {
-      const rows = (DB.WACC_Values || []).filter(d => (d.Sector_name_EN === sector || d.Sector_name_DE === sector));
-      const item = rows.reduce((m, r) => r.Date_Data > m.Date_Data ? r : m, rows[0] || {});
+// 4. Parameter Breakdown Table (Matches user's exact photo with ${(I18N[lang] || I18N.EN).wacc_label} row!)
+function renderWaccParamsTable(sector, lang = "EN") {
+  const rows = (DB.WACC_Values || []).filter(d => (d.Sector_name_EN === sector || d.Sector_name_DE === sector));
+  const item = rows.reduce((m, r) => r.Date_Data > m.Date_Data ? r : m, rows[0] || {});
 
-      return `
+  return `
         <div style="background:#fff; padding:6px 0;">
           <h3 class="kpmg-chart-title">${sector} - ${(I18N[lang] || I18N.EN).wacc_params_title}</h3>
           <table class="atlas-table">
@@ -873,21 +905,21 @@ const TEMPLATES = {
           </p>
         </div>
       `;
-    }
+}
 
-    // 5. Origin of Companies Table
-    function renderCountriesTable(datasetKey, sector, lang = "EN") {
-      const rows = (DB[datasetKey] || []).filter(d => (d.Sector_name_EN === sector || d.Sector_name_DE === sector));
-      const topCountries = rows.sort((a,b) => b.N_Companies - a.N_Companies).slice(0, 10);
+// 5. Origin of Companies Table
+function renderCountriesTable(datasetKey, sector, lang = "EN") {
+  const rows = (DB[datasetKey] || []).filter(d => (d.Sector_name_EN === sector || d.Sector_name_DE === sector));
+  const topCountries = rows.sort((a, b) => b.N_Companies - a.N_Companies).slice(0, 10);
 
-      const trs = topCountries.map(r => `
+  const trs = topCountries.map(r => `
         <tr>
           <td style="color:#333; font-weight:400;">${lang === "DE" ? (r.Country_DE || r.Country_EN) : r.Country_EN}</td>
           <td class="num-col" style="color:#333; font-weight:400;">${Number(r.N_Companies).toLocaleString(lang === "DE" ? "de-DE" : "en-US")}</td>
         </tr>
       `).join("");
 
-      return `
+  return `
         <div style="background:#fff; padding:6px 0;">
           <h3 class="kpmg-chart-title">${sector} - ${(I18N[lang] || I18N.EN).countries_title}</h3>
           <table class="atlas-table">
@@ -903,21 +935,21 @@ const TEMPLATES = {
           </table>
         </div>
       `;
-    }
+}
 
-    // 6. Sub-Sectors Breakdown Table
-    function renderSubIndustriesTable(datasetKey, sector, lang = "EN") {
-      const rows = (DB[datasetKey] || []).filter(d => (d.Sector_name_EN === sector || d.Sector_name_DE === sector));
-      const topSubs = rows.sort((a,b) => b.N_Companies - a.N_Companies).slice(0, 10);
+// 6. Sub-Sectors Breakdown Table
+function renderSubIndustriesTable(datasetKey, sector, lang = "EN") {
+  const rows = (DB[datasetKey] || []).filter(d => (d.Sector_name_EN === sector || d.Sector_name_DE === sector));
+  const topSubs = rows.sort((a, b) => b.N_Companies - a.N_Companies).slice(0, 10);
 
-      const trs = topSubs.map(r => `
+  const trs = topSubs.map(r => `
         <tr>
           <td style="color:#333; font-weight:400;">${lang === "DE" ? (r.SimpleIndustry_DE || r.SubIndustry_DE || r.SimpleIndustry_EN || r.SubIndustry_EN) : (r.SimpleIndustry_EN || r.SubIndustry_EN)}</td>
           <td class="num-col" style="color:#333; font-weight:400;">${Number(r.N_Companies).toLocaleString(lang === "DE" ? "de-DE" : "en-US")}</td>
         </tr>
       `).join("");
 
-      return `
+  return `
         <div style="background:#fff; padding:6px 0;">
           <h3 class="kpmg-chart-title">${sector} - ${(I18N[lang] || I18N.EN).subind_title}</h3>
           <table class="atlas-table">
@@ -933,11 +965,11 @@ const TEMPLATES = {
           </table>
         </div>
       `;
-    }
+}
 
-    // 7. Complete WACC Dashboard
-    function renderFullWaccGrid(sector, lang = "EN") {
-      return `
+// 7. Complete WACC Dashboard
+function renderFullWaccGrid(sector, lang = "EN") {
+  return `
         <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap:40px 30px;">
           <div data-widget-slot="wacc_band" style="padding:6px 0;">${renderWaccBandOverTime(sector, lang)}</div>
           <div data-widget-slot="wacc_countries" style="padding:6px 0;">${renderCountriesTable("WACC_Countries", sector, lang)}</div>
@@ -945,11 +977,11 @@ const TEMPLATES = {
           <div data-widget-slot="wacc_subindustries" style="padding:6px 0;">${renderSubIndustriesTable("WACC_SubIndustries", sector, lang)}</div>
         </div>
       `;
-    }
+}
 
-    // 8. Complete Multiples Dashboard
-    function renderFullMultiplesGrid(sector, lang = "EN") {
-      return `
+// 8. Complete Multiples Dashboard
+function renderFullMultiplesGrid(sector, lang = "EN") {
+  return `
         <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap:40px 30px;">
           <div data-widget-slot="multiples_columns" style="padding:6px 0;">${renderMultiplesColumnsOverTime(sector, lang)}</div>
           <div data-widget-slot="multiples_countries" style="padding:6px 0;">${renderCountriesTable("Multiples_Countries", sector, lang)}</div>
@@ -957,65 +989,65 @@ const TEMPLATES = {
           <div data-widget-slot="multiples_subindustries" style="padding:6px 0;">${renderSubIndustriesTable("Multiples_SubIndustries", sector, lang)}</div>
         </div>
       `;
-    }
+}
 
-    // 9. MRP 3-Line Trend (Matches exact Photo 1 design with unified 3-metric tooltip)
-    function renderMrp3LineTrend(lang = "EN", isDashboard = false) {
-      const dict = I18N[lang] || I18N.EN;
-      const totalLabel = lang === "DE" ? "Gesamtrendite" : "Total rate of return";
-      const mrpLabel = lang === "DE" ? "Marktrisikoprämie" : "Market risk premium";
-      const rfLabel = lang === "DE" ? "Basiszinssatz" : "Risk-free rate";
-      const rows = DB.MRP_BZ || [];
-      const w = 640, h = 340;
-      const pL = 55, pR = 25, pT = 30, pB = 65;
-      const cW = w - pL - pR, cH = h - pT - pB;
+// 9. MRP 3-Line Trend (Matches exact Photo 1 design with unified 3-metric tooltip)
+function renderMrp3LineTrend(lang = "EN", isDashboard = false, showCta = false) {
+  const dict = I18N[lang] || I18N.EN;
+  const totalLabel = lang === "DE" ? "Gesamtrendite" : "Total rate of return";
+  const mrpLabel = lang === "DE" ? "Marktrisikoprämie" : "Market risk premium";
+  const rfLabel = lang === "DE" ? "Basiszinssatz" : "Risk-free rate";
+  const rows = DB.MRP_BZ || [];
+  const w = 640, h = 340;
+  const pL = 55, pR = 25, pT = 30, pB = 65;
+  const cW = w - pL - pR, cH = h - pT - pB;
 
-      const minVal = 0.02, maxVal = 0.10; // 2% to 10%
-      const scaleX = (i) => pL + (i / (rows.length - 1)) * cW;
-      const scaleY = (v) => pT + cH - ((v - minVal) / (maxVal - minVal)) * cH;
+  const minVal = 0.02, maxVal = 0.10; // 2% to 10%
+  const scaleX = (i) => pL + (i / (rows.length - 1)) * cW;
+  const scaleY = (v) => pT + cH - ((v - minVal) / (maxVal - minVal)) * cH;
 
-      let gridLines = "";
-      for (let v = 0.02; v <= 0.1001; v += 0.01) {
-        const y = scaleY(v);
-        gridLines += `
+  let gridLines = "";
+  for (let v = 0.02; v <= 0.1001; v += 0.01) {
+    const y = scaleY(v);
+    gridLines += `
           <line x1="${pL}" y1="${y}" x2="${w - pR}" y2="${y}" stroke="#E2E8F0" stroke-width="1"/>
           <text x="${pL - 8}" y="${y + 4}" fill="#666" font-size="10.5" text-anchor="end">${fmtNum(v * 100, 1, lang)} %</text>
         `;
-      }
+  }
 
-      const totalPath = rows.map((r, i) => `${i === 0 ? 'M' : 'L'} ${scaleX(i)} ${scaleY(r.Gesamtrendite)}`).join(" ");
-      const mrpPath = rows.map((r, i) => `${i === 0 ? 'M' : 'L'} ${scaleX(i)} ${scaleY(r.MRP)}`).join(" ");
-      const rfPath = rows.map((r, i) => `${i === 0 ? 'M' : 'L'} ${scaleX(i)} ${scaleY(r.Basiszins)}`).join(" ");
+  const totalPath = rows.map((r, i) => `${i === 0 ? 'M' : 'L'} ${scaleX(i)} ${scaleY(r.Gesamtrendite)}`).join(" ");
+  const mrpPath = rows.map((r, i) => `${i === 0 ? 'M' : 'L'} ${scaleX(i)} ${scaleY(r.MRP)}`).join(" ");
+  const rfPath = rows.map((r, i) => `${i === 0 ? 'M' : 'L'} ${scaleX(i)} ${scaleY(r.Basiszins)}`).join(" ");
 
-      // Two-row centered Quarter & Year labels
-      const xLabels = rows.map((r, i) => {
-        const parts = fmtDateQ(r.Date).split(" ");
-        const qStr = parts[0] || "";
-        const yrStr = parts[1] || "";
-        return `
+  // Two-row centered Quarter & Year labels
+  const xLabels = rows.map((r, i) => {
+    const parts = fmtDateQ(r.Date).split(" ");
+    const qStr = parts[0] || "";
+    const yrStr = parts[1] || "";
+    return `
           <text x="${scaleX(i)}" y="${pT + cH + 16}" fill="#666" font-size="10.5" font-weight="500" text-anchor="middle">${qStr}</text>
           <text x="${scaleX(i)}" y="${pT + cH + 29}" fill="#666" font-size="10" text-anchor="middle">${yrStr}</text>
         `;
-      }).join("");
+  }).join("");
 
-      // Interactive hover hitboxes matching photo 1 with full 3-metric tooltip
-      const colW = cW / (rows.length - 1);
-      const hitboxes = rows.map((r, i) => {
-        const parts = fmtDateQ(r.Date).split(" ");
-        const qHeader = `${parts[0] || ""},${parts[1] || ""}`;
-        const tipHtml = `&lt;div style='font-weight:700; color:#FFFFFF; margin-bottom:6px; font-size:12px;'&gt;${qHeader}&lt;/div&gt;` +
-          `&lt;div style='display:flex; align-items:center; gap:6px; font-size:11.5px; color:#E2E8F0; margin-bottom:4px;'&gt;&lt;span style='display:inline-block; width:10px; height:10px; background:#00338D; border:1px solid #FFFFFF; border-radius:0px; box-sizing:border-box;'&gt;&lt;/span&gt;&lt;span&gt;${totalLabel}: &lt;span style='color:#FFFFFF; font-weight:normal;'&gt;${fmtPct(r.Gesamtrendite, lang)}&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;` +
-          `&lt;div style='display:flex; align-items:center; gap:6px; font-size:11.5px; color:#E2E8F0; margin-bottom:4px;'&gt;&lt;span style='display:inline-block; width:10px; height:10px; background:#00b8f5; border:1px solid #FFFFFF; border-radius:0px; box-sizing:border-box;'&gt;&lt;/span&gt;&lt;span&gt;${mrpLabel}: &lt;span style='color:#FFFFFF; font-weight:normal;'&gt;${fmtPct(r.MRP, lang)}&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;` +
-          `&lt;div style='display:flex; align-items:center; gap:6px; font-size:11.5px; color:#E2E8F0;'&gt;&lt;span style='display:inline-block; width:10px; height:10px; background:#fd349c; border:1px solid #FFFFFF; border-radius:0px; box-sizing:border-box;'&gt;&lt;/span&gt;&lt;span&gt;${rfLabel}: &lt;span style='color:#FFFFFF; font-weight:normal;'&gt;${fmtPct(r.Basiszins, lang)}&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;`;
+  // Interactive hover hitboxes matching photo 1 with full 3-metric tooltip
+  const colW = cW / (rows.length - 1);
+  const hitboxes = rows.map((r, i) => {
+    const parts = fmtDateQ(r.Date).split(" ");
+    const qHeader = `${parts[0] || ""},${parts[1] || ""}`;
+    const tipHtml = `&lt;div style='font-weight:700; color:#FFFFFF; margin-bottom:6px; font-size:12px;'&gt;${qHeader}&lt;/div&gt;` +
+      `&lt;div style='display:flex; align-items:center; gap:6px; font-size:11.5px; color:#E2E8F0; margin-bottom:4px;'&gt;&lt;span style='display:inline-block; width:10px; height:10px; background:#00338D; border:1px solid #FFFFFF; border-radius:0px; box-sizing:border-box;'&gt;&lt;/span&gt;&lt;span&gt;${totalLabel}: &lt;span style='color:#FFFFFF; font-weight:normal;'&gt;${fmtPct(r.Gesamtrendite, lang)}&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;` +
+      `&lt;div style='display:flex; align-items:center; gap:6px; font-size:11.5px; color:#E2E8F0; margin-bottom:4px;'&gt;&lt;span style='display:inline-block; width:10px; height:10px; background:#00b8f5; border:1px solid #FFFFFF; border-radius:0px; box-sizing:border-box;'&gt;&lt;/span&gt;&lt;span&gt;${mrpLabel}: &lt;span style='color:#FFFFFF; font-weight:normal;'&gt;${fmtPct(r.MRP, lang)}&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;` +
+      `&lt;div style='display:flex; align-items:center; gap:6px; font-size:11.5px; color:#E2E8F0;'&gt;&lt;span style='display:inline-block; width:10px; height:10px; background:#fd349c; border:1px solid #FFFFFF; border-radius:0px; box-sizing:border-box;'&gt;&lt;/span&gt;&lt;span&gt;${rfLabel}: &lt;span style='color:#FFFFFF; font-weight:normal;'&gt;${fmtPct(r.Basiszins, lang)}&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;`;
 
-        return `
+    return `
           <g class="has-tooltip mrp-col" data-tooltip="${tipHtml}" style="cursor:pointer;">
-            <rect x="${scaleX(i) - colW/2}" y="${pT}" width="${colW}" height="${cH}" fill="transparent"/>
+            <rect x="${scaleX(i) - colW / 2}" y="${pT}" width="${colW}" height="${cH}" fill="transparent"/>
           </g>
         `;
-      }).join("");
+  }).join("");
 
-      const legend = `
+  const legend = `
         <g transform="translate(${lang === "DE" ? w / 2 - 188 : w / 2 - 206}, ${pT + cH + 48})">
           <line x1="0" y1="0" x2="26" y2="0" stroke="#00338D" stroke-width="5"/>
           <text x="32" y="4" font-size="11" fill="#333">${totalLabel}</text>
@@ -1026,9 +1058,9 @@ const TEMPLATES = {
         </g>
       `;
 
-      return `
+  return `
         <div style="background:#fff; padding:0;">
-          <h3 class="kpmg-chart-title">${dict.mrp_trend_title}</h3>
+          ${renderCardHeader(dict.mrp_trend_title, "mrp", lang, showCta)}
           <svg viewBox="0 0 ${w} ${h}" style="width:100%; height:auto;">
             <!-- Solid Axes -->
             <line x1="${pL}" y1="${pT}" x2="${pL}" y2="${pT + cH}" stroke="#CBD5E1" stroke-width="1"/>
@@ -1043,16 +1075,16 @@ const TEMPLATES = {
           </svg>
         </div>
       `;
-    }
+}
 
-    // 9b. Complete MRP Page Container (Side-by-side Left and Right Layout)
-    function renderFullMrpPage(lang = "EN") {
-      const latestDate = getLatestIsoDate(DB.MRP_BZ, "Date");
-      const dateStr = fmtDateStr(latestDate, lang);
-      const heading = lang === "DE"
-        ? `Marktrisikoprämie zum ${dateStr}`
-        : `Market risk premium as at ${dateStr}`;
-      return `
+// 9b. Complete MRP Page Container (Side-by-side Left and Right Layout)
+function renderFullMrpPage(lang = "EN") {
+  const latestDate = getLatestIsoDate(DB.MRP_BZ, "Date");
+  const dateStr = fmtDateStr(latestDate, lang);
+  const heading = lang === "DE"
+    ? `Marktrisikoprämie zum ${dateStr}`
+    : `Market risk premium as at ${dateStr}`;
+  return `
         <div style="background:#fff; padding:0;">
           <h3 class="kpmg-page-title" data-widget-slot="page_heading">${heading}</h3>
           <div class="kpmg-dual-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap:40px 30px; align-items:start;">
@@ -1061,73 +1093,73 @@ const TEMPLATES = {
           </div>
         </div>
       `;
-    }
+}
 
-    // 10. Risk-Free Rate Step Curve (Matches exact Photo 2 design with tenure hover tooltip)
-    function renderTenureStepCurve(lang = "EN") {
-      const dict = I18N[lang] || I18N.EN;
-      const rfRoundedLabel = lang === "DE" ? "Basiszinssatz (gerundet)" : "Risk-free rate (rounded)";
-      const tenureLabel = lang === "DE" ? "Laufzeit (in Jahren)" : "Tenure (in years)";
-      const rfAxisLabel = lang === "DE" ? "Basiszinssatz" : "Risk-free rate";
-      const rows = DB.BZ_CreditSpread || [];
-      const w = 640, h = 340;
-      const pL = 65, pR = 25, pT = 30, pB = 65;
-      const cW = w - pL - pR, cH = h - pT - pB;
+// 10. Risk-Free Rate Step Curve (Matches exact Photo 2 design with tenure hover tooltip)
+function renderTenureStepCurve(lang = "EN") {
+  const dict = I18N[lang] || I18N.EN;
+  const rfRoundedLabel = lang === "DE" ? "Basiszinssatz (gerundet)" : "Risk-free rate (rounded)";
+  const tenureLabel = lang === "DE" ? "Laufzeit (in Jahren)" : "Tenure (in years)";
+  const rfAxisLabel = lang === "DE" ? "Basiszinssatz" : "Risk-free rate";
+  const rows = DB.BZ_CreditSpread || [];
+  const w = 640, h = 340;
+  const pL = 65, pR = 25, pT = 30, pB = 65;
+  const cW = w - pL - pR, cH = h - pT - pB;
 
-      const minVal = 0.024, maxVal = 0.036; // 2.4% to 3.6%
-      const maxTenure = 30;
-      const scaleX = (t) => pL + ((t - 1) / (maxTenure - 1)) * cW;
-      const scaleY = (v) => pT + cH - ((v - minVal) / (maxVal - minVal)) * cH;
+  const minVal = 0.024, maxVal = 0.036; // 2.4% to 3.6%
+  const maxTenure = 30;
+  const scaleX = (t) => pL + ((t - 1) / (maxTenure - 1)) * cW;
+  const scaleY = (v) => pT + cH - ((v - minVal) / (maxVal - minVal)) * cH;
 
-      let gridLines = "";
-      for (let v = 0.024; v <= 0.0361; v += 0.002) {
-        const y = scaleY(v);
-        gridLines += `
+  let gridLines = "";
+  for (let v = 0.024; v <= 0.0361; v += 0.002) {
+    const y = scaleY(v);
+    gridLines += `
           <line x1="${pL}" y1="${y}" x2="${w - pR}" y2="${y}" stroke="#E2E8F0" stroke-width="1"/>
           <text x="${pL - 8}" y="${y + 4}" fill="#666" font-size="10.5" text-anchor="end">${fmtNum(v * 100, 1, lang)} %</text>
         `;
-      }
+  }
 
-      let stepPath = "";
-      let dots = "";
-      let hitboxes = "";
-      const colW = cW / (maxTenure - 1);
+  let stepPath = "";
+  let dots = "";
+  let hitboxes = "";
+  const colW = cW / (maxTenure - 1);
 
-      rows.forEach((r, i) => {
-        const x = scaleX(r.Tenure);
-        const y = scaleY(r.BZ);
-        if (i === 0) {
-          stepPath += `M ${x} ${y}`;
-        } else {
-          const prevY = scaleY(rows[i-1].BZ);
-          stepPath += ` H ${x} V ${y}`;
-        }
-        // Diamond markers are embedded inside interactive hitboxes for hover glow and crisp rendering
+  rows.forEach((r, i) => {
+    const x = scaleX(r.Tenure);
+    const y = scaleY(r.BZ);
+    if (i === 0) {
+      stepPath += `M ${x} ${y}`;
+    } else {
+      const prevY = scaleY(rows[i - 1].BZ);
+      stepPath += ` H ${x} V ${y}`;
+    }
+    // Diamond markers are embedded inside interactive hitboxes for hover glow and crisp rendering
 
-        // Tooltip matching Photo 2: Row 1 = Tenure number (e.g. 12), Row 2 = ■ Risk-free rate (rounded): X.XX%
-        const tipHtml = `&lt;div style='font-weight:700; color:#FFFFFF; margin-bottom:5px; font-size:12px;'&gt;${r.Tenure}&lt;/div&gt;&lt;div style='display:flex; align-items:center; gap:6px; font-size:11.5px; color:#E2E8F0;'&gt;&lt;span style='display:inline-block; width:10px; height:10px; background:#fd349c; border:1px solid #FFFFFF; border-radius:0px; box-sizing:border-box; flex-shrink:0;'&gt;&lt;/span&gt;&lt;span&gt;${rfRoundedLabel}: &lt;span style='color:#FFFFFF; font-weight:normal;'&gt;${fmtPct(r.BZ, lang)}&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;`;
-        hitboxes += `
+    // Tooltip matching Photo 2: Row 1 = Tenure number (e.g. 12), Row 2 = ■ Risk-free rate (rounded): X.XX%
+    const tipHtml = `&lt;div style='font-weight:700; color:#FFFFFF; margin-bottom:5px; font-size:12px;'&gt;${r.Tenure}&lt;/div&gt;&lt;div style='display:flex; align-items:center; gap:6px; font-size:11.5px; color:#E2E8F0;'&gt;&lt;span style='display:inline-block; width:10px; height:10px; background:#fd349c; border:1px solid #FFFFFF; border-radius:0px; box-sizing:border-box; flex-shrink:0;'&gt;&lt;/span&gt;&lt;span&gt;${rfRoundedLabel}: &lt;span style='color:#FFFFFF; font-weight:normal;'&gt;${fmtPct(r.BZ, lang)}&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;`;
+    hitboxes += `
           <g class="has-tooltip tenure-pt" data-tooltip="${tipHtml}" style="cursor:pointer;">
-            <rect x="${x - colW/2}" y="${pT}" width="${colW}" height="${cH}" fill="transparent"/>
+            <rect x="${x - colW / 2}" y="${pT}" width="${colW}" height="${cH}" fill="transparent"/>
             <circle class="tenure-glow" cx="${x}" cy="${y}" r="7" fill="#fd349c" opacity="0" pointer-events="none"/>
             <rect class="tenure-diamond" x="${x - 3}" y="${y - 3}" width="6" height="6" fill="#fd349c" transform="rotate(45 ${x} ${y})" pointer-events="none"/>
           </g>
         `;
-      });
+  });
 
-      let xTicks = "";
-      for (let t = 1; t <= 30; t++) {
-        xTicks += `<text x="${scaleX(t)}" y="${pT + cH + 16}" fill="#666" font-size="9" text-anchor="middle">${t}</text>`;
-      }
+  let xTicks = "";
+  for (let t = 1; t <= 30; t++) {
+    xTicks += `<text x="${scaleX(t)}" y="${pT + cH + 16}" fill="#666" font-size="9" text-anchor="middle">${t}</text>`;
+  }
 
-      const legend = `
+  const legend = `
         <g transform="translate(${w / 2 - 85}, ${pT + cH + 48})">
           <line x1="0" y1="0" x2="26" y2="0" stroke="#7213ea" stroke-width="5"/>
           <text x="32" y="4" font-size="11" fill="#333">${rfRoundedLabel}</text>
         </g>
       `;
 
-      return `
+  return `
         <div style="background:#fff; padding:6px 0;">
           <h3 class="kpmg-chart-title">${dict.mrp_step_title}</h3>
           <svg viewBox="0 0 ${w} ${h}" style="width:100%; height:auto;">
@@ -1139,81 +1171,81 @@ const TEMPLATES = {
             ${dots}
             ${hitboxes}
             ${xTicks}
-            <text x="${w/2}" y="${pT + cH + 32}" fill="#666" font-size="11" text-anchor="middle">${tenureLabel}</text>
+            <text x="${w / 2}" y="${pT + cH + 32}" fill="#666" font-size="11" text-anchor="middle">${tenureLabel}</text>
             <!-- Left Y-axis Rotated Label -->
-            <text x="18" y="${pT + cH/2}" fill="#666" font-size="11" transform="rotate(-90 18 ${pT + cH/2})" text-anchor="middle">${rfAxisLabel}</text>
+            <text x="18" y="${pT + cH / 2}" fill="#666" font-size="11" transform="rotate(-90 18 ${pT + cH / 2})" text-anchor="middle">${rfAxisLabel}</text>
             ${legend}
           </svg>
         </div>
       `;
-    }
+}
 
-    // 11. CRP by Rating Curve
-    function renderCrpRatingLines(lang = "EN") {
-      const dict = I18N[lang] || I18N.EN;
-      const rows = DB.LRP_AverageOverTime || [];
-      const ratings = ["BBB-", "BBB", "BBB+"];
-      const dates = [...new Set(rows.map(d => d.Date))].sort();
+// 11. CRP by Rating Curve
+function renderCrpRatingLines(lang = "EN") {
+  const dict = I18N[lang] || I18N.EN;
+  const rows = DB.LRP_AverageOverTime || [];
+  const ratings = ["BBB-", "BBB", "BBB+"];
+  const dates = [...new Set(rows.map(d => d.Date))].sort();
 
-      const w = 640, h = 340;
-      const pL = 55, pR = 25, pT = 30, pB = 65;
-      const cW = w - pL - pR, cH = h - pT - pB;
+  const w = 640, h = 340;
+  const pL = 55, pR = 25, pT = 30, pB = 65;
+  const cW = w - pL - pR, cH = h - pT - pB;
 
-      const minVal = 0.006, maxVal = 0.020;
-      const scaleX = (i) => pL + (i / (dates.length - 1)) * cW;
-      const scaleY = (v) => pT + cH - ((v - minVal) / (maxVal - minVal)) * cH;
+  const minVal = 0.006, maxVal = 0.020;
+  const scaleX = (i) => pL + (i / (dates.length - 1)) * cW;
+  const scaleY = (v) => pT + cH - ((v - minVal) / (maxVal - minVal)) * cH;
 
-      let gridLines = "";
-      for (let v = 0.006; v <= 0.0201; v += 0.002) {
-        const y = scaleY(v);
-        gridLines += `
+  let gridLines = "";
+  for (let v = 0.006; v <= 0.0201; v += 0.002) {
+    const y = scaleY(v);
+    gridLines += `
           <line x1="${pL}" y1="${y}" x2="${w - pR}" y2="${y}" stroke="#E2E8F0" stroke-width="1"/>
           <text x="${pL - 8}" y="${y + 4}" fill="#666" font-size="10.5" text-anchor="end">${fmtNum(v * 100, 1, lang)} %</text>
         `;
-      }
+  }
 
-      const colors = { "BBB-": "#00338D", "BBB": "#00b8f5", "BBB+": "#fd349c" };
-      let lines = "";
+  const colors = { "BBB-": "#00338D", "BBB": "#00b8f5", "BBB+": "#fd349c" };
+  let lines = "";
 
-      ratings.forEach(rCode => {
-        const rRows = rows.filter(r => r.Rating === rCode).sort((a,b) => a.Date.localeCompare(b.Date));
-        const pathD = rRows.map((r, i) => `${i === 0 ? 'M' : 'L'} ${scaleX(i)} ${scaleY(r.Median)}`).join(" ");
-        lines += `<path d="${pathD}" fill="none" stroke="${colors[rCode]}" stroke-width="2.5"/>`;
-      });
+  ratings.forEach(rCode => {
+    const rRows = rows.filter(r => r.Rating === rCode).sort((a, b) => a.Date.localeCompare(b.Date));
+    const pathD = rRows.map((r, i) => `${i === 0 ? 'M' : 'L'} ${scaleX(i)} ${scaleY(r.Median)}`).join(" ");
+    lines += `<path d="${pathD}" fill="none" stroke="${colors[rCode]}" stroke-width="2.5"/>`;
+  });
 
-      // Two-row centered Quarter & Year labels
-      const xLabels = dates.map((d, i) => {
-        const parts = fmtDateQ(d).split(" ");
-        const qStr = parts[0] || "";
-        const yrStr = parts[1] || "";
-        return `
+  // Two-row centered Quarter & Year labels
+  const xLabels = dates.map((d, i) => {
+    const parts = fmtDateQ(d).split(" ");
+    const qStr = parts[0] || "";
+    const yrStr = parts[1] || "";
+    return `
           <text x="${scaleX(i)}" y="${pT + cH + 16}" fill="#666" font-size="10.5" font-weight="500" text-anchor="middle">${qStr}</text>
           <text x="${scaleX(i)}" y="${pT + cH + 29}" fill="#666" font-size="10" text-anchor="middle">${yrStr}</text>
         `;
-      }).join("");
+  }).join("");
 
-      // Interactive hover hitboxes with unified tooltip and hover dots
-      const colW = cW / (dates.length - 1);
-      const hitboxes = dates.map((d, i) => {
-        const parts = fmtDateQ(d).split(" ");
-        const qHeader = `${parts[0] || ""},${parts[1] || ""}`;
-        const rMinus = rows.find(r => r.Date === d && r.Rating === "BBB-");
-        const rMid = rows.find(r => r.Date === d && r.Rating === "BBB");
-        const rPlus = rows.find(r => r.Date === d && r.Rating === "BBB+");
+  // Interactive hover hitboxes with unified tooltip and hover dots
+  const colW = cW / (dates.length - 1);
+  const hitboxes = dates.map((d, i) => {
+    const parts = fmtDateQ(d).split(" ");
+    const qHeader = `${parts[0] || ""},${parts[1] || ""}`;
+    const rMinus = rows.find(r => r.Date === d && r.Rating === "BBB-");
+    const rMid = rows.find(r => r.Date === d && r.Rating === "BBB");
+    const rPlus = rows.find(r => r.Date === d && r.Rating === "BBB+");
 
-        const tipHtml = `&lt;div style='font-weight:700; color:#FFFFFF; margin-bottom:6px; font-size:12px;'&gt;${qHeader}&lt;/div&gt;` +
-          (rMinus ? `&lt;div style='display:flex; align-items:center; gap:6px; font-size:11.5px; color:#E2E8F0; margin-bottom:4px;'&gt;&lt;span style='display:inline-block; width:10px; height:10px; background:#00338D; border:1px solid #FFFFFF; border-radius:0px; box-sizing:border-box;'&gt;&lt;/span&gt;&lt;span&gt;BBB-: &lt;span style='color:#FFFFFF; font-weight:normal;'&gt;${fmtPct(rMinus.Median, lang)}&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;` : "") +
-          (rMid ? `&lt;div style='display:flex; align-items:center; gap:6px; font-size:11.5px; color:#E2E8F0; margin-bottom:4px;'&gt;&lt;span style='display:inline-block; width:10px; height:10px; background:#00b8f5; border:1px solid #FFFFFF; border-radius:0px; box-sizing:border-box;'&gt;&lt;/span&gt;&lt;span&gt;BBB: &lt;span style='color:#FFFFFF; font-weight:normal;'&gt;${fmtPct(rMid.Median, lang)}&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;` : "") +
-          (rPlus ? `&lt;div style='display:flex; align-items:center; gap:6px; font-size:11.5px; color:#E2E8F0;'&gt;&lt;span style='display:inline-block; width:10px; height:10px; background:#fd349c; border:1px solid #FFFFFF; border-radius:0px; box-sizing:border-box;'&gt;&lt;/span&gt;&lt;span&gt;BBB+: &lt;span style='color:#FFFFFF; font-weight:normal;'&gt;${fmtPct(rPlus.Median, lang)}&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;` : "");
+    const tipHtml = `&lt;div style='font-weight:700; color:#FFFFFF; margin-bottom:6px; font-size:12px;'&gt;${qHeader}&lt;/div&gt;` +
+      (rMinus ? `&lt;div style='display:flex; align-items:center; gap:6px; font-size:11.5px; color:#E2E8F0; margin-bottom:4px;'&gt;&lt;span style='display:inline-block; width:10px; height:10px; background:#00338D; border:1px solid #FFFFFF; border-radius:0px; box-sizing:border-box;'&gt;&lt;/span&gt;&lt;span&gt;BBB-: &lt;span style='color:#FFFFFF; font-weight:normal;'&gt;${fmtPct(rMinus.Median, lang)}&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;` : "") +
+      (rMid ? `&lt;div style='display:flex; align-items:center; gap:6px; font-size:11.5px; color:#E2E8F0; margin-bottom:4px;'&gt;&lt;span style='display:inline-block; width:10px; height:10px; background:#00b8f5; border:1px solid #FFFFFF; border-radius:0px; box-sizing:border-box;'&gt;&lt;/span&gt;&lt;span&gt;BBB: &lt;span style='color:#FFFFFF; font-weight:normal;'&gt;${fmtPct(rMid.Median, lang)}&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;` : "") +
+      (rPlus ? `&lt;div style='display:flex; align-items:center; gap:6px; font-size:11.5px; color:#E2E8F0;'&gt;&lt;span style='display:inline-block; width:10px; height:10px; background:#fd349c; border:1px solid #FFFFFF; border-radius:0px; box-sizing:border-box;'&gt;&lt;/span&gt;&lt;span&gt;BBB+: &lt;span style='color:#FFFFFF; font-weight:normal;'&gt;${fmtPct(rPlus.Median, lang)}&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;` : "");
 
-        return `
+    return `
           <g class="has-tooltip crp-col" data-tooltip="${tipHtml}" style="cursor:pointer;">
-            <rect x="${scaleX(i) - colW/2}" y="${pT}" width="${colW}" height="${cH}" fill="transparent"/>
+            <rect x="${scaleX(i) - colW / 2}" y="${pT}" width="${colW}" height="${cH}" fill="transparent"/>
           </g>
         `;
-      }).join("");
+  }).join("");
 
-      const legend = `
+  const legend = `
         <g transform="translate(${w / 2 - 140}, ${pT + cH + 48})">
           <line x1="0" y1="0" x2="26" y2="0" stroke="#00338D" stroke-width="5"/>
           <text x="32" y="4" font-size="11" fill="#333">BBB-</text>
@@ -1224,7 +1256,7 @@ const TEMPLATES = {
         </g>
       `;
 
-      return `
+  return `
         <div style="background:#fff; padding:6px 0;">
           <h3 class="kpmg-chart-title">${dict.crp_trend_title}</h3>
           <svg viewBox="0 0 ${w} ${h}" style="width:100%; height:auto;">
@@ -1236,18 +1268,18 @@ const TEMPLATES = {
             ${hitboxes}
             ${xLabels}
             ${legend}
-            <text x="18" y="${pT + cH/2}" fill="#666" font-size="11" transform="rotate(-90 18 ${pT + cH/2})" text-anchor="middle">${lang === 'DE' ? 'Länderrisikoprämie (in %)' : 'CRP (in %)'}</text>
+            <text x="18" y="${pT + cH / 2}" fill="#666" font-size="11" transform="rotate(-90 18 ${pT + cH / 2})" text-anchor="middle">${lang === 'DE' ? 'Länderrisikoprämie (in %)' : 'CRP (in %)'}</text>
           </svg>
         </div>
       `;
-    }
-    const renderCrpCurve = renderCrpRatingLines;
+}
+const renderCrpCurve = renderCrpRatingLines;
 
-    // 12. Selected Countries CRP Table (Matches user photo with grouped header and #666 text)
-    function renderSelectedCountriesCrpTable(lang = "EN") {
-      const rows = DB.LRP_SelectedCountries || [];
+// 12. Selected Countries CRP Table (Matches user photo with grouped header and #666 text)
+function renderSelectedCountriesCrpTable(lang = "EN") {
+  const rows = DB.LRP_SelectedCountries || [];
 
-      const trs = rows.map(r => `
+  const trs = rows.map(r => `
         <tr>
           <td style="color:#333; font-weight:400; padding:5px 8px;">${r.Rating}</td>
           <td style="color:#333; font-weight:400; padding:5px 8px;">${lang === "DE" ? (r.Ctry_Name_DE || r.Ctry_Name_EN) : r.Ctry_Name_EN}</td>
@@ -1257,7 +1289,7 @@ const TEMPLATES = {
         </tr>
       `).join("");
 
-      return `
+  return `
         <div style="background:#fff; padding:6px 0;">
           <h3 class="kpmg-chart-title">${(I18N[lang] || I18N.EN).crp_table_title}</h3>
           <table class="atlas-table" style="border-bottom:1.5px solid #CBD5E1;">
@@ -1279,16 +1311,16 @@ const TEMPLATES = {
           </table>
         </div>
       `;
-    }
+}
 
-    // 14. Full Country Risk Page (Side-by-side Left and Right Layout)
-    function renderFullCrpPage(lang = "EN") {
-      const latestDate = getLatestIsoDate(DB.LRP_AverageOverTime, "Date");
-      const dateStr = fmtDateStr(latestDate, lang);
-      const heading = lang === "DE"
-        ? `Länderrisikoprämien zum ${dateStr}`
-        : `Country risk premia as at ${dateStr}`;
-      return `
+// 14. Full Country Risk Page (Side-by-side Left and Right Layout)
+function renderFullCrpPage(lang = "EN") {
+  const latestDate = getLatestIsoDate(DB.LRP_AverageOverTime, "Date");
+  const dateStr = fmtDateStr(latestDate, lang);
+  const heading = lang === "DE"
+    ? `Länderrisikoprämien zum ${dateStr}`
+    : `Country risk premia as at ${dateStr}`;
+  return `
         <div style="background:#fff; padding:0;">
           <h3 class="kpmg-page-title" data-widget-slot="page_heading">${heading}</h3>
           <div class="kpmg-dual-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap:40px 30px; align-items:start;">
@@ -1297,57 +1329,57 @@ const TEMPLATES = {
           </div>
         </div>
       `;
-    }
+}
 
-    // 15. Overview WACC Horizontal Bars
-    function renderOverviewWaccHoriz(lang = "EN") {
-      const dict = I18N[lang] || I18N.EN;
-      const latestDate = (DB.WACC_Values || []).reduce((m, r) => r.Date_Data > m ? r.Date_Data : m, "");
-      const items = (DB.WACC_Values || []).filter(r => r.Date_Data === latestDate);
+// 15. Overview WACC Horizontal Bars
+function renderOverviewWaccHoriz(lang = "EN", showCta = false) {
+  const dict = I18N[lang] || I18N.EN;
+  const latestDate = (DB.WACC_Values || []).reduce((m, r) => r.Date_Data > m ? r.Date_Data : m, "");
+  const items = (DB.WACC_Values || []).filter(r => r.Date_Data === latestDate);
 
-      const w = 640, h = 360;
-      const pL = 150, pR = 30, pT = 25, pB = 60;
-      const cW = w - pL - pR, cH = h - pT - pB;
+  const w = 640, h = 360;
+  const pL = 150, pR = 30, pT = 25, pB = 60;
+  const cW = w - pL - pR, cH = h - pT - pB;
 
-      const minX = 0.05, maxX = 0.12;
-      const scaleX = (v) => pL + ((v - minX) / (maxX - minX)) * cW;
+  const minX = 0.05, maxX = 0.12;
+  const scaleX = (v) => pL + ((v - minX) / (maxX - minX)) * cW;
 
-      let gridLines = "";
-      for (let v = 0.05; v <= 0.1201; v += 0.01) {
-        const x = scaleX(v);
-        gridLines += `
+  let gridLines = "";
+  for (let v = 0.05; v <= 0.1201; v += 0.01) {
+    const x = scaleX(v);
+    gridLines += `
           <line x1="${x}" y1="${pT}" x2="${x}" y2="${pT + cH}" stroke="#E2E8F0" stroke-width="1"/>
           <line x1="${x}" y1="${pT + cH}" x2="${x}" y2="${pT + cH + 4}" stroke="#CBD5E1" stroke-width="1"/>
           <text x="${x}" y="${pT + cH + 17}" fill="#666" font-size="10.5" text-anchor="middle">${fmtNum(v * 100, 1, lang)}%</text>
         `;
-      }
+  }
 
-      let bars = "";
-      const rowH = cH / items.length;
-      const rangeWaccLabel = dict.range_wacc;
-      items.forEach((item, idx) => {
-        const y = pT + (idx + 0.5) * rowH;
-        const x1 = scaleX(item.WACC_Value_Lower);
-        const x2 = scaleX(item.WACC_Value_Upper);
-        const secName = (lang === 'DE' && item.Sector_name_DE) ? item.Sector_name_DE : item.Sector_name_EN;
+  let bars = "";
+  const rowH = cH / items.length;
+  const rangeWaccLabel = dict.range_wacc;
+  items.forEach((item, idx) => {
+    const y = pT + (idx + 0.5) * rowH;
+    const x1 = scaleX(item.WACC_Value_Lower);
+    const x2 = scaleX(item.WACC_Value_Upper);
+    const secName = (lang === 'DE' && item.Sector_name_DE) ? item.Sector_name_DE : item.Sector_name_EN;
 
-        const tipHtml = `&lt;div style='font-weight:700; color:#FFFFFF; margin-bottom:5px; font-size:12px;'&gt;${escapeXml(secName)}&lt;/div&gt;&lt;div style='display:flex; align-items:center; gap:6px; font-size:11.5px; color:#E2E8F0;'&gt;&lt;span style='display:inline-block; width:10px; height:10px; background:#00338D; border:1px solid #FFFFFF; border-radius:0px; box-sizing:border-box; flex-shrink:0;'&gt;&lt;/span&gt;&lt;span&gt;${rangeWaccLabel} &lt;span style='color:#FFFFFF; font-weight:normal;'&gt;[${fmtPct(item.WACC_Value_Lower)}, ${fmtPct(item.WACC_Value_Upper)}]&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;`;
-        bars += `
+    const tipHtml = `&lt;div style='font-weight:700; color:#FFFFFF; margin-bottom:5px; font-size:12px;'&gt;${escapeXml(secName)}&lt;/div&gt;&lt;div style='display:flex; align-items:center; gap:6px; font-size:11.5px; color:#E2E8F0;'&gt;&lt;span style='display:inline-block; width:10px; height:10px; background:#00338D; border:1px solid #FFFFFF; border-radius:0px; box-sizing:border-box; flex-shrink:0;'&gt;&lt;/span&gt;&lt;span&gt;${rangeWaccLabel} &lt;span style='color:#FFFFFF; font-weight:normal;'&gt;[${fmtPct(item.WACC_Value_Lower)}, ${fmtPct(item.WACC_Value_Upper)}]&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;`;
+    bars += `
           <text x="${pL - 10}" y="${y + 3}" fill="#666666" font-size="10" text-anchor="end">${escapeXml(secName)}</text>
           <rect class="has-tooltip" data-tooltip="${tipHtml}" x="${x1}" y="${y - 4}" width="${Math.max(x2 - x1, 4)}" height="8" fill="#00338D" style="cursor:pointer;"/>
         `;
-      });
+  });
 
-      const legend = `
+  const legend = `
         <g transform="translate(${w / 2 - (lang === 'DE' ? 75 : 50)}, ${pT + cH + 42})">
           <rect x="0" y="-10" width="12" height="12" fill="#00338D"/>
           <text x="18" y="0" fill="#666" font-size="11" font-family="Inter, Arial, sans-serif">${rangeWaccLabel}</text>
         </g>
       `;
 
-      return `
+  return `
         <div style="background:#fff; padding:0;">
-          <h3 class="kpmg-chart-title">${dict.ov_wacc_title}</h3>
+          ${renderCardHeader(dict.ov_wacc_title, "multiples", lang, showCta)}
           <svg viewBox="0 0 ${w} ${h}" style="width:100%; height:auto;">
             <!-- Axes -->
             <line x1="${pL}" y1="${pT}" x2="${pL}" y2="${pT + cH}" stroke="#CBD5E1" stroke-width="1"/>
@@ -1358,66 +1390,66 @@ const TEMPLATES = {
           </svg>
         </div>
       `;
-    }
+}
 
-    // 16. Overview Multiples Horizontal Dual Bars
-    function renderOverviewMultiplesHoriz(lang = "EN") {
-      const dict = I18N[lang] || I18N.EN;
-      const latestDate = (DB.Multiples_Values || []).reduce((m, r) => r.Date_Data > m ? r.Date_Data : m, "");
-      const allRows = (DB.Multiples_Values || []).filter(r => r.Date_Data === latestDate);
-      const secKey = lang === 'DE' ? 'Sector_name_DE' : 'Sector_name_EN';
-      const sectors = [...new Set(allRows.map(r => r[secKey] || r.Sector_name_EN))];
+// 16. Overview Multiples Horizontal Dual Bars
+function renderOverviewMultiplesHoriz(lang = "EN", showCta = false) {
+  const dict = I18N[lang] || I18N.EN;
+  const latestDate = (DB.Multiples_Values || []).reduce((m, r) => r.Date_Data > m ? r.Date_Data : m, "");
+  const allRows = (DB.Multiples_Values || []).filter(r => r.Date_Data === latestDate);
+  const secKey = lang === 'DE' ? 'Sector_name_DE' : 'Sector_name_EN';
+  const sectors = [...new Set(allRows.map(r => r[secKey] || r.Sector_name_EN))];
 
-      const w = 640, h = 360;
-      const pL = 150, pR = 30, pT = 25, pB = 60;
-      const cW = w - pL - pR, cH = h - pT - pB;
+  const w = 640, h = 360;
+  const pL = 150, pR = 30, pT = 25, pB = 60;
+  const cW = w - pL - pR, cH = h - pT - pB;
 
-      const maxX = 60.0;
-      const scaleX = (v) => pL + (v / maxX) * cW;
+  const maxX = 60.0;
+  const scaleX = (v) => pL + (v / maxX) * cW;
 
-      let gridLines = "";
-      for (let v = 0; v <= 60.0; v += 10.0) {
-        const x = scaleX(v);
-        gridLines += `
+  let gridLines = "";
+  for (let v = 0; v <= 60.0; v += 10.0) {
+    const x = scaleX(v);
+    gridLines += `
           <line x1="${x}" y1="${pT}" x2="${x}" y2="${pT + cH}" stroke="#E2E8F0" stroke-width="1"/>
           <line x1="${x}" y1="${pT + cH}" x2="${x}" y2="${pT + cH + 4}" stroke="#CBD5E1" stroke-width="1"/>
           <text x="${x}" y="${pT + cH + 17}" fill="#666" font-size="10.5" text-anchor="middle">${fmtNum(v, 1, lang)} x</text>
         `;
-      }
+  }
 
-      const ebitLabel = lang === 'DE' ? 'Bandbreite der EBIT-Multiplikatoren' : 'Range of EBIT multiples';
-      const ebitdaLabel = lang === 'DE' ? 'Bandbreite der EBITDA-Multiplikatoren' : 'Range of EBITDA multiples';
+  const ebitLabel = lang === 'DE' ? 'Bandbreite der EBIT-Multiplikatoren' : 'Range of EBIT multiples';
+  const ebitdaLabel = lang === 'DE' ? 'Bandbreite der EBITDA-Multiplikatoren' : 'Range of EBITDA multiples';
 
-      let bars = "";
-      const rowH = cH / sectors.length;
-      sectors.forEach((sec, idx) => {
-        const y = pT + (idx + 0.5) * rowH;
-        const ebitda = allRows.find(r => (r[secKey] === sec || r.Sector_name_EN === sec) && r.Multiple_Name === "EBITDA-Multiple");
-        const ebit = allRows.find(r => (r[secKey] === sec || r.Sector_name_EN === sec) && r.Multiple_Name === "EBIT-Multiple");
+  let bars = "";
+  const rowH = cH / sectors.length;
+  sectors.forEach((sec, idx) => {
+    const y = pT + (idx + 0.5) * rowH;
+    const ebitda = allRows.find(r => (r[secKey] === sec || r.Sector_name_EN === sec) && r.Multiple_Name === "EBITDA-Multiple");
+    const ebit = allRows.find(r => (r[secKey] === sec || r.Sector_name_EN === sec) && r.Multiple_Name === "EBIT-Multiple");
 
-        bars += `
+    bars += `
           <text x="${pL - 10}" y="${y + 3}" fill="#666666" font-size="10" text-anchor="end">${escapeXml(sec)}</text>
         `;
 
-        if (ebit) {
-          const x1 = scaleX(ebit.Multiple_Value_Lower);
-          const x2 = scaleX(ebit.Multiple_Value_Upper);
-          const ebitTip = `&lt;div style='font-weight:700; color:#FFFFFF; margin-bottom:5px; font-size:12px;'&gt;${escapeXml(sec)}&lt;/div&gt;&lt;div style='display:flex; align-items:center; gap:6px; font-size:11.5px; color:#E2E8F0;'&gt;&lt;span style='display:inline-block; width:10px; height:10px; background:#00b8f5; border:1px solid #FFFFFF; border-radius:0px; box-sizing:border-box; flex-shrink:0;'&gt;&lt;/span&gt;&lt;span&gt;${ebitLabel} &lt;span style='color:#FFFFFF; font-weight:normal;'&gt;[${fmtNum(ebit.Multiple_Value_Lower, 1, lang)}x, ${fmtNum(ebit.Multiple_Value_Upper, 1, lang)}x]&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;`;
-          bars += `
+    if (ebit) {
+      const x1 = scaleX(ebit.Multiple_Value_Lower);
+      const x2 = scaleX(ebit.Multiple_Value_Upper);
+      const ebitTip = `&lt;div style='font-weight:700; color:#FFFFFF; margin-bottom:5px; font-size:12px;'&gt;${escapeXml(sec)}&lt;/div&gt;&lt;div style='display:flex; align-items:center; gap:6px; font-size:11.5px; color:#E2E8F0;'&gt;&lt;span style='display:inline-block; width:10px; height:10px; background:#00b8f5; border:1px solid #FFFFFF; border-radius:0px; box-sizing:border-box; flex-shrink:0;'&gt;&lt;/span&gt;&lt;span&gt;${ebitLabel} &lt;span style='color:#FFFFFF; font-weight:normal;'&gt;[${fmtNum(ebit.Multiple_Value_Lower, 1, lang)}x, ${fmtNum(ebit.Multiple_Value_Upper, 1, lang)}x]&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;`;
+      bars += `
             <rect class="has-tooltip" data-tooltip="${ebitTip}" x="${x1}" y="${y - 6}" width="${Math.max(x2 - x1, 4)}" height="5" fill="#00b8f5" style="cursor:pointer;"/>
           `;
-        }
-        if (ebitda) {
-          const x1 = scaleX(ebitda.Multiple_Value_Lower);
-          const x2 = scaleX(ebitda.Multiple_Value_Upper);
-          const ebitdaTip = `&lt;div style='font-weight:700; color:#FFFFFF; margin-bottom:5px; font-size:12px;'&gt;${escapeXml(sec)}&lt;/div&gt;&lt;div style='display:flex; align-items:center; gap:6px; font-size:11.5px; color:#E2E8F0;'&gt;&lt;span style='display:inline-block; width:10px; height:10px; background:#00338D; border:1px solid #FFFFFF; border-radius:0px; box-sizing:border-box; flex-shrink:0;'&gt;&lt;/span&gt;&lt;span&gt;${ebitdaLabel} &lt;span style='color:#FFFFFF; font-weight:normal;'&gt;[${fmtNum(ebitda.Multiple_Value_Lower, 1, lang)}x, ${fmtNum(ebitda.Multiple_Value_Upper, 1, lang)}x]&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;`;
-          bars += `
+    }
+    if (ebitda) {
+      const x1 = scaleX(ebitda.Multiple_Value_Lower);
+      const x2 = scaleX(ebitda.Multiple_Value_Upper);
+      const ebitdaTip = `&lt;div style='font-weight:700; color:#FFFFFF; margin-bottom:5px; font-size:12px;'&gt;${escapeXml(sec)}&lt;/div&gt;&lt;div style='display:flex; align-items:center; gap:6px; font-size:11.5px; color:#E2E8F0;'&gt;&lt;span style='display:inline-block; width:10px; height:10px; background:#00338D; border:1px solid #FFFFFF; border-radius:0px; box-sizing:border-box; flex-shrink:0;'&gt;&lt;/span&gt;&lt;span&gt;${ebitdaLabel} &lt;span style='color:#FFFFFF; font-weight:normal;'&gt;[${fmtNum(ebitda.Multiple_Value_Lower, 1, lang)}x, ${fmtNum(ebitda.Multiple_Value_Upper, 1, lang)}x]&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;`;
+      bars += `
             <rect class="has-tooltip" data-tooltip="${ebitdaTip}" x="${x1}" y="${y + 1}" width="${Math.max(x2 - x1, 4)}" height="5" fill="#00338D" style="cursor:pointer;"/>
           `;
-        }
-      });
+    }
+  });
 
-      const legend = `
+  const legend = `
         <g transform="translate(${w / 2 - (lang === 'DE' ? 260 : 190)}, ${pT + cH + 42})">
           <rect x="0" y="-10" width="12" height="12" fill="#00b8f5"/>
           <text x="18" y="0" fill="#666" font-size="11" font-family="Inter, Arial, sans-serif">${ebitLabel}</text>
@@ -1427,9 +1459,9 @@ const TEMPLATES = {
         </g>
       `;
 
-      return `
+  return `
         <div style="background:#fff; padding:0;">
-          <h3 class="kpmg-chart-title">${dict.ov_mult_title}</h3>
+          ${renderCardHeader(dict.ov_mult_title, "multiples", lang, showCta)}
           <svg viewBox="0 0 ${w} ${h}" style="width:100%; height:auto;">
             <!-- Axes -->
             <line x1="${pL}" y1="${pT}" x2="${pL}" y2="${pT + cH}" stroke="#CBD5E1" stroke-width="1"/>
@@ -1440,58 +1472,58 @@ const TEMPLATES = {
           </svg>
         </div>
       `;
-    }
+}
 
-    // 17. Overview Country Risk Bars
-    function renderOverviewCrpBars(lang = "EN") {
-      const dict = I18N[lang] || I18N.EN;
-      const rows = DB.LRP_AverageLRPs || [];
-      const order = ["CCC", "B", "BB", "BBB", "A", "AA"];
-      const sortedRows = [...rows].sort((a,b) => order.indexOf(a.Rating) - order.indexOf(b.Rating));
+// 17. Overview Country Risk Bars
+function renderOverviewCrpBars(lang = "EN", showCta = false) {
+  const dict = I18N[lang] || I18N.EN;
+  const rows = DB.LRP_AverageLRPs || [];
+  const order = ["CCC", "B", "BB", "BBB", "A", "AA"];
+  const sortedRows = [...rows].sort((a, b) => order.indexOf(a.Rating) - order.indexOf(b.Rating));
 
-      const w = 640, h = 330;
-      const pL = 60, pR = 30, pT = 25, pB = 55;
-      const cW = w - pL - pR, cH = h - pT - pB;
+  const w = 640, h = 330;
+  const pL = 60, pR = 30, pT = 25, pB = 55;
+  const cW = w - pL - pR, cH = h - pT - pB;
 
-      const maxX = 0.09;
-      const scaleX = (v) => pL + (v / maxX) * cW;
+  const maxX = 0.09;
+  const scaleX = (v) => pL + (v / maxX) * cW;
 
-      let gridLines = "";
-      for (let v = 0; v <= 0.0901; v += 0.01) {
-        const x = scaleX(v);
-        gridLines += `
+  let gridLines = "";
+  for (let v = 0; v <= 0.0901; v += 0.01) {
+    const x = scaleX(v);
+    gridLines += `
           <line x1="${x}" y1="${pT}" x2="${x}" y2="${pT + cH}" stroke="#E2E8F0" stroke-width="1"/>
           <line x1="${x}" y1="${pT + cH}" x2="${x}" y2="${pT + cH + 4}" stroke="#CBD5E1" stroke-width="1"/>
           <text x="${x}" y="${pT + cH + 17}" fill="#666" font-size="11" text-anchor="middle">${fmtNum(v * 100, 1, lang)}%</text>
         `;
-      }
+  }
 
-      const crpLabel = lang === 'DE' ? 'Bandbreite der Länderrisikoprämie' : 'Range of country risk premium';
+  const crpLabel = lang === 'DE' ? 'Bandbreite der Länderrisikoprämie' : 'Range of country risk premium';
 
-      let bars = "";
-      const rowH = cH / (sortedRows.length || 1);
-      sortedRows.forEach((r, idx) => {
-        const y = pT + (idx + 0.5) * rowH;
-        const x1 = scaleX(r.Min);
-        const x2 = scaleX(r.Max);
+  let bars = "";
+  const rowH = cH / (sortedRows.length || 1);
+  sortedRows.forEach((r, idx) => {
+    const y = pT + (idx + 0.5) * rowH;
+    const x1 = scaleX(r.Min);
+    const x2 = scaleX(r.Max);
 
-        const tipHtml = `&lt;div style='font-weight:700; color:#FFFFFF; margin-bottom:5px; font-size:12px;'&gt;${r.Rating}&lt;/div&gt;&lt;div style='display:flex; align-items:center; gap:6px; font-size:11.5px; color:#E2E8F0;'&gt;&lt;span style='display:inline-block; width:10px; height:10px; background:#00b8f5; border:1px solid #FFFFFF; border-radius:0px; box-sizing:border-box; flex-shrink:0;'&gt;&lt;/span&gt;&lt;span&gt;${crpLabel} &lt;span style='color:#FFFFFF; font-weight:normal;'&gt;[${fmtPct(r.Min)}, ${fmtPct(r.Max)}]&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;`;
-        bars += `
+    const tipHtml = `&lt;div style='font-weight:700; color:#FFFFFF; margin-bottom:5px; font-size:12px;'&gt;${r.Rating}&lt;/div&gt;&lt;div style='display:flex; align-items:center; gap:6px; font-size:11.5px; color:#E2E8F0;'&gt;&lt;span style='display:inline-block; width:10px; height:10px; background:#00b8f5; border:1px solid #FFFFFF; border-radius:0px; box-sizing:border-box; flex-shrink:0;'&gt;&lt;/span&gt;&lt;span&gt;${crpLabel} &lt;span style='color:#FFFFFF; font-weight:normal;'&gt;[${fmtPct(r.Min)}, ${fmtPct(r.Max)}]&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;`;
+    bars += `
           <text x="${pL - 12}" y="${y + 4}" fill="#666666" font-size="12" font-weight="500" text-anchor="end">${r.Rating}</text>
           <rect class="has-tooltip" data-tooltip="${tipHtml}" x="${x1}" y="${y - 9}" width="${Math.max(x2 - x1, 4)}" height="18" fill="#00b8f5" style="cursor:pointer;"/>
         `;
-      });
+  });
 
-      const legend = `
+  const legend = `
         <g transform="translate(${w / 2 - (lang === 'DE' ? 115 : 95)}, ${pT + cH + 40})">
           <rect x="0" y="-10" width="12" height="12" fill="#00b8f5"/>
           <text x="18" y="0" fill="#666" font-size="11" font-family="Inter, Arial, sans-serif">${crpLabel}</text>
         </g>
       `;
 
-      return `
+  return `
         <div style="background:#fff; padding:0;">
-          <h3 class="kpmg-chart-title">${dict.ov_crp_title}</h3>
+          ${renderCardHeader(dict.ov_crp_title, "crp", lang, showCta)}
           <svg viewBox="0 0 ${w} ${h}" style="width:100%; height:auto;">
             <!-- Axes -->
             <line x1="${pL}" y1="${pT}" x2="${pL}" y2="${pT + cH}" stroke="#CBD5E1" stroke-width="1"/>
@@ -1502,326 +1534,330 @@ const TEMPLATES = {
           </svg>
         </div>
       `;
-    }
+}
 
-    // 18. Full Overview Dashboard Grid
-    function renderFullOverviewGrid(lang = "EN") {
-      const latestDate = getLatestIsoDate(DB.WACC_Values, "Date_Data");
-      const dateStr = fmtDateStr(latestDate, lang);
-      const heading = lang === "DE"
-        ? `Kapitalmarktdaten zum ${dateStr}`
-        : `Capital market data as at ${dateStr}`;
-      return `
+// 18. Full Overview Dashboard Grid
+function renderFullOverviewGrid(lang = "EN") {
+  const latestDate = getLatestIsoDate(DB.WACC_Values, "Date_Data");
+  const dateStr = fmtDateStr(latestDate, lang);
+  const heading = lang === "DE"
+    ? `Kapitalmarktdaten zum ${dateStr}`
+    : `Capital market data as at ${dateStr}`;
+  return `
         <div style="background:#fff; padding:0;">
           <h3 class="kpmg-page-title" data-widget-slot="page_heading">${heading}</h3>
           <div class="overview-dashboard-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap:32px 24px; box-sizing:border-box; width:100%;">
-            <div class="overview-chart-card" data-widget-slot="ov_wacc">${renderOverviewWaccHoriz(lang)}</div>
-            <div class="overview-chart-card" data-widget-slot="ov_multiples">${renderOverviewMultiplesHoriz(lang)}</div>
-            <div class="overview-chart-card" data-widget-slot="ov_mrp">${renderMrp3LineTrend(lang, true)}</div>
-            <div class="overview-chart-card" data-widget-slot="ov_crp">${renderOverviewCrpBars(lang)}</div>
+            <div class="overview-chart-card" data-widget-slot="ov_wacc">${renderOverviewWaccHoriz(lang, true)}</div>
+            <div class="overview-chart-card" data-widget-slot="ov_multiples">${renderOverviewMultiplesHoriz(lang, true)}</div>
+            <div class="overview-chart-card" data-widget-slot="ov_mrp">${renderMrp3LineTrend(lang, true, true)}</div>
+            <div class="overview-chart-card" data-widget-slot="ov_crp">${renderOverviewCrpBars(lang, true)}</div>
           </div>
         </div>
       `;
-    }
+}
 
-        /* =========================================================================
-       COMPLETE SCHEMA.ORG GENERATOR (100% VALID DATASET SPECIFICATION)
-       All sub-items are valid Schema.org Datasets with PropertyValue metrics
-       ========================================================================= */
-    function buildDetailedObservations(templateId, sector, lang = "EN") {
-      const obs = [];
-      const isDE = lang === "DE";
+/* =========================================================================
+COMPLETE SCHEMA.ORG GENERATOR (100% VALID DATASET SPECIFICATION)
+All sub-items are valid Schema.org Datasets with PropertyValue metrics
+========================================================================= */
+function buildDetailedObservations(templateId, sector, lang = "EN") {
+  const obs = [];
+  const isDE = lang === "DE";
 
-      if (templateId === "wacc_band_over_time" || templateId === "wacc_full_grid") {
-        const rows = (DB.WACC_Values || []).filter(d => (d.Sector_name_EN === sector || d.Sector_name_DE === sector)).sort((a,b) => a.Date_Data.localeCompare(b.Date_Data));
-        rows.forEach(r => {
-          obs.push({
-            "@type": "Dataset",
-            "name": `${sector} - ${fmtDateQ(r.Date_Data)}`,
-            "temporalCoverage": r.Date_Data ? r.Date_Data.split("T")[0] : "",
-            "variableMeasured": [
-              {
-                "@type": "PropertyValue",
-                "name": isDE ? "Median des WACC" : "Median of WACC",
-                "value": Number((r.WACC_Value_Median * 100).toFixed(2)),
-                "minValue": Number((r.WACC_Value_Lower * 100).toFixed(2)),
-                "maxValue": Number((r.WACC_Value_Upper * 100).toFixed(2)),
-                "unitText": "%"
-              }
-            ]
-          });
-        });
-      }
-
-      if (templateId === "wacc_params_table" || templateId === "wacc_full_grid") {
-        const rows = (DB.WACC_Values || []).filter(d => (d.Sector_name_EN === sector || d.Sector_name_DE === sector));
-        const item = rows.reduce((m, r) => r.Date_Data > m.Date_Data ? r : m, rows[0] || {});
-        if (item.Date_Data) {
-          obs.push({
-            "@type": "Dataset",
-            "name": `${sector} - ${isDE ? "Finanzielle Parameter" : "Financial Parameters"} (${fmtDateQ(item.Date_Data)})`,
-            "temporalCoverage": item.Date_Data.split("T")[0],
-            "variableMeasured": [
-              { "@type": "PropertyValue", "name": isDE ? "Basiszinssatz (Eigenkapitalkosten)" : "Risk-Free Rate (Cost of Equity)", "value": Number((item.Rf * 100).toFixed(2)), "unitText": "%" },
-              { "@type": "PropertyValue", "name": "Unlevered Beta", "value": Number(Number(item.UnlevBeta).toFixed(2)) },
-              { "@type": "PropertyValue", "name": "Debt Beta", "value": Number(Number(item.BetaRelevered).toFixed(2)) },
-              { "@type": "PropertyValue", "name": isDE ? "Marktrisikoprämie" : "Market Risk Premium", "value": Number((item.MRP * 100).toFixed(2)), "unitText": "%" },
-              { "@type": "PropertyValue", "name": isDE ? "Verschuldete Eigenkapitalkosten" : "Levered Cost of Equity", "value": Number((item.LevCostOfEquity * 100).toFixed(2)), "unitText": "%" },
-              { "@type": "PropertyValue", "name": isDE ? "Eigenkapitalquote" : "Equity Ratio", "value": Number((item.Equity_ratio * 100).toFixed(2)), "unitText": "%" },
-              { "@type": "PropertyValue", "name": "Credit Spread", "value": Number((item.CreditSpread * 100).toFixed(2)), "unitText": "%" },
-              { "@type": "PropertyValue", "name": isDE ? "Steuerschild" : "Tax Shield", "value": Number((item.TaxRate * 100).toFixed(2)), "unitText": "%" },
-              { "@type": "PropertyValue", "name": isDE ? "Fremdkapitalkosten nach Steuern" : "Cost of Debt", "value": Number((item.CostOfDebtAfterTax * 100).toFixed(2)), "unitText": "%" },
-              { "@type": "PropertyValue", "name": isDE ? "Fremdkapitalquote" : "Debt Ratio", "value": Number((item.Debt_ratio * 100).toFixed(2)), "unitText": "%" },
-              { "@type": "PropertyValue", "name": isDE ? "Gewichtete durchschnittliche Kapitalkosten (WACC)" : "Weighted Average Cost of Capital (WACC)", "value": Number((item.WACC_Value_Median * 100).toFixed(2)), "unitText": "%" }
-            ]
-          });
-        }
-      }
-
-      if (templateId === "wacc_countries_table" || templateId === "multiples_countries_table" || templateId === "wacc_full_grid" || templateId === "multiples_full_grid") {
-        const dsKey = templateId.includes("multiples") ? "Multiples_Countries" : "WACC_Countries";
-        const rows = (DB[dsKey] || []).filter(d => (d.Sector_name_EN === sector || d.Sector_name_DE === sector)).sort((a,b) => b.N_Companies - a.N_Companies).slice(0, 15);
-        obs.push({
-          "@type": "Dataset",
-          "name": `${sector} - ${isDE ? "Anzahl der Unternehmen nach Land" : "Company Count by Country"}`,
-          "variableMeasured": rows.map(r => ({
+  if (templateId === "wacc_band_over_time" || templateId === "wacc_full_grid") {
+    const rows = (DB.WACC_Values || []).filter(d => (d.Sector_name_EN === sector || d.Sector_name_DE === sector)).sort((a, b) => a.Date_Data.localeCompare(b.Date_Data));
+    rows.forEach(r => {
+      obs.push({
+        "@type": "Dataset",
+        "name": `${sector} - ${fmtDateQ(r.Date_Data)}`,
+        "temporalCoverage": r.Date_Data ? r.Date_Data.split("T")[0] : "",
+        "variableMeasured": [
+          {
             "@type": "PropertyValue",
-            "name": isDE ? (r.Country_DE || r.Country_EN) : r.Country_EN,
-            "value": Number(r.N_Companies),
-            "unitText": isDE ? "Unternehmen" : "companies"
-          }))
-        });
-      }
-
-      if (templateId === "wacc_subindustries_table" || templateId === "multiples_subindustries_table" || templateId === "wacc_full_grid" || templateId === "multiples_full_grid") {
-        const dsKey = templateId.includes("multiples") ? "Multiples_SubIndustries" : "WACC_SubIndustries";
-        const rows = (DB[dsKey] || []).filter(d => (d.Sector_name_EN === sector || d.Sector_name_DE === sector)).sort((a,b) => b.N_Companies - a.N_Companies).slice(0, 15);
-        obs.push({
-          "@type": "Dataset",
-          "name": `${sector} - ${isDE ? "Anzahl der Unternehmen nach Teilsektor" : "Company Count by Sub-Industry"}`,
-          "variableMeasured": rows.map(r => ({
-            "@type": "PropertyValue",
-            "name": isDE ? (r.SimpleIndustry_DE || r.SubIndustry_DE || r.SimpleIndustry_EN || r.SubIndustry_EN) : (r.SimpleIndustry_EN || r.SubIndustry_EN),
-            "value": Number(r.N_Companies),
-            "unitText": isDE ? "Unternehmen" : "companies"
-          }))
-        });
-      }
-
-      if (templateId === "multiples_columns_over_time" || templateId === "multiples_full_grid") {
-        const allRows = (DB.Multiples_Values || []).filter(d => (d.Sector_name_EN === sector || d.Sector_name_DE === sector));
-        const dates = [...new Set(allRows.map(d => d.Date_Data))].sort();
-        dates.forEach(d => {
-          const ebitda = allRows.find(x => x.Multiple_Name === "EBITDA-Multiple" && x.Date_Data === d);
-          const ebit = allRows.find(x => x.Multiple_Name === "EBIT-Multiple" && x.Date_Data === d);
-          const vars = [];
-          if (ebitda) {
-            vars.push({
-              "@type": "PropertyValue",
-              "name": isDE ? "Bandbreite der EBITDA-Multiplikatoren" : "EBITDA Multiple Range",
-              "minValue": Number(ebitda.Multiple_Value_Lower),
-              "maxValue": Number(ebitda.Multiple_Value_Upper),
-              "unitText": "x"
-            });
-          }
-          if (ebit) {
-            vars.push({
-              "@type": "PropertyValue",
-              "name": isDE ? "Bandbreite der EBIT-Multiplikatoren" : "EBIT Multiple Range",
-              "minValue": Number(ebit.Multiple_Value_Lower),
-              "maxValue": Number(ebit.Multiple_Value_Upper),
-              "unitText": "x"
-            });
-          }
-          obs.push({
-            "@type": "Dataset",
-            "name": `${sector} - ${fmtDateQ(d)} Multiples`,
-            "temporalCoverage": d.split("T")[0],
-            "variableMeasured": vars
-          });
-        });
-      }
-
-      if (templateId === "multiples_forecast_bars" || templateId === "multiples_full_grid") {
-        const allRows = (DB.Multiples_Values || []).filter(d => (d.Sector_name_EN === sector || d.Sector_name_DE === sector));
-        const latestDate = allRows.reduce((m, r) => r.Date_Data > m ? r.Date_Data : m, "");
-        const currentRows = allRows.filter(r => r.Date_Data === latestDate);
-        currentRows.forEach(r => {
-          obs.push({
-            "@type": "Dataset",
-            "name": `${sector} - ${r.Multiple_Name} (${r.Multiple_Date ? r.Multiple_Date.slice(0,4) : (isDE ? 'Prognose' : 'Forecast')})`,
-            "temporalCoverage": r.Multiple_Date ? r.Multiple_Date.slice(0,10) : "",
-            "variableMeasured": [
-              {
-                "@type": "PropertyValue",
-                "name": r.Multiple_Name,
-                "minValue": Number(r.Multiple_Value_Lower),
-                "maxValue": Number(r.Multiple_Value_Upper),
-                "unitText": "x"
-              }
-            ]
-          });
-        });
-      }
-
-      if (templateId === "ov_wacc_horiz" || templateId === "ov_full_grid") {
-        const latestDate = (DB.WACC_Values || []).reduce((m, r) => r.Date_Data > m ? r.Date_Data : m, "");
-        const items = (DB.WACC_Values || []).filter(r => r.Date_Data === latestDate);
-        obs.push({
-          "@type": "Dataset",
-          "name": isDE ? "WACC-Bandbreiten nach Sektor" : "WACC Ranges by Sector",
-          "temporalCoverage": latestDate ? latestDate.split("T")[0] : "",
-          "variableMeasured": items.map(item => ({
-            "@type": "PropertyValue",
-            "name": `${isDE ? (item.Sector_name_DE || item.Sector_name_EN) : item.Sector_name_EN} WACC`,
-            "value": Number((item.WACC_Value_Median * 100).toFixed(2)),
-            "minValue": Number((item.WACC_Value_Lower * 100).toFixed(2)),
-            "maxValue": Number((item.WACC_Value_Upper * 100).toFixed(2)),
+            "name": isDE ? "Median des WACC" : "Median of WACC",
+            "value": Number((r.WACC_Value_Median * 100).toFixed(2)),
+            "minValue": Number((r.WACC_Value_Lower * 100).toFixed(2)),
+            "maxValue": Number((r.WACC_Value_Upper * 100).toFixed(2)),
             "unitText": "%"
-          }))
+          }
+        ]
+      });
+    });
+  }
+
+  if (templateId === "wacc_params_table" || templateId === "wacc_full_grid") {
+    const rows = (DB.WACC_Values || []).filter(d => (d.Sector_name_EN === sector || d.Sector_name_DE === sector));
+    const item = rows.reduce((m, r) => r.Date_Data > m.Date_Data ? r : m, rows[0] || {});
+    if (item.Date_Data) {
+      obs.push({
+        "@type": "Dataset",
+        "name": `${sector} - ${isDE ? "Finanzielle Parameter" : "Financial Parameters"} (${fmtDateQ(item.Date_Data)})`,
+        "temporalCoverage": item.Date_Data.split("T")[0],
+        "variableMeasured": [
+          { "@type": "PropertyValue", "name": isDE ? "Basiszinssatz (Eigenkapitalkosten)" : "Risk-Free Rate (Cost of Equity)", "value": Number((item.Rf * 100).toFixed(2)), "unitText": "%" },
+          { "@type": "PropertyValue", "name": "Unlevered Beta", "value": Number(Number(item.UnlevBeta).toFixed(2)) },
+          { "@type": "PropertyValue", "name": "Debt Beta", "value": Number(Number(item.BetaRelevered).toFixed(2)) },
+          { "@type": "PropertyValue", "name": isDE ? "Marktrisikoprämie" : "Market Risk Premium", "value": Number((item.MRP * 100).toFixed(2)), "unitText": "%" },
+          { "@type": "PropertyValue", "name": isDE ? "Verschuldete Eigenkapitalkosten" : "Levered Cost of Equity", "value": Number((item.LevCostOfEquity * 100).toFixed(2)), "unitText": "%" },
+          { "@type": "PropertyValue", "name": isDE ? "Eigenkapitalquote" : "Equity Ratio", "value": Number((item.Equity_ratio * 100).toFixed(2)), "unitText": "%" },
+          { "@type": "PropertyValue", "name": "Credit Spread", "value": Number((item.CreditSpread * 100).toFixed(2)), "unitText": "%" },
+          { "@type": "PropertyValue", "name": isDE ? "Steuerschild" : "Tax Shield", "value": Number((item.TaxRate * 100).toFixed(2)), "unitText": "%" },
+          { "@type": "PropertyValue", "name": isDE ? "Fremdkapitalkosten nach Steuern" : "Cost of Debt", "value": Number((item.CostOfDebtAfterTax * 100).toFixed(2)), "unitText": "%" },
+          { "@type": "PropertyValue", "name": isDE ? "Fremdkapitalquote" : "Debt Ratio", "value": Number((item.Debt_ratio * 100).toFixed(2)), "unitText": "%" },
+          { "@type": "PropertyValue", "name": isDE ? "Gewichtete durchschnittliche Kapitalkosten (WACC)" : "Weighted Average Cost of Capital (WACC)", "value": Number((item.WACC_Value_Median * 100).toFixed(2)), "unitText": "%" }
+        ]
+      });
+    }
+  }
+
+  if (templateId === "wacc_countries_table" || templateId === "multiples_countries_table" || templateId === "wacc_full_grid" || templateId === "multiples_full_grid") {
+    const dsKey = templateId.includes("multiples") ? "Multiples_Countries" : "WACC_Countries";
+    const rows = (DB[dsKey] || []).filter(d => (d.Sector_name_EN === sector || d.Sector_name_DE === sector)).sort((a, b) => b.N_Companies - a.N_Companies).slice(0, 15);
+    obs.push({
+      "@type": "Dataset",
+      "name": `${sector} - ${isDE ? "Anzahl der Unternehmen nach Land" : "Company Count by Country"}`,
+      "variableMeasured": rows.map(r => ({
+        "@type": "PropertyValue",
+        "name": isDE ? (r.Country_DE || r.Country_EN) : r.Country_EN,
+        "value": Number(r.N_Companies),
+        "unitText": isDE ? "Unternehmen" : "companies"
+      }))
+    });
+  }
+
+  if (templateId === "wacc_subindustries_table" || templateId === "multiples_subindustries_table" || templateId === "wacc_full_grid" || templateId === "multiples_full_grid") {
+    const dsKey = templateId.includes("multiples") ? "Multiples_SubIndustries" : "WACC_SubIndustries";
+    const rows = (DB[dsKey] || []).filter(d => (d.Sector_name_EN === sector || d.Sector_name_DE === sector)).sort((a, b) => b.N_Companies - a.N_Companies).slice(0, 15);
+    obs.push({
+      "@type": "Dataset",
+      "name": `${sector} - ${isDE ? "Anzahl der Unternehmen nach Teilsektor" : "Company Count by Sub-Industry"}`,
+      "variableMeasured": rows.map(r => ({
+        "@type": "PropertyValue",
+        "name": isDE ? (r.SimpleIndustry_DE || r.SubIndustry_DE || r.SimpleIndustry_EN || r.SubIndustry_EN) : (r.SimpleIndustry_EN || r.SubIndustry_EN),
+        "value": Number(r.N_Companies),
+        "unitText": isDE ? "Unternehmen" : "companies"
+      }))
+    });
+  }
+
+  if (templateId === "multiples_columns_over_time" || templateId === "multiples_full_grid") {
+    const allRows = (DB.Multiples_Values || []).filter(d => (d.Sector_name_EN === sector || d.Sector_name_DE === sector));
+    const dates = [...new Set(allRows.map(d => d.Date_Data))].sort();
+    dates.forEach(d => {
+      const ebitda = allRows.find(x => x.Multiple_Name === "EBITDA-Multiple" && x.Date_Data === d);
+      const ebit = allRows.find(x => x.Multiple_Name === "EBIT-Multiple" && x.Date_Data === d);
+      const vars = [];
+      if (ebitda) {
+        vars.push({
+          "@type": "PropertyValue",
+          "name": isDE ? "Bandbreite der EBITDA-Multiplikatoren" : "EBITDA Multiple Range",
+          "minValue": Number(ebitda.Multiple_Value_Lower),
+          "maxValue": Number(ebitda.Multiple_Value_Upper),
+          "unitText": "x"
         });
       }
+      if (ebit) {
+        vars.push({
+          "@type": "PropertyValue",
+          "name": isDE ? "Bandbreite der EBIT-Multiplikatoren" : "EBIT Multiple Range",
+          "minValue": Number(ebit.Multiple_Value_Lower),
+          "maxValue": Number(ebit.Multiple_Value_Upper),
+          "unitText": "x"
+        });
+      }
+      obs.push({
+        "@type": "Dataset",
+        "name": `${sector} - ${fmtDateQ(d)} Multiples`,
+        "temporalCoverage": d.split("T")[0],
+        "variableMeasured": vars
+      });
+    });
+  }
 
-      if (templateId === "ov_multiples_horiz" || templateId === "ov_full_grid") {
-        const latestDate = (DB.Multiples_Values || []).reduce((m, r) => r.Date_Data > m ? r.Date_Data : m, "");
-        const allRows = (DB.Multiples_Values || []).filter(r => r.Date_Data === latestDate);
-        obs.push({
-          "@type": "Dataset",
-          "name": isDE ? "Bewertungsmultiplikatoren-Bandbreiten nach Sektor" : "Valuation Multiples Ranges by Sector",
-          "temporalCoverage": latestDate ? latestDate.split("T")[0] : "",
-          "variableMeasured": allRows.map(r => ({
+  if (templateId === "multiples_forecast_bars" || templateId === "multiples_full_grid") {
+    const allRows = (DB.Multiples_Values || []).filter(d => (d.Sector_name_EN === sector || d.Sector_name_DE === sector));
+    const latestDate = allRows.reduce((m, r) => r.Date_Data > m ? r.Date_Data : m, "");
+    const currentRows = allRows.filter(r => r.Date_Data === latestDate);
+    currentRows.forEach(r => {
+      obs.push({
+        "@type": "Dataset",
+        "name": `${sector} - ${r.Multiple_Name} (${r.Multiple_Date ? r.Multiple_Date.slice(0, 4) : (isDE ? 'Prognose' : 'Forecast')})`,
+        "temporalCoverage": r.Multiple_Date ? r.Multiple_Date.slice(0, 10) : "",
+        "variableMeasured": [
+          {
             "@type": "PropertyValue",
-            "name": `${isDE ? (r.Sector_name_DE || r.Sector_name_EN) : r.Sector_name_EN} (${r.Multiple_Name})`,
+            "name": r.Multiple_Name,
             "minValue": Number(r.Multiple_Value_Lower),
             "maxValue": Number(r.Multiple_Value_Upper),
             "unitText": "x"
-          }))
-        });
-      }
+          }
+        ]
+      });
+    });
+  }
 
-      if (templateId === "mrp_3line_trend" || templateId === "mrp_full_page" || templateId === "ov_mrp_trend" || templateId === "ov_full_grid") {
-        const rows = DB.MRP_BZ || [];
-        rows.forEach(r => {
-          obs.push({
-            "@type": "Dataset",
-            "name": isDE ? `Deutschland Bewertungssätze (${fmtDateQ(r.Date)})` : `Germany Valuation Rates (${fmtDateQ(r.Date)})`,
-            "temporalCoverage": r.Date.split("T")[0],
-            "variableMeasured": [
-              { "@type": "PropertyValue", "name": isDE ? "Gesamtrendite" : "Total Return (Gesamtrendite)", "value": Number((r.Gesamtrendite * 100).toFixed(2)), "unitText": "%" },
-              { "@type": "PropertyValue", "name": isDE ? "Basiszinssatz" : "Base Rate (Basiszins)", "value": Number((r.Basiszins * 100).toFixed(2)), "unitText": "%" },
-              { "@type": "PropertyValue", "name": isDE ? "Marktrisikoprämie" : "Market Risk Premium (MRP)", "value": Number((r.MRP * 100).toFixed(2)), "unitText": "%" }
-            ]
-          });
-        });
-      }
+  if (templateId === "ov_wacc_horiz" || templateId === "ov_full_grid") {
+    const latestDate = (DB.WACC_Values || []).reduce((m, r) => r.Date_Data > m ? r.Date_Data : m, "");
+    const items = (DB.WACC_Values || []).filter(r => r.Date_Data === latestDate);
+    obs.push({
+      "@type": "Dataset",
+      "name": isDE ? "WACC-Bandbreiten nach Sektor" : "WACC Ranges by Sector",
+      "temporalCoverage": latestDate ? latestDate.split("T")[0] : "",
+      "variableMeasured": items.map(item => ({
+        "@type": "PropertyValue",
+        "name": `${isDE ? (item.Sector_name_DE || item.Sector_name_EN) : item.Sector_name_EN} WACC`,
+        "value": Number((item.WACC_Value_Median * 100).toFixed(2)),
+        "minValue": Number((item.WACC_Value_Lower * 100).toFixed(2)),
+        "maxValue": Number((item.WACC_Value_Upper * 100).toFixed(2)),
+        "unitText": "%"
+      }))
+    });
+  }
 
-      if (templateId === "mrp_tenure_step_curve" || templateId === "mrp_full_page") {
-        const rows = DB.BZ_CreditSpread || [];
-        obs.push({
-          "@type": "Dataset",
-          "name": isDE ? "Basiszinssatzkurve nach Laufzeit" : "Risk-Free Rates Curve by Tenure",
-          "variableMeasured": rows.map(r => ({
-            "@type": "PropertyValue",
-            "name": isDE ? `Laufzeit ${r.Tenure} Jahr(e)` : `Tenure ${r.Tenure} Year(s)`,
-            "value": Number((r.BZ * 100).toFixed(2)),
-            "unitText": "%"
-          }))
-        });
-      }
+  if (templateId === "ov_multiples_horiz" || templateId === "ov_full_grid") {
+    const latestDate = (DB.Multiples_Values || []).reduce((m, r) => r.Date_Data > m ? r.Date_Data : m, "");
+    const allRows = (DB.Multiples_Values || []).filter(r => r.Date_Data === latestDate);
+    obs.push({
+      "@type": "Dataset",
+      "name": isDE ? "Bewertungsmultiplikatoren-Bandbreiten nach Sektor" : "Valuation Multiples Ranges by Sector",
+      "temporalCoverage": latestDate ? latestDate.split("T")[0] : "",
+      "variableMeasured": allRows.map(r => ({
+        "@type": "PropertyValue",
+        "name": `${isDE ? (r.Sector_name_DE || r.Sector_name_EN) : r.Sector_name_EN} (${r.Multiple_Name})`,
+        "minValue": Number(r.Multiple_Value_Lower),
+        "maxValue": Number(r.Multiple_Value_Upper),
+        "unitText": "x"
+      }))
+    });
+  }
 
-      if (templateId === "crp_rating_lines" || templateId === "crp_full_page") {
-        const rows = DB.LRP_AverageOverTime || [];
-        rows.forEach(r => {
-          obs.push({
-            "@type": "Dataset",
-            "name": isDE ? `Länderrisikoprämie: Rating ${r.Rating} (${fmtDateQ(r.Date)})` : `Country Risk Premium: Rating ${r.Rating} (${fmtDateQ(r.Date)})`,
-            "temporalCoverage": r.Date.split("T")[0],
-            "variableMeasured": [
-              {
-                "@type": "PropertyValue",
-                "name": `CRP (${r.Rating})`,
-                "value": Number((r.Median * 100).toFixed(2)),
-                "unitText": "%"
-              }
-            ]
-          });
-        });
-      }
-
-      if (templateId === "crp_countries_table" || templateId === "crp_full_page") {
-        const rows = DB.LRP_SelectedCountries || [];
-        rows.forEach(r => {
-          obs.push({
-            "@type": "Dataset",
-            "name": `${isDE ? (r.Ctry_Name_DE || r.Ctry_Name_EN) : r.Ctry_Name_EN} (Rating ${r.Rating})`,
-            "variableMeasured": [
-              { "@type": "PropertyValue", "name": isDE ? "Länderrisikoprämie 6 Monate" : "6 Months CRP", "value": Number((r.CRP_6m * 100).toFixed(2)), "unitText": "%" },
-              { "@type": "PropertyValue", "name": isDE ? "Länderrisikoprämie 1 Jahr" : "1 Year CRP", "value": Number((r.CRP_1y * 100).toFixed(2)), "unitText": "%" },
-              { "@type": "PropertyValue", "name": isDE ? "Länderrisikoprämie 2 Jahre" : "2 Years CRP", "value": Number((r.CRP_2y * 100).toFixed(2)), "unitText": "%" }
-            ]
-          });
-        });
-      }
-
-      if (templateId === "ov_crp_bars" || templateId === "ov_full_grid") {
-        const rows = DB.LRP_AverageLRPs || [];
-        rows.forEach(r => {
-          obs.push({
-            "@type": "Dataset",
-            "name": isDE ? `Rating ${r.Rating} Länderrisikoprämie-Bandbreite` : `Rating ${r.Rating} CRP Range`,
-            "variableMeasured": [
-              {
-                "@type": "PropertyValue",
-                "name": `Rating ${r.Rating}`,
-                "minValue": Number((r.Min * 100).toFixed(2)),
-                "maxValue": Number((r.Max * 100).toFixed(2)),
-                "unitText": "%"
-              }
-            ]
-          });
-        });
-      }
-
-      return obs;
-    }
-
-    /* =========================================================================
-       CODE GENERATION & CLIPBOARD
-       ========================================================================= */
-    function updateGeneratedCode(renderedMarkup, chartTitle, templateId, sector, templateObj, lang = "EN") {
-      const includeDropdown = document.getElementById("includeDropdownCheck")?.checked;
-
-      // Build complete Schema.org JSON-LD with full observation data
-      const detailedObservations = buildDetailedObservations(templateId, sector, lang);
-
-      const fullSchemaJson = {
-        "@context": "https://schema.org",
+  if (templateId === "mrp_3line_trend" || templateId === "mrp_full_page" || templateId === "ov_mrp_trend" || templateId === "ov_full_grid") {
+    const rows = DB.MRP_BZ || [];
+    rows.forEach(r => {
+      obs.push({
         "@type": "Dataset",
-        "name": chartTitle,
-        "inLanguage": lang === "DE" ? "de-DE" : "en-US",
-        "description": lang === "DE" ? `${chartTitle} strukturierter Datensatz veröffentlicht über KPMG Atlas.` : `${chartTitle} structured dataset published via KPMG Atlas.`,
-        "creator": {
-          "@type": "Organization",
-          "name": "KPMG Deal Advisory"
-        },
-        "distribution": {
-          "@type": "DataDownload",
-          "encodingFormat": "application/json",
-          "contentUrl": `https://live.kpmg-apps.de/DPS_Freemium_API/rest/Freemium${templateObj ? templateObj.ep : ''}`
-        },
-        "hasPart": detailedObservations
-      };
+        "name": isDE ? `Deutschland Bewertungssätze (${fmtDateQ(r.Date)})` : `Germany Valuation Rates (${fmtDateQ(r.Date)})`,
+        "temporalCoverage": r.Date.split("T")[0],
+        "variableMeasured": [
+          { "@type": "PropertyValue", "name": isDE ? "Gesamtrendite" : "Total Return (Gesamtrendite)", "value": Number((r.Gesamtrendite * 100).toFixed(2)), "unitText": "%" },
+          { "@type": "PropertyValue", "name": isDE ? "Basiszinssatz" : "Base Rate (Basiszins)", "value": Number((r.Basiszins * 100).toFixed(2)), "unitText": "%" },
+          { "@type": "PropertyValue", "name": isDE ? "Marktrisikoprämie" : "Market Risk Premium (MRP)", "value": Number((r.MRP * 100).toFixed(2)), "unitText": "%" }
+        ]
+      });
+    });
+  }
 
-      const schemaString = JSON.stringify(fullSchemaJson, null, 2);
+  if (templateId === "mrp_tenure_step_curve" || templateId === "mrp_full_page") {
+    const rows = DB.BZ_CreditSpread || [];
+    obs.push({
+      "@type": "Dataset",
+      "name": isDE ? "Basiszinssatzkurve nach Laufzeit" : "Risk-Free Rates Curve by Tenure",
+      "variableMeasured": rows.map(r => ({
+        "@type": "PropertyValue",
+        "name": isDE ? `Laufzeit ${r.Tenure} Jahr(e)` : `Tenure ${r.Tenure} Year(s)`,
+        "value": Number((r.BZ * 100).toFixed(2)),
+        "unitText": "%"
+      }))
+    });
+  }
 
-      // Clean, standalone code snippet ready for AEM HTML / Embed Component
-      const snippet = `<!-- KPMG Atlas Component: ${chartTitle} -->
+  if (templateId === "crp_rating_lines" || templateId === "crp_full_page") {
+    const rows = DB.LRP_AverageOverTime || [];
+    rows.forEach(r => {
+      obs.push({
+        "@type": "Dataset",
+        "name": isDE ? `Länderrisikoprämie: Rating ${r.Rating} (${fmtDateQ(r.Date)})` : `Country Risk Premium: Rating ${r.Rating} (${fmtDateQ(r.Date)})`,
+        "temporalCoverage": r.Date.split("T")[0],
+        "variableMeasured": [
+          {
+            "@type": "PropertyValue",
+            "name": `CRP (${r.Rating})`,
+            "value": Number((r.Median * 100).toFixed(2)),
+            "unitText": "%"
+          }
+        ]
+      });
+    });
+  }
+
+  if (templateId === "crp_countries_table" || templateId === "crp_full_page") {
+    const rows = DB.LRP_SelectedCountries || [];
+    rows.forEach(r => {
+      obs.push({
+        "@type": "Dataset",
+        "name": `${isDE ? (r.Ctry_Name_DE || r.Ctry_Name_EN) : r.Ctry_Name_EN} (Rating ${r.Rating})`,
+        "variableMeasured": [
+          { "@type": "PropertyValue", "name": isDE ? "Länderrisikoprämie 6 Monate" : "6 Months CRP", "value": Number((r.CRP_6m * 100).toFixed(2)), "unitText": "%" },
+          { "@type": "PropertyValue", "name": isDE ? "Länderrisikoprämie 1 Jahr" : "1 Year CRP", "value": Number((r.CRP_1y * 100).toFixed(2)), "unitText": "%" },
+          { "@type": "PropertyValue", "name": isDE ? "Länderrisikoprämie 2 Jahre" : "2 Years CRP", "value": Number((r.CRP_2y * 100).toFixed(2)), "unitText": "%" }
+        ]
+      });
+    });
+  }
+
+  if (templateId === "ov_crp_bars" || templateId === "ov_full_grid") {
+    const rows = DB.LRP_AverageLRPs || [];
+    rows.forEach(r => {
+      obs.push({
+        "@type": "Dataset",
+        "name": isDE ? `Rating ${r.Rating} Länderrisikoprämie-Bandbreite` : `Rating ${r.Rating} CRP Range`,
+        "variableMeasured": [
+          {
+            "@type": "PropertyValue",
+            "name": `Rating ${r.Rating}`,
+            "minValue": Number((r.Min * 100).toFixed(2)),
+            "maxValue": Number((r.Max * 100).toFixed(2)),
+            "unitText": "%"
+          }
+        ]
+      });
+    });
+  }
+
+  return obs;
+}
+
+/* =========================================================================
+   CODE GENERATION & CLIPBOARD
+   ========================================================================= */
+function updateGeneratedCode(renderedMarkup, chartTitle, templateId, sector, templateObj, lang = "EN") {
+  const includeDropdown = document.getElementById("includeDropdownCheck")?.checked;
+
+  // Build complete Schema.org JSON-LD with full observation data
+  const detailedObservations = buildDetailedObservations(templateId, sector, lang);
+
+  const fullSchemaJson = {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    "name": chartTitle,
+    "inLanguage": lang === "DE" ? "de-DE" : "en-US",
+    "description": lang === "DE" ? `${chartTitle} strukturierter Datensatz veröffentlicht über KPMG Atlas.` : `${chartTitle} structured dataset published via KPMG Atlas.`,
+    "creator": {
+      "@type": "Organization",
+      "name": "KPMG Deal Advisory"
+    },
+    "distribution": {
+      "@type": "DataDownload",
+      "encodingFormat": "application/json",
+      "contentUrl": `https://live.kpmg-apps.de/DPS_Freemium_API/rest/Freemium${templateObj ? templateObj.ep : ''}`
+    },
+    "hasPart": detailedObservations
+  };
+
+  const schemaString = JSON.stringify(fullSchemaJson, null, 2);
+
+  // Clean, standalone code snippet ready for AEM HTML / Embed Component
+  const snippet = `<!-- KPMG Atlas Component: ${chartTitle} -->
 <!-- Ready to paste into AEM Embed / Custom HTML Component -->
 <div class="kpmg-atlas-chart-container" style="position:relative; max-width:100%; font-family:Inter, Arial, sans-serif; background:#fff; box-sizing:border-box;">
   <style>
     .kpmg-atlas-chart-container { box-sizing: border-box; width: 100%; padding: 20px 16px; }
     .kpmg-atlas-chart-container h3, .kpmg-chart-title { font-size: 16px !important; font-family: inherit !important; font-weight: 600 !important; color: #666666 !important; margin: 0 0 10px 0 !important; line-height: 1.35 !important; }
     .kpmg-atlas-chart-container h3.kpmg-page-title, .kpmg-page-title { font-size: 20px !important; font-family: inherit !important; font-weight: 600 !important; color: #333333 !important; margin: 0 0 18px 0 !important; line-height: 1.35 !important; }
+    .kpmg-card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 0 0 10px 0; }
+    .kpmg-atlas-chart-container .kpmg-card-header h3.kpmg-chart-title, .kpmg-card-header .kpmg-chart-title { margin: 0 !important; flex: 1 1 160px; min-width: 0; }
+    .kpmg-cta-btn { display: inline-flex; align-items: center; justify-content: center; background: #1e49e2; color: #FFFFFF !important; text-decoration: none !important; font-size: 12px; font-weight: 600; line-height: 1.2; padding: 7px 14px; border-radius: 999px; white-space: nowrap; flex-shrink: 0; transition: background 0.15s ease; box-shadow: 0 1px 3px rgba(30, 73, 226, 0.22); }
+    .kpmg-cta-btn:hover { background: #1537b0; color: #FFFFFF !important; text-decoration: none !important; }
     .overview-dashboard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 32px 24px; box-sizing: border-box; width: 100%; }
     .kpmg-dual-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 40px 30px; box-sizing: border-box; width: 100%; }
     .overview-dashboard-grid > div, .overview-chart-card { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 10px; padding: 20px 18px; box-sizing: border-box; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04); }
@@ -1838,6 +1874,8 @@ const TEMPLATES = {
     @media (max-width: 480px) {
       .kpmg-atlas-chart-container { padding: 12px 8px !important; }
       .overview-dashboard-grid > div, .overview-chart-card { padding: 14px 10px !important; }
+      .kpmg-card-header { gap: 8px 10px; align-items: center; }
+      .kpmg-cta-btn { font-size: 11.5px; padding: 6px 12px; }
     }
   </style>
   ${renderedMarkup}
@@ -2018,67 +2056,67 @@ ${schemaString}
 <\/script>
 `;
 
-      window.currentSchemaString = schemaString;
-      document.getElementById("generatedCodeBlock").textContent = snippet;
-    }
+  window.currentSchemaString = schemaString;
+  document.getElementById("generatedCodeBlock").textContent = snippet;
+}
 
-    function copyAemCode() {
-      const code = document.getElementById("generatedCodeBlock").textContent;
-      navigator.clipboard.writeText(code).then(() => {
-        const toast = document.getElementById("copyToast");
-        toast.textContent = "Ready-to-use AEM HTML + Schema.org JSON-LD copied to clipboard!";
-        toast.style.display = "block";
-        setTimeout(() => { toast.style.display = "none"; }, 2500);
-      });
-    }
+function copyAemCode() {
+  const code = document.getElementById("generatedCodeBlock").textContent;
+  navigator.clipboard.writeText(code).then(() => {
+    const toast = document.getElementById("copyToast");
+    toast.textContent = "Ready-to-use AEM HTML + Schema.org JSON-LD copied to clipboard!";
+    toast.style.display = "block";
+    setTimeout(() => { toast.style.display = "none"; }, 2500);
+  });
+}
 
-    function copySchemaOnly() {
-      const schemaScript = `<script type="application/ld+json">
+function copySchemaOnly() {
+  const schemaScript = `<script type="application/ld+json">
 ${window.currentSchemaString || ""}
 <\/script>`;
-      navigator.clipboard.writeText(schemaScript).then(() => {
-        const toast = document.getElementById("copyToast");
-        toast.textContent = "Complete Schema.org JSON-LD copied! Ready to test on validator.schema.org";
-        toast.style.display = "block";
-        setTimeout(() => { 
-          toast.style.display = "none"; 
-          toast.textContent = "Ready-to-use AEM HTML + Schema.org JSON-LD copied to clipboard!";
-        }, 3000);
-      });
-    }
+  navigator.clipboard.writeText(schemaScript).then(() => {
+    const toast = document.getElementById("copyToast");
+    toast.textContent = "Complete Schema.org JSON-LD copied! Ready to test on validator.schema.org";
+    toast.style.display = "block";
+    setTimeout(() => {
+      toast.style.display = "none";
+      toast.textContent = "Ready-to-use AEM HTML + Schema.org JSON-LD copied to clipboard!";
+    }, 3000);
+  });
+}
 
-    function toggleCodeDrawer() {
-      const d = document.getElementById("codeDrawer");
-      d.classList.toggle("open");
-    }
+function toggleCodeDrawer() {
+  const d = document.getElementById("codeDrawer");
+  d.classList.toggle("open");
+}
 
-    // Global Floating Tooltip Positioning (Smart Placement with Vertically Centered Triangle)
-    function positionTooltip(e, tip) {
-      const tipWidth = tip.offsetWidth || 210;
-      const tipHeight = tip.offsetHeight || 65;
-      let left = e.clientX + 14;
-      let placement = 'right';
-      if (left + tipWidth > window.innerWidth - 12) {
-        left = e.clientX - tipWidth - 14;
-        placement = 'left';
-      }
-      let top = e.clientY - tipHeight / 2;
-      if (top < 10) top = 10;
-      if (top + tipHeight > window.innerHeight - 10) {
-        top = window.innerHeight - tipHeight - 10;
-      }
-      tip.style.left = left + "px";
-      tip.style.top = top + "px";
-      tip.style.transform = "none";
-      tip.className = 'kpmg-chart-tooltip ' + (placement === 'left' ? 'arrow-right' : 'arrow-left');
-    }
+// Global Floating Tooltip Positioning (Smart Placement with Vertically Centered Triangle)
+function positionTooltip(e, tip) {
+  const tipWidth = tip.offsetWidth || 210;
+  const tipHeight = tip.offsetHeight || 65;
+  let left = e.clientX + 14;
+  let placement = 'right';
+  if (left + tipWidth > window.innerWidth - 12) {
+    left = e.clientX - tipWidth - 14;
+    placement = 'left';
+  }
+  let top = e.clientY - tipHeight / 2;
+  if (top < 10) top = 10;
+  if (top + tipHeight > window.innerHeight - 10) {
+    top = window.innerHeight - tipHeight - 10;
+  }
+  tip.style.left = left + "px";
+  tip.style.top = top + "px";
+  tip.style.transform = "none";
+  tip.className = 'kpmg-chart-tooltip ' + (placement === 'left' ? 'arrow-right' : 'arrow-left');
+}
 
-    
+
 
 export function getSectors(lang = 'EN') {
   const key = lang === 'DE' ? 'Sector_name_DE' : 'Sector_name_EN';
   const list = (DB.WACC_Values || []).map(d => d[key]).filter(Boolean);
-  return [...new Set(list)].sort((a,b) => a.localeCompare(b, lang === 'DE' ? 'de' : 'en'));
+  return [...new Set(list)].sort((a, b) => a.localeCompare(b, lang === 'DE' ? 'de' : 'en'));
 }
 
 export function getChartDetails(category, templateId, sector, lang = "EN") {
@@ -2236,6 +2274,10 @@ export function generateAemSnippetForReact(renderedMarkup, chartTitle, templateI
     .kpmg-atlas-chart-container { box-sizing: border-box; width: 100%; padding: 20px 16px; }
     .kpmg-atlas-chart-container h3, .kpmg-chart-title { font-size: 16px !important; font-family: inherit !important; font-weight: 600 !important; color: #666666 !important; margin: 0 0 10px 0 !important; line-height: 1.35 !important; }
     .kpmg-atlas-chart-container h3.kpmg-page-title, .kpmg-page-title { font-size: 20px !important; font-family: inherit !important; font-weight: 600 !important; color: #333333 !important; margin: 0 0 18px 0 !important; line-height: 1.35 !important; }
+    .kpmg-card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 0 0 10px 0; }
+    .kpmg-atlas-chart-container .kpmg-card-header h3.kpmg-chart-title, .kpmg-card-header .kpmg-chart-title { margin: 0 !important; flex: 1 1 160px; min-width: 0; }
+    .kpmg-cta-btn { display: inline-flex; align-items: center; justify-content: center; background: #1e49e2; color: #FFFFFF !important; text-decoration: none !important; font-size: 12px; font-weight: 600; line-height: 1.2; padding: 7px 14px; border-radius: 999px; white-space: nowrap; flex-shrink: 0; transition: background 0.15s ease; box-shadow: 0 1px 3px rgba(30, 73, 226, 0.22); }
+    .kpmg-cta-btn:hover { background: #1537b0; color: #FFFFFF !important; text-decoration: none !important; }
     .overview-dashboard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 32px 24px; box-sizing: border-box; width: 100%; }
     .kpmg-dual-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 40px 30px; box-sizing: border-box; width: 100%; }
     .overview-dashboard-grid > div, .overview-chart-card { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 10px; padding: 20px 18px; box-sizing: border-box; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04); }
@@ -2252,6 +2294,8 @@ export function generateAemSnippetForReact(renderedMarkup, chartTitle, templateI
     @media (max-width: 480px) {
       .kpmg-atlas-chart-container { padding: 12px 8px !important; }
       .overview-dashboard-grid > div, .overview-chart-card { padding: 14px 10px !important; }
+      .kpmg-card-header { gap: 8px 10px; align-items: center; }
+      .kpmg-cta-btn { font-size: 11.5px; padding: 6px 12px; }
     }
   </style>
   ${renderedMarkup}
