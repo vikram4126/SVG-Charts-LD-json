@@ -298,21 +298,15 @@ const getLatestIsoDate = (rows, field) => {
 };
 const OVERVIEW_CTAS = {
   multiples: {
-    DE: { label: "Branchendaten", url: "https://kpmg.com/de/de/dienstleistungen/advisory/deals-und-performance/kapitalkosten-und-multiplikatoren.html#branchen" },
-    EN: { label: "Industry Data", url: "https://kpmg.com/de/en/services/advisory/deals-and-performance/cost-of-capital-and-multiples.html#industries" }
-        DE: { label: "Zu den Branchendaten", url: "https://kpmg.com/de/de/dienstleistungen/advisory/deals-und-performance/kapitalkosten-und-multiplikatoren.html#branchen" },
+    DE: { label: "Zu den Branchendaten", url: "https://kpmg.com/de/de/dienstleistungen/advisory/deals-und-performance/kapitalkosten-und-multiplikatoren.html#branchen" },
     EN: { label: "Go to Industry Data", url: "https://kpmg.com/de/en/services/advisory/deals-and-performance/cost-of-capital-and-multiples.html#industries" }
   },
   mrp: {
-    DE: { label: "Marktdaten", url: "https://kpmg.com/de/de/dienstleistungen/advisory/deals-und-performance/marktrisikopraemie-und-basiszins.html" },
-    EN: { label: "Market Data", url: "https://kpmg.com/de/en/services/advisory/deals-and-performance/market-risk-premium.html" }
-        DE: { label: "Zu den Marktdaten", url: "https://kpmg.com/de/de/dienstleistungen/advisory/deals-und-performance/marktrisikopraemie-und-basiszins.html" },
+    DE: { label: "Zu den Marktdaten", url: "https://kpmg.com/de/de/dienstleistungen/advisory/deals-und-performance/marktrisikopraemie-und-basiszins.html" },
     EN: { label: "Go to Market Data", url: "https://kpmg.com/de/en/services/advisory/deals-and-performance/market-risk-premium.html" }
   },
   crp: {
-    DE: { label: "Länderdaten", url: "https://kpmg.com/de/de/dienstleistungen/advisory/deals-und-performance/laenderrisikopraemie.html" },
-    EN: { label: "Country Data", url: "https://kpmg.com/de/en/services/advisory/deals-and-performance/country-risk-premium.html" }
-        DE: { label: "Zu den Länderdaten", url: "https://kpmg.com/de/de/dienstleistungen/advisory/deals-und-performance/laenderrisikopraemie.html" },
+    DE: { label: "Zu den Länderdaten", url: "https://kpmg.com/de/de/dienstleistungen/advisory/deals-und-performance/laenderrisikopraemie.html" },
     EN: { label: "Go to Country Data", url: "https://kpmg.com/de/en/services/advisory/deals-and-performance/country-risk-premium.html" }
   }
 };
