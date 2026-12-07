@@ -318,7 +318,7 @@ const renderCardHeader = (titleText, ctaKey, lang = "EN", showCta = false) => {
   return `
         <div class="kpmg-card-header">
           <h3 class="kpmg-chart-title">${titleText}</h3>
-          <a class="kpmg-cta-btn" href="${cta.url}" target="_blank" rel="noopener noreferrer">${cta.label}</a>
+          <a class="kpmg-cta-btn" href="${cta.url}">${cta.label}</a>
         </div>
       `;
 };
