@@ -168,59 +168,59 @@ export const I18N = {
     crp_col_2y: "2 YEARS"
   },
   DE: {
-    median_wacc: "Median des WACC",
-    range_wacc: "Bandbreite des WACC",
-    wacc_band_title: "Gewichtete durchschnittliche Kapitalkosten im Zeitverlauf",
+    median_wacc: "WACC Median",
+    range_wacc: "WACC Bandbreite",
+    wacc_band_title: "Gewichtete durchschnittliche Kapitalkosten (WACC) im Zeitverlauf",
     wacc_band_subtitle: "Bandbreite des WACC (Hellblau) und Median des WACC (Dunkelblau) im Quartalsverlauf",
-    wacc_params_title: "Gewichtete durchschnittliche Kapitalkosten zum 30.09.2026",
+    wacc_params_title: "Gewichtete durchschnittliche Kapitalkosten (WACC) zum 30.09.2026",
     wacc_params_subtitle: "Detaillierte Aufschlüsselung der Finanzparameter (Eigenkapital- und Fremdkapitalkosten)",
     cost_of_equity: "Eigenkapitalkosten",
     cost_of_debt: "Fremdkapitalkosten",
     rf: "Basiszinssatz",
-    unlev_beta: "Unlevered Beta",
-    debt_beta: "Debt Beta",
+    unlev_beta: "Unverschuldetes Beta",
+    debt_beta: "Verschuldetes Beta",
     mrp: "Marktrisikoprämie",
     lev_cost_equity: "Verschuldete Eigenkapitalkosten",
-    equity_ratio: "Eigenkapitalquote",
+    equity_ratio: "Durchschnittliche EK - Quote",
     credit_spread: "Credit Spread",
     tax_shield: "Tax Shield",
-    debt_ratio: "Fremdkapitalquote",
-    wacc_label: "Gewichtete durchschnittliche Kapitalkosten (WACC)",
-    wacc_footnote: "*Der WACC stellt den Median der einzelnen Unternehmens-WACCs innerhalb der ausgewählten Branche dar und kann daher nicht direkt aus den Durchschnittswerten der in dieser Tabelle dargestellten einzelnen WACC-Komponenten abgeleitet werden.",
-    countries_title: "Herkunft aller in der Gesamtdatenbank enthaltenen Unternehmen",
+    debt_ratio: "Durchschnittliche FK - Quote",
+    wacc_label: "Gewichtete durchschnittliche Kapitalkosten (WACC)*",
+    wacc_footnote: "*Der WACC entspricht dem Median der WACCs der einzelnen Unternehmen innerhalb der ausgewählten Branche und lässt sich daher nicht direkt aus den in dieser Tabelle dargestellten Durchschnittswerten der einzelnen WACC-Komponenten ableiten.",
+    countries_title: "Herkunftsländer und die Anzahl der Unternehmen in der Vollversion",
     countries_subtitle: "Anzahl der analysierten Unternehmen gruppiert nach Herkunftsland",
     country_col: "Land",
-    num_companies_col: "Anzahl der Unternehmen",
-    subind_title: "In der Gesamtdatenbank enthaltene Teilsektoren",
+    num_companies_col: "Anzahl Unternehmen",
+    subind_title: "Sub-Sektoren und die Anzahl der Unternehmen in der Vollversion",
     subind_subtitle: "Granulare Branchenaufteilung und Stichprobengröße",
-    subind_col: "Teilsektor",
+    subind_col: "Sub-Industrien",
     wacc_grid_title: "Gesamtes Kapitalkosten-Dashboard",
     wacc_grid_subtitle: "Umfassende Mehrkomponentenansicht für die Kapitalkosten",
-    multiples_trend_title: "Durchschnittliche Multiplikatoren im Zeitverlauf",
+    multiples_trend_title: "Multiplikatoren im Zeitverlauf",
     multiples_trend_subtitle: "Doppelsäulendiagramm: Bandbreite der EBITDA- (Navy) & EBIT-Multiplikatoren (Cyan)",
-    multiples_bars_title: "Durchschnittliche Multiplikatoren zum 30.09.2026",
+    multiples_bars_title: "Multiplikatoren zum 30.09.2026",
     multiples_bars_subtitle: "Horizontale Bereichsvergleiche: Ist (2026), +1J Prognose (2027), +2J Prognose (2028)",
     multiples_grid_title: "Gesamtes Multiples-Dashboard",
     multiples_grid_subtitle: "Mehrkomponentenansicht mit Säulen, Prognosebalken und Herkunftstabellen",
-    mrp_trend_title: "Gesamtrendite, Basiszinssatz und Marktrisikoprämie für Deutschland im Zeitverlauf",
+    mrp_trend_title: "Gesamtrendite, Basiszins und MRP für Deutschland im Zeitverlauf",
     mrp_trend_subtitle: "Historischer 3-Linien-Trend von Q3 2024 bis Q3 2026",
-    mrp_step_title: "Aktuelle Basiszinssätze",
-    mrp_step_subtitle: "Stufenkurve des Basiszinssatzes (gerundet) nach Laufzeit (1 bis 30 Jahre)",
+    mrp_step_title: "Laufzeitspezifische Basiszinsen",
+    mrp_step_subtitle: "Laufzeitspezifischer Basiszins (gerundet) nach Laufzeit (1 bis 30 Jahre)",
     mrp_page_title: "Marktrisikoprämie zum 30.09.2026",
     mrp_page_subtitle: "Die von KPMG vorgeschlagene Marktrisikoprämie für Deutschland zum 30.09.2026 beträgt 5,25 %.",
-    crp_trend_title: "Länderrisikoprämie im Zeitverlauf für Länder mit BBB-Ratingcodes",
+    crp_trend_title: "Länderrisikoprämien für ausgewählte Ratings im Zeitverlauf",
     crp_trend_subtitle: "Entwicklung über die Ratings BBB-, BBB und BBB+",
-    crp_table_title: "Länderrisikoprämie für ausgewählte Länder zum aktuellen Stichtag",
+    crp_table_title: "Länderrisikoprämien für ausgewählte Länder",
     crp_table_subtitle: "Laufzeit-Spreads für 6 Monate, 1 Jahr und 2 Jahre",
     crp_page_title: "Länderrisikoprämien zum 30.09.2026",
     crp_page_subtitle: "Die durchschnittliche Länderrisikoprämie für das BBB-Rating beträgt 1,10 %",
-    ov_wacc_title: "Aktuelle gewichtete durchschnittliche Kapitalkosten (WACC)",
+    ov_wacc_title: "Aktuell gewichtete durchschnittliche Kapitalkosten (WACC)",
     ov_wacc_subtitle: "Horizontale Bereichsbalken über alle 13 Branchen",
-    ov_mult_title: "Aktuelle Bandbreiten der Branchenmultiplikatoren",
+    ov_mult_title: "Aktuelle Branchenmultiplikatoren",
     ov_mult_subtitle: "Horizontale Doppelbereichsbalken (EBITDA & EBIT) über alle Branchen",
     ov_mrp_title: "Trend der Marktrisikoprämie",
     ov_mrp_subtitle: "Vierteljährlicher Trend über die letzten 2 Jahre",
-    ov_crp_title: "Aktuelle Länderrisikoprämie nach Rating",
+    ov_crp_title: "Aktuelle Länderrisikoprämien je Rating",
     ov_crp_subtitle: "Gestufte schwebende Bereichsbalken (AA bis CCC)",
     ov_grid_title: "Kapitalkosten & Multiples Gesamtübersicht-Dashboard",
     ov_grid_subtitle: "Vollständiges Management-Dashboard",
@@ -296,18 +296,53 @@ const fmtDateStr = (iso, l = currentRenderLang) => {
 const getLatestIsoDate = (rows, field) => {
   return (rows || []).reduce((m, r) => (r[field] && r[field] > m ? r[field] : m), "");
 };
+const getLatestRow = (rows, predicate = null, dateField = "Date") =>
+  (rows || []).reduce((best, r) => {
+    if (predicate && !predicate(r)) return best;
+    const d = r && r[dateField];
+    if (!d) return best;
+    return !best || d > best[dateField] ? r : best;
+  }, null);
+const fmtPageRate = (val, l = currentRenderLang) =>
+  val != null ? `${fmtNum(Number(val) * 100, 2, l)}${l === "DE" ? " %" : "%"}` : "";
+function getMrpPageDescription(lang = "EN") {
+  const mrpRow = getLatestRow(DB.MRP_BZ, r => r.MRP != null);
+  const bzRow = getLatestRow(DB.MRP_BZ, r => r.Basiszins != null);
+  const mrpDate = fmtDateStr(mrpRow && mrpRow.Date, lang);
+  const bzDate = fmtDateStr(bzRow && bzRow.Date, lang);
+  const mrpPct = fmtPageRate(mrpRow && mrpRow.MRP, lang);
+  const bzPct = fmtPageRate(bzRow && bzRow.Basiszins, lang);
+  return lang === "DE"
+    ? `Die von KPMG empfohlene Marktrisikoprämie für Deutschland zum ${mrpDate} beträgt ${mrpPct}. Der Basiszins für Deutschland zum ${bzDate} beträgt ${bzPct}.`
+    : `The market risk premium for Germany proposed by KPMG as at ${mrpDate} is ${mrpPct}.`;
+}
+function getCrpPageDescription(lang = "EN") {
+  const row =
+    getLatestRow(DB.LRP_AverageOverTime, r => r.Rating === "BBB" && r.Median != null) ||
+    getLatestRow(DB.LRP_AverageOverTime, r => r.Median != null);
+  const dateStr = fmtDateStr(row && row.Date, lang);
+  const rating = (row && row.Rating) || "BBB";
+  const premium = fmtPageRate(row && row.Median, lang);
+  return lang === "DE"
+    ? `Die von uns ermittelte durchschnittliche Länderrisikoprämie zum ${dateStr} bei einem Rating von ${rating} beträgt ${premium}.`
+    : `The average country risk premium determined by us as at ${dateStr} for a ${rating} rating is ${premium}.`;
+}
 const OVERVIEW_CTAS = {
+  wacc: {
+    DE: { heading: "Kapitalkosten", label: "Branchendaten", url: "https://kpmg.com/de/de/dienstleistungen/advisory/deals-und-performance/kapitalkosten-und-multiplikatoren.html#branchen" },
+    EN: { heading: "Cost of capital", label: "Industry data", url: "https://kpmg.com/de/en/services/advisory/deals-and-performance/cost-of-capital-and-multiples.html#industries" }
+  },
   multiples: {
-    DE: { label: "Zu den Branchendaten", url: "https://kpmg.com/de/de/dienstleistungen/advisory/deals-und-performance/kapitalkosten-und-multiplikatoren.html#branchen" },
-    EN: { label: "Go to Industry Data", url: "https://kpmg.com/de/en/services/advisory/deals-and-performance/cost-of-capital-and-multiples.html#industries" }
+    DE: { heading: "Marktmultiplikatoren", label: "Branchendaten", url: "https://kpmg.com/de/de/dienstleistungen/advisory/deals-und-performance/kapitalkosten-und-multiplikatoren.html#branchen" },
+    EN: { heading: "Multiples", label: "Industry data", url: "https://kpmg.com/de/en/services/advisory/deals-and-performance/cost-of-capital-and-multiples.html#industries" }
   },
   mrp: {
-    DE: { label: "Zu den Marktdaten", url: "https://kpmg.com/de/de/dienstleistungen/advisory/deals-und-performance/marktrisikopraemie-und-basiszins.html" },
-    EN: { label: "Go to Market Data", url: "https://kpmg.com/de/en/services/advisory/deals-and-performance/market-risk-premium.html" }
+    DE: { heading: "Marktrisikoprämie", label: "Marktdaten", url: "https://kpmg.com/de/de/dienstleistungen/advisory/deals-und-performance/marktrisikopraemie-und-basiszins.html" },
+    EN: { heading: "Market risk premium", label: "Market data", url: "https://kpmg.com/de/en/services/advisory/deals-and-performance/market-risk-premium.html" }
   },
   crp: {
-    DE: { label: "Zu den Länderdaten", url: "https://kpmg.com/de/de/dienstleistungen/advisory/deals-und-performance/laenderrisikopraemie.html" },
-    EN: { label: "Go to Country Data", url: "https://kpmg.com/de/en/services/advisory/deals-and-performance/country-risk-premium.html" }
+    DE: { heading: "Länderrisikoprämie", label: "Länderdaten", url: "https://kpmg.com/de/de/dienstleistungen/advisory/deals-und-performance/laenderrisikopraemie.html" },
+    EN: { heading: "Country risk premium", label: "Country data", url: "https://kpmg.com/de/en/services/advisory/deals-and-performance/country-risk-premium.html" }
   }
 };
 const renderCardHeader = (titleText, ctaKey, lang = "EN", showCta = false) => {
@@ -316,10 +351,11 @@ const renderCardHeader = (titleText, ctaKey, lang = "EN", showCta = false) => {
   }
   const cta = OVERVIEW_CTAS[ctaKey][lang === "DE" ? "DE" : "EN"];
   return `
-        <div class="kpmg-card-header">
-          <h3 class="kpmg-chart-title">${titleText}</h3>
+        <div class="kpmg-section-header">
+          <h5 class="kpmg-section-title">${cta.heading}</h5>
           <a class="kpmg-cta-btn" href="${cta.url}">${cta.label}</a>
         </div>
+        <h3 class="kpmg-chart-title">${titleText}</h3>
       `;
 };
 const escapeXml = (str) => {
@@ -740,7 +776,6 @@ function renderMultiplesColumnsOverTime(sector, lang = "EN") {
 
 // 3. Multiples Forecast Horizon Bars
 function renderMultiplesForecastBars(sector, lang = "EN") {
-  const dict = I18N[lang] || I18N.EN;
   const ebitLabel = lang === "DE" ? "Bandbreite der EBIT-Multiplikatoren" : "Range of EBIT multiples";
   const ebitdaLabel = lang === "DE" ? "Bandbreite der EBITDA-Multiplikatoren" : "Range of EBITDA multiples";
   const allRows = (DB.Multiples_Values || []).filter(d => (d.Sector_name_EN === sector || d.Sector_name_DE === sector));
@@ -838,9 +873,10 @@ function renderMultiplesForecastBars(sector, lang = "EN") {
         </g>
       `;
 
+  const barTitleSuffix = `${lang === "DE" ? "Multiplikatoren zum " : "Average multiples as at "}${fmtDateStr(latestDate, lang)}`;
   return `
         <div style="background:#fff; padding:6px 0;">
-          <h3 class="kpmg-chart-title">${sector} - ${dict.multiples_bars_title}</h3>
+          <h3 class="kpmg-chart-title">${sector} - ${barTitleSuffix}</h3>
           <svg viewBox="0 0 ${w} ${h}" style="width:100%; height:auto;">
             <!-- Solid Axes -->
             <line x1="${pL}" y1="${pT}" x2="${pL}" y2="${h - pB}" stroke="#CBD5E1" stroke-width="1"/>
@@ -857,10 +893,12 @@ function renderMultiplesForecastBars(sector, lang = "EN") {
 function renderWaccParamsTable(sector, lang = "EN") {
   const rows = (DB.WACC_Values || []).filter(d => (d.Sector_name_EN === sector || d.Sector_name_DE === sector));
   const item = rows.reduce((m, r) => r.Date_Data > m.Date_Data ? r : m, rows[0] || {});
+  const waccDateStr = fmtDateStr(item.Date_Data, lang);
+  const paramsTitleSuffix = `${lang === "DE" ? "Gewichtete durchschnittliche Kapitalkosten (WACC) zum " : "Weighted average cost of capital as at "}${waccDateStr}`;
 
   return `
         <div style="background:#fff; padding:6px 0;">
-          <h3 class="kpmg-chart-title">${sector} - ${(I18N[lang] || I18N.EN).wacc_params_title}</h3>
+          <h3 class="kpmg-chart-title">${sector} - ${paramsTitleSuffix}</h3>
           <table class="atlas-table">
             <thead>
               <tr>
@@ -1078,9 +1116,11 @@ function renderFullMrpPage(lang = "EN") {
   const heading = lang === "DE"
     ? `Marktrisikoprämie zum ${dateStr}`
     : `Market risk premium as at ${dateStr}`;
+  const desc = getMrpPageDescription(lang);
   return `
         <div style="background:#fff; padding:0;">
-          <h3 class="kpmg-page-title" data-widget-slot="page_heading">${heading}</h3>
+          <h3 class="kpmg-page-title kpmg-page-title--center" data-widget-slot="page_heading">${heading}</h3>
+          <p class="kpmg-page-desc" data-widget-slot="page_desc">${desc}</p>
           <div class="kpmg-dual-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap:40px 30px; align-items:start;">
             <div data-widget-slot="mrp_trend" style="padding:6px 0;">${renderMrp3LineTrend(lang)}</div>
             <div data-widget-slot="mrp_step" style="padding:6px 0;">${renderTenureStepCurve(lang)}</div>
@@ -1092,10 +1132,10 @@ function renderFullMrpPage(lang = "EN") {
 // 10. Risk-Free Rate Step Curve (Matches exact Photo 2 design with tenure hover tooltip)
 function renderTenureStepCurve(lang = "EN") {
   const dict = I18N[lang] || I18N.EN;
-  const rfRoundedLabel = lang === "DE" ? "Basiszinssatz (gerundet)" : "Risk-free rate (rounded)";
+  const rfRoundedLabel = lang === "DE" ? "Laufzeitspezifischer Basiszins (gerundet)" : "Risk-free rate (rounded)";
   const tenureLabel = lang === "DE" ? "Laufzeit (in Jahren)" : "Tenure (in years)";
-  const rfAxisLabel = lang === "DE" ? "Basiszinssatz" : "Risk-free rate";
-  const rows = DB.BZ_CreditSpread || [];
+  const rfAxisLabel = lang === "DE" ? "Basiszins" : "Risk-free rate";
+  const rows = [...(DB.BZ_CreditSpread || [])].sort((a, b) => Number(a.Tenure) - Number(b.Tenure));
   const w = 640, h = 340;
   const pL = 65, pR = 25, pT = 30, pB = 65;
   const cW = w - pL - pR, cH = h - pT - pB;
@@ -1122,12 +1162,7 @@ function renderTenureStepCurve(lang = "EN") {
   rows.forEach((r, i) => {
     const x = scaleX(r.Tenure);
     const y = scaleY(r.BZ);
-    if (i === 0) {
-      stepPath += `M ${x} ${y}`;
-    } else {
-      const prevY = scaleY(rows[i - 1].BZ);
-      stepPath += ` H ${x} V ${y}`;
-    }
+    stepPath += i === 0 ? `M ${x} ${y}` : ` L ${x} ${y}`;
     // Diamond markers are embedded inside interactive hitboxes for hover glow and crisp rendering
 
     // Tooltip matching Photo 2: Row 1 = Tenure number (e.g. 12), Row 2 = ■ Risk-free rate (rounded): X.XX%
@@ -1147,7 +1182,7 @@ function renderTenureStepCurve(lang = "EN") {
   }
 
   const legend = `
-        <g transform="translate(${w / 2 - 85}, ${pT + cH + 48})">
+        <g transform="translate(${lang === "DE" ? (w / 2 - 115) : (w / 2 - 85)}, ${pT + cH + 48})">
           <line x1="0" y1="0" x2="26" y2="0" stroke="#7213ea" stroke-width="5"/>
           <text x="32" y="4" font-size="11" fill="#333">${rfRoundedLabel}</text>
         </g>
@@ -1314,9 +1349,11 @@ function renderFullCrpPage(lang = "EN") {
   const heading = lang === "DE"
     ? `Länderrisikoprämien zum ${dateStr}`
     : `Country risk premia as at ${dateStr}`;
+  const desc = getCrpPageDescription(lang);
   return `
         <div style="background:#fff; padding:0;">
-          <h3 class="kpmg-page-title" data-widget-slot="page_heading">${heading}</h3>
+          <h3 class="kpmg-page-title kpmg-page-title--center" data-widget-slot="page_heading">${heading}</h3>
+          <p class="kpmg-page-desc" data-widget-slot="page_desc">${desc}</p>
           <div class="kpmg-dual-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap:40px 30px; align-items:start;">
             <div data-widget-slot="crp_rating_lines" style="padding:6px 0;">${renderCrpRatingLines(lang)}</div>
             <div data-widget-slot="crp_countries" style="padding:6px 0;">${renderSelectedCountriesCrpTable(lang)}</div>
@@ -1373,7 +1410,7 @@ function renderOverviewWaccHoriz(lang = "EN", showCta = false) {
 
   return `
         <div style="background:#fff; padding:0;">
-          ${renderCardHeader(dict.ov_wacc_title, "multiples", lang, showCta)}
+          ${renderCardHeader(dict.ov_wacc_title, "wacc", lang, showCta)}
           <svg viewBox="0 0 ${w} ${h}" style="width:100%; height:auto;">
             <!-- Axes -->
             <line x1="${pL}" y1="${pT}" x2="${pL}" y2="${pT + cH}" stroke="#CBD5E1" stroke-width="1"/>
@@ -1539,7 +1576,7 @@ function renderFullOverviewGrid(lang = "EN") {
     : `Capital market data as at ${dateStr}`;
   return `
         <div style="background:#fff; padding:0;">
-          <h3 class="kpmg-page-title" data-widget-slot="page_heading">${heading}</h3>
+          <h3 class="kpmg-page-title kpmg-page-title--center" data-widget-slot="page_heading">${heading}</h3>
           <div class="overview-dashboard-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap:32px 24px; box-sizing:border-box; width:100%;">
             <div class="overview-chart-card" data-widget-slot="ov_wacc">${renderOverviewWaccHoriz(lang, true)}</div>
             <div class="overview-chart-card" data-widget-slot="ov_multiples">${renderOverviewMultiplesHoriz(lang, true)}</div>
@@ -1843,18 +1880,22 @@ function updateGeneratedCode(renderedMarkup, chartTitle, templateId, sector, tem
   // Clean, standalone code snippet ready for AEM HTML / Embed Component
   const snippet = `<!-- KPMG Atlas Component: ${chartTitle} -->
 <!-- Ready to paste into AEM Embed / Custom HTML Component -->
-<div class="kpmg-atlas-chart-container" style="position:relative; max-width:100%; font-family:Inter, Arial, sans-serif; background:#fff; box-sizing:border-box;">
+<div class="kpmg-atlas-chart-container" style="position:relative; max-width:100%; font-family:'Open Sans', Arial, sans-serif; background:#fff; box-sizing:border-box;">
   <style>
-    .kpmg-atlas-chart-container { box-sizing: border-box; width: 100%; padding: 20px 16px; }
-    .kpmg-atlas-chart-container h3, .kpmg-chart-title { font-size: 16px !important; font-family: inherit !important; font-weight: 600 !important; color: #666666 !important; margin: 0 0 10px 0 !important; line-height: 1.35 !important; }
-    .kpmg-atlas-chart-container h3.kpmg-page-title, .kpmg-page-title { font-size: 20px !important; font-family: inherit !important; font-weight: 600 !important; color: #333333 !important; margin: 0 0 18px 0 !important; line-height: 1.35 !important; }
-    .kpmg-card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 0 0 10px 0; }
-    .kpmg-atlas-chart-container .kpmg-card-header h3.kpmg-chart-title, .kpmg-card-header .kpmg-chart-title { margin: 0 !important; flex: 1 1 160px; min-width: 0; }
-    .kpmg-cta-btn { display: inline-flex; align-items: center; justify-content: center; background: #1e49e2; color: #FFFFFF !important; text-decoration: none !important; font-size: 12px; font-weight: 600; line-height: 1.2; padding: 8px 20px 10px 20px; border-radius: 999px; white-space: nowrap; flex-shrink: 0; transition: background 0.15s ease; box-shadow: 0 1px 3px rgba(30, 73, 226, 0.22); }
-    .kpmg-cta-btn:hover { background: #1537b0; color: #FFFFFF !important; text-decoration: none !important; }
+    .kpmg-atlas-chart-container { --kpmg-heading-color: rgb(12, 35, 60); --kpmg-chart-title-color: rgb(102, 102, 102); --kpmg-cta-bg: #1e49e2; --kpmg-cta-bg-hover: #1537b0; --kpmg-cta-text: rgb(255, 255, 255); box-sizing: border-box; width: 100%; padding: 20px 16px; font-family: 'Open Sans', Arial, sans-serif; }
+    .kpmg-atlas-chart-container h3, .kpmg-chart-title { font-size: 16px !important; font-family: 'Open Sans', sans-serif !important; font-weight: 700 !important; font-style: normal !important; letter-spacing: normal !important; color: var(--kpmg-chart-title-color) !important; margin: 0 0 10px 0 !important; line-height: 1.5 !important; }
+    .kpmg-atlas-chart-container .overview-dashboard-grid h3, .overview-dashboard-grid .kpmg-chart-title { font-weight: 400 !important; }
+    .kpmg-atlas-chart-container h3.kpmg-page-title, .kpmg-page-title { font-size: 36px !important; font-family: 'Open Sans', sans-serif !important; font-weight: 700 !important; font-style: normal !important; letter-spacing: normal !important; color: var(--kpmg-heading-color) !important; margin: 0 0 24px 0 !important; line-height: 1.5 !important; }
+    .kpmg-atlas-chart-container h3.kpmg-page-title--center, .kpmg-page-title--center { text-align: center !important; }
+    .kpmg-atlas-chart-container h3.kpmg-page-title:has(+ .kpmg-page-desc), .kpmg-page-title:has(+ .kpmg-page-desc) { margin-bottom: 12px !important; }
+    .kpmg-atlas-chart-container p.kpmg-page-desc, .kpmg-page-desc { font-size: 16px !important; font-family: 'Open Sans', sans-serif !important; font-weight: 400 !important; font-style: normal !important; letter-spacing: normal !important; line-height: 1.5 !important; color: var(--kpmg-chart-title-color) !important; text-align: center !important; margin: 0 auto 32px auto !important; max-width: 960px; }
+    .kpmg-section-header { display: flex; align-items: center; justify-content: space-between; gap: 12px 16px; flex-wrap: wrap; margin: 0 0 28px 0; }
+    .kpmg-atlas-chart-container h5.kpmg-section-title, .kpmg-section-title { font-family: 'Open Sans', sans-serif !important; font-size: 20px !important; line-height: 1.5 !important; letter-spacing: normal !important; font-weight: 600 !important; font-style: normal !important; color: var(--kpmg-heading-color) !important; margin: 0 !important; flex: 1 1 160px; min-width: 0; }
+    .kpmg-cta-btn { display: inline-flex; align-items: center; justify-content: center; background: var(--kpmg-cta-bg); color: var(--kpmg-cta-text) !important; text-decoration: none !important; font-family: 'Open Sans', sans-serif; font-size: 16px; font-weight: 600; font-style: normal; letter-spacing: normal; line-height: 1.5; text-transform: uppercase; padding: 8px 20px 10px 20px; border-radius: 4px; white-space: nowrap; flex: 0 1 48%; min-width: 190px; box-sizing: border-box; transition: background 0.15s ease; }
+    .kpmg-cta-btn:hover { background: var(--kpmg-cta-bg-hover); color: var(--kpmg-cta-text) !important; text-decoration: none !important; }
     .overview-dashboard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 32px 24px; box-sizing: border-box; width: 100%; }
     .kpmg-dual-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 40px 30px; box-sizing: border-box; width: 100%; }
-    .overview-dashboard-grid > div, .overview-chart-card { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 10px; padding: 20px 18px; box-sizing: border-box; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04); }
+    .overview-dashboard-grid > div, .overview-chart-card { background: #FFFFFF; border: none; border-radius: 0; padding: 12px 0; box-sizing: border-box; box-shadow: none; }
     .kpmg-atlas-chart-container .atlas-table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 4px 0; line-height: 21px; }
     .kpmg-atlas-chart-container .atlas-table tr { line-height: 21px; }
     .kpmg-atlas-chart-container .atlas-table th { text-align: left; padding: 5px 8px; font-size: 11.5px; font-weight: 700; color: #666666; letter-spacing: 0.5px; text-transform: uppercase; border-bottom: 1.5px solid #CBD5E1; line-height: 21px; }
@@ -1863,13 +1904,16 @@ function updateGeneratedCode(renderedMarkup, chartTitle, templateId, sector, tem
     @media (max-width: 768px) {
       .kpmg-atlas-chart-container { padding: 16px 12px !important; }
       .overview-dashboard-grid, .kpmg-dual-grid { grid-template-columns: 1fr !important; gap: 20px !important; }
-      .overview-dashboard-grid > div, .overview-chart-card { padding: 16px 14px !important; border-radius: 8px; }
+      .overview-dashboard-grid > div, .overview-chart-card { padding: 8px 0 !important; border-radius: 0; }
+    }
+    @media (max-width: 600px) {
+      .kpmg-atlas-chart-container h3.kpmg-page-title, .kpmg-page-title { font-size: 26px !important; margin-bottom: 18px !important; }
+      .kpmg-section-header { gap: 10px 12px; margin-bottom: 20px; }
+      .kpmg-cta-btn { flex: 1 1 100%; width: 100%; min-width: 0; }
     }
     @media (max-width: 480px) {
       .kpmg-atlas-chart-container { padding: 12px 8px !important; }
-      .overview-dashboard-grid > div, .overview-chart-card { padding: 14px 10px !important; }
-      .kpmg-card-header { gap: 8px 10px; align-items: center; }
-      .kpmg-cta-btn { font-size: 11.5px; padding: 6px 12px; }
+      .overview-dashboard-grid > div, .overview-chart-card { padding: 6px 0 !important; }
     }
   </style>
   ${renderedMarkup}
@@ -2186,7 +2230,7 @@ export function getChartDetails(category, templateId, sector, lang = "EN") {
       break;
     case "mrp_full_page":
       title = dict.mrp_page_title;
-      subtitle = dict.mrp_page_subtitle;
+      subtitle = getMrpPageDescription(lang);
       renderedHtml = renderFullMrpPage(lang);
       break;
     case "crp_rating_lines":
@@ -2201,7 +2245,7 @@ export function getChartDetails(category, templateId, sector, lang = "EN") {
       break;
     case "crp_full_page":
       title = dict.crp_page_title;
-      subtitle = dict.crp_page_subtitle;
+      subtitle = getCrpPageDescription(lang);
       renderedHtml = renderFullCrpPage(lang);
       break;
     case "ov_wacc_horiz":
@@ -2263,18 +2307,22 @@ export function generateAemSnippetForReact(renderedMarkup, chartTitle, templateI
 
   const snippet = `<!-- KPMG Atlas Component: ${chartTitle} -->
 <!-- Ready to paste into AEM Embed / Custom HTML Component -->
-<div class="kpmg-atlas-chart-container" style="position:relative; max-width:100%; font-family:Inter, Arial, sans-serif; background:#fff; box-sizing:border-box;">
+<div class="kpmg-atlas-chart-container" style="position:relative; max-width:100%; font-family:'Open Sans', Arial, sans-serif; background:#fff; box-sizing:border-box;">
   <style>
-    .kpmg-atlas-chart-container { box-sizing: border-box; width: 100%; padding: 20px 16px; }
-    .kpmg-atlas-chart-container h3, .kpmg-chart-title { font-size: 16px !important; font-family: inherit !important; font-weight: 600 !important; color: #666666 !important; margin: 0 0 10px 0 !important; line-height: 1.35 !important; }
-    .kpmg-atlas-chart-container h3.kpmg-page-title, .kpmg-page-title { font-size: 20px !important; font-family: inherit !important; font-weight: 600 !important; color: #333333 !important; margin: 0 0 18px 0 !important; line-height: 1.35 !important; }
-    .kpmg-card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 0 0 10px 0; }
-    .kpmg-atlas-chart-container .kpmg-card-header h3.kpmg-chart-title, .kpmg-card-header .kpmg-chart-title { margin: 0 !important; flex: 1 1 160px; min-width: 0; }
-    .kpmg-cta-btn { display: inline-flex; align-items: center; justify-content: center; background: #1e49e2; color: #FFFFFF !important; text-decoration: none !important; font-size: 12px; font-weight: 600; line-height: 1.2; padding: 8px 20px 10px 20px; border-radius: 999px; white-space: nowrap; flex-shrink: 0; transition: background 0.15s ease; box-shadow: 0 1px 3px rgba(30, 73, 226, 0.22); }
-    .kpmg-cta-btn:hover { background: #1537b0; color: #FFFFFF !important; text-decoration: none !important; }
+    .kpmg-atlas-chart-container { --kpmg-heading-color: rgb(12, 35, 60); --kpmg-chart-title-color: rgb(102, 102, 102); --kpmg-cta-bg: #1e49e2; --kpmg-cta-bg-hover: #1537b0; --kpmg-cta-text: rgb(255, 255, 255); box-sizing: border-box; width: 100%; padding: 20px 16px; font-family: 'Open Sans', Arial, sans-serif; }
+    .kpmg-atlas-chart-container h3, .kpmg-chart-title { font-size: 16px !important; font-family: 'Open Sans', sans-serif !important; font-weight: 700 !important; font-style: normal !important; letter-spacing: normal !important; color: var(--kpmg-chart-title-color) !important; margin: 0 0 10px 0 !important; line-height: 1.5 !important; }
+    .kpmg-atlas-chart-container .overview-dashboard-grid h3, .overview-dashboard-grid .kpmg-chart-title { font-weight: 400 !important; }
+    .kpmg-atlas-chart-container h3.kpmg-page-title, .kpmg-page-title { font-size: 36px !important; font-family: 'Open Sans', sans-serif !important; font-weight: 700 !important; font-style: normal !important; letter-spacing: normal !important; color: var(--kpmg-heading-color) !important; margin: 0 0 24px 0 !important; line-height: 1.5 !important; }
+    .kpmg-atlas-chart-container h3.kpmg-page-title--center, .kpmg-page-title--center { text-align: center !important; }
+    .kpmg-atlas-chart-container h3.kpmg-page-title:has(+ .kpmg-page-desc), .kpmg-page-title:has(+ .kpmg-page-desc) { margin-bottom: 12px !important; }
+    .kpmg-atlas-chart-container p.kpmg-page-desc, .kpmg-page-desc { font-size: 16px !important; font-family: 'Open Sans', sans-serif !important; font-weight: 400 !important; font-style: normal !important; letter-spacing: normal !important; line-height: 1.5 !important; color: var(--kpmg-chart-title-color) !important; text-align: center !important; margin: 0 auto 32px auto !important; max-width: 960px; }
+    .kpmg-section-header { display: flex; align-items: center; justify-content: space-between; gap: 12px 16px; flex-wrap: wrap; margin: 0 0 28px 0; }
+    .kpmg-atlas-chart-container h5.kpmg-section-title, .kpmg-section-title { font-family: 'Open Sans', sans-serif !important; font-size: 20px !important; line-height: 1.5 !important; letter-spacing: normal !important; font-weight: 600 !important; font-style: normal !important; color: var(--kpmg-heading-color) !important; margin: 0 !important; flex: 1 1 160px; min-width: 0; }
+    .kpmg-cta-btn { display: inline-flex; align-items: center; justify-content: center; background: var(--kpmg-cta-bg); color: var(--kpmg-cta-text) !important; text-decoration: none !important; font-family: 'Open Sans', sans-serif; font-size: 16px; font-weight: 600; font-style: normal; letter-spacing: normal; line-height: 1.5; text-transform: uppercase; padding: 8px 20px 10px 20px; border-radius: 4px; white-space: nowrap; flex: 0 1 48%; min-width: 190px; box-sizing: border-box; transition: background 0.15s ease; }
+    .kpmg-cta-btn:hover { background: var(--kpmg-cta-bg-hover); color: var(--kpmg-cta-text) !important; text-decoration: none !important; }
     .overview-dashboard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 32px 24px; box-sizing: border-box; width: 100%; }
     .kpmg-dual-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 40px 30px; box-sizing: border-box; width: 100%; }
-    .overview-dashboard-grid > div, .overview-chart-card { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 10px; padding: 20px 18px; box-sizing: border-box; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04); }
+    .overview-dashboard-grid > div, .overview-chart-card { background: #FFFFFF; border: none; border-radius: 0; padding: 12px 0; box-sizing: border-box; box-shadow: none; }
     .kpmg-atlas-chart-container .atlas-table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 4px 0; line-height: 21px; }
     .kpmg-atlas-chart-container .atlas-table tr { line-height: 21px; }
     .kpmg-atlas-chart-container .atlas-table th { text-align: left; padding: 5px 8px; font-size: 11.5px; font-weight: 700; color: #666666; letter-spacing: 0.5px; text-transform: uppercase; border-bottom: 1.5px solid #CBD5E1; line-height: 21px; }
@@ -2283,13 +2331,16 @@ export function generateAemSnippetForReact(renderedMarkup, chartTitle, templateI
     @media (max-width: 768px) {
       .kpmg-atlas-chart-container { padding: 16px 12px !important; }
       .overview-dashboard-grid, .kpmg-dual-grid { grid-template-columns: 1fr !important; gap: 20px !important; }
-      .overview-dashboard-grid > div, .overview-chart-card { padding: 16px 14px !important; border-radius: 8px; }
+      .overview-dashboard-grid > div, .overview-chart-card { padding: 8px 0 !important; border-radius: 0; }
+    }
+    @media (max-width: 600px) {
+      .kpmg-atlas-chart-container h3.kpmg-page-title, .kpmg-page-title { font-size: 26px !important; margin-bottom: 18px !important; }
+      .kpmg-section-header { gap: 10px 12px; margin-bottom: 20px; }
+      .kpmg-cta-btn { flex: 1 1 100%; width: 100%; min-width: 0; }
     }
     @media (max-width: 480px) {
       .kpmg-atlas-chart-container { padding: 12px 8px !important; }
-      .overview-dashboard-grid > div, .overview-chart-card { padding: 14px 10px !important; }
-      .kpmg-card-header { gap: 8px 10px; align-items: center; }
-      .kpmg-cta-btn { font-size: 11.5px; padding: 6px 12px; }
+      .overview-dashboard-grid > div, .overview-chart-card { padding: 6px 0 !important; }
     }
   </style>
   ${renderedMarkup}

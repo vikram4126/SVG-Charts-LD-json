@@ -104,29 +104,34 @@ export function generateLiveAemSnippet({
      data-template="${templateId}"
      data-sector="${sector}"
      data-lang="${lang}"
-     style="position:relative; width:100%; font-family:Inter, Arial, sans-serif; background:#FFFFFF; margin:0 0 24px 0; padding:0; box-sizing:border-box;">
+     style="position:relative; width:100%; font-family:'Open Sans', Arial, sans-serif; background:#FFFFFF; margin:0 0 24px 0; padding:0; box-sizing:border-box;">
 
   <style>
-    #${uid} { font-family: Inter, Arial, sans-serif; color: #1E293B; }
-    #${uid} h3, #${uid} .kpmg-chart-title { font-size: 16px; margin: 0 0 10px 0; color: #666666; font-weight: 600; line-height: 1.35; }
-    #${uid} h3.kpmg-page-title, #${uid} .kpmg-page-title { font-size: 20px; margin: 0 0 18px 0; color: #333333; font-weight: 600; line-height: 1.35; }
-    #${uid} .kpmg-card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 0 0 10px 0; }
-    #${uid} .kpmg-card-header h3.kpmg-chart-title, #${uid} .kpmg-card-header .kpmg-chart-title { margin: 0; flex: 1 1 160px; min-width: 0; }
-    #${uid} .kpmg-cta-btn { display: inline-flex; align-items: center; justify-content: center; background: #1e49e2; color: #FFFFFF; text-decoration: none; font-size: 12px; font-weight: 600; line-height: 1.2; padding: 8px 20px 10px 20px; border-radius: 999px; white-space: nowrap; flex-shrink: 0; transition: background 0.15s ease; box-shadow: 0 1px 3px rgba(30, 73, 226, 0.22); }
-    #${uid} .kpmg-cta-btn:hover { background: #1537b0; color: #FFFFFF; text-decoration: none; }
+    #${uid} { --kpmg-heading-color: rgb(12, 35, 60); --kpmg-chart-title-color: rgb(102, 102, 102); --kpmg-cta-bg: #1e49e2; --kpmg-cta-bg-hover: #1537b0; --kpmg-cta-text: rgb(255, 255, 255); font-family: 'Open Sans', Arial, sans-serif; color: #1E293B; }
+    #${uid} h3, #${uid} .kpmg-chart-title { font-size: 16px; font-family: 'Open Sans', sans-serif; margin: 0 0 10px 0; color: var(--kpmg-chart-title-color); font-weight: 700; font-style: normal; letter-spacing: normal; line-height: 1.5; }
+    #${uid} .overview-dashboard-grid h3, #${uid} .overview-dashboard-grid .kpmg-chart-title { font-weight: 400; }
+    #${uid} h3.kpmg-page-title, #${uid} .kpmg-page-title { font-size: 36px; font-family: 'Open Sans', sans-serif; margin: 0 0 24px 0; color: var(--kpmg-heading-color); font-weight: 700; font-style: normal; letter-spacing: normal; line-height: 1.5; }
+    #${uid} h3.kpmg-page-title--center, #${uid} .kpmg-page-title--center { text-align: center; }
+    #${uid} h3.kpmg-page-title:has(+ .kpmg-page-desc), #${uid} .kpmg-page-title:has(+ .kpmg-page-desc) { margin-bottom: 12px; }
+    #${uid} p.kpmg-page-desc, #${uid} .kpmg-page-desc { font-size: 16px; font-family: 'Open Sans', sans-serif; font-weight: 400; font-style: normal; letter-spacing: normal; line-height: 1.5; color: var(--kpmg-chart-title-color); text-align: center; margin: 0 auto 32px auto; max-width: 960px; }
+    #${uid} .kpmg-section-header { display: flex; align-items: center; justify-content: space-between; gap: 12px 16px; flex-wrap: wrap; margin: 0 0 28px 0; }
+    #${uid} h5.kpmg-section-title, #${uid} .kpmg-section-title { font-family: 'Open Sans', sans-serif; font-size: 20px; line-height: 1.5; letter-spacing: normal; font-weight: 600; font-style: normal; color: var(--kpmg-heading-color); margin: 0; flex: 1 1 160px; min-width: 0; }
+    #${uid} .kpmg-cta-btn { display: inline-flex; align-items: center; justify-content: center; background: var(--kpmg-cta-bg); color: var(--kpmg-cta-text); text-decoration: none; font-family: 'Open Sans', sans-serif; font-size: 16px; font-weight: 600; font-style: normal; letter-spacing: normal; line-height: 1.5; text-transform: uppercase; padding: 8px 20px 10px 20px; border-radius: 4px; white-space: nowrap; flex: 0 1 48%; min-width: 190px; box-sizing: border-box; transition: background 0.15s ease; }
+    #${uid} .kpmg-cta-btn:hover { background: var(--kpmg-cta-bg-hover); color: var(--kpmg-cta-text); text-decoration: none; }
     #${uid} .overview-dashboard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 28px 24px; padding: 12px 0; }
     #${uid} .kpmg-dual-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 40px 30px; align-items: start; }
-    #${uid} .overview-chart-card { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 10px; padding: 20px 18px; box-sizing: border-box; }
+    #${uid} .overview-chart-card { background: #FFFFFF; border: none; border-radius: 0; padding: 12px 0; box-sizing: border-box; box-shadow: none; }
     @media (max-width: 900px) {
       #${uid} .overview-dashboard-grid, #${uid} .kpmg-dual-grid { gap: 20px; }
-      #${uid} .overview-chart-card { padding: 16px 14px; }
+      #${uid} .overview-chart-card { padding: 8px 0; }
     }
     @media (max-width: 600px) {
       #${uid} { padding: 8px 4px; }
+      #${uid} h3.kpmg-page-title, #${uid} .kpmg-page-title { font-size: 26px; margin-bottom: 18px; }
       #${uid} .overview-dashboard-grid, #${uid} .kpmg-dual-grid { grid-template-columns: 1fr; gap: 16px; padding: 6px 0; }
-      #${uid} .overview-chart-card { padding: 14px 10px; }
-      #${uid} .kpmg-card-header { gap: 8px 10px; align-items: center; }
-      #${uid} .kpmg-cta-btn { font-size: 11.5px; padding: 6px 12px; }
+      #${uid} .overview-chart-card { padding: 6px 0; border-radius: 0; }
+      #${uid} .kpmg-section-header { gap: 10px 12px; margin-bottom: 20px; }
+      #${uid} .kpmg-cta-btn { flex: 1 1 100%; width: 100%; min-width: 0; }
     }
     #${uid} .atlas-table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 4px 0; line-height: 21px; }
     #${uid} .atlas-table tr { line-height: 21px; }
@@ -194,18 +199,57 @@ export function generateLiveAemSnippet({
     function getLatestIsoDate(rows, field) {
       return (rows || []).reduce(function(m, r) { return (r[field] && r[field] > m) ? r[field] : m; }, "");
     }
+    function getLatestRow(rows, predicate, dateField) {
+      var df = dateField || "Date";
+      return (rows || []).reduce(function(best, r) {
+        if (predicate && !predicate(r)) return best;
+        var d = r && r[df];
+        if (!d) return best;
+        return (!best || d > best[df]) ? r : best;
+      }, null);
+    }
+    function fmtPageRate(val) {
+      if (val == null) return "";
+      return fmtNum(Number(val) * 100, 2) + (lang === "DE" ? " %" : "%");
+    }
+    function buildMrpPageDesc(mrpRows) {
+      var mrpRow = getLatestRow(mrpRows, function(r) { return r.MRP != null; });
+      var bzRow = getLatestRow(mrpRows, function(r) { return r.Basiszins != null; });
+      var mrpDate = fmtDateStr(mrpRow && mrpRow.Date);
+      var bzDate = fmtDateStr(bzRow && bzRow.Date);
+      var mrpPct = fmtPageRate(mrpRow && mrpRow.MRP);
+      var bzPct = fmtPageRate(bzRow && bzRow.Basiszins);
+      return lang === "DE"
+        ? ("Die von KPMG empfohlene Marktrisikoprämie für Deutschland zum " + mrpDate + " beträgt " + mrpPct + ". Der Basiszins für Deutschland zum " + bzDate + " beträgt " + bzPct + ".")
+        : ("The market risk premium for Germany proposed by KPMG as at " + mrpDate + " is " + mrpPct + ".");
+    }
+    function buildCrpPageDesc(lrpRows) {
+      var row =
+        getLatestRow(lrpRows, function(r) { return r.Rating === "BBB" && r.Median != null; }) ||
+        getLatestRow(lrpRows, function(r) { return r.Median != null; });
+      var dateStr = fmtDateStr(row && row.Date);
+      var rating = (row && row.Rating) || "BBB";
+      var premium = fmtPageRate(row && row.Median);
+      return lang === "DE"
+        ? ("Die von uns ermittelte durchschnittliche Länderrisikoprämie zum " + dateStr + " bei einem Rating von " + rating + " beträgt " + premium + ".")
+        : ("The average country risk premium determined by us as at " + dateStr + " for a " + rating + " rating is " + premium + ".");
+    }
     var OVERVIEW_CTAS = {
+      wacc: {
+        DE: { heading: "Kapitalkosten", label: "Branchendaten", url: "https://kpmg.com/de/de/dienstleistungen/advisory/deals-und-performance/kapitalkosten-und-multiplikatoren.html#branchen" },
+        EN: { heading: "Cost of capital", label: "Industry data", url: "https://kpmg.com/de/en/services/advisory/deals-and-performance/cost-of-capital-and-multiples.html#industries" }
+      },
       multiples: {
-        DE: { label: "Zu den Branchendaten", url: "https://kpmg.com/de/de/dienstleistungen/advisory/deals-und-performance/kapitalkosten-und-multiplikatoren.html#branchen" },
-        EN: { label: "Go to Industry Data", url: "https://kpmg.com/de/en/services/advisory/deals-and-performance/cost-of-capital-and-multiples.html#industries" }
+        DE: { heading: "Marktmultiplikatoren", label: "Branchendaten", url: "https://kpmg.com/de/de/dienstleistungen/advisory/deals-und-performance/kapitalkosten-und-multiplikatoren.html#branchen" },
+        EN: { heading: "Multiples", label: "Industry data", url: "https://kpmg.com/de/en/services/advisory/deals-and-performance/cost-of-capital-and-multiples.html#industries" }
       },
       mrp: {
-        DE: { label: "Zu den Marktdaten", url: "https://kpmg.com/de/de/dienstleistungen/advisory/deals-und-performance/marktrisikopraemie-und-basiszins.html" },
-        EN: { label: "Go to Market Data", url: "https://kpmg.com/de/en/services/advisory/deals-and-performance/market-risk-premium.html" }
+        DE: { heading: "Marktrisikoprämie", label: "Marktdaten", url: "https://kpmg.com/de/de/dienstleistungen/advisory/deals-und-performance/marktrisikopraemie-und-basiszins.html" },
+        EN: { heading: "Market risk premium", label: "Market data", url: "https://kpmg.com/de/en/services/advisory/deals-and-performance/market-risk-premium.html" }
       },
       crp: {
-        DE: { label: "Zu den Länderdaten", url: "https://kpmg.com/de/de/dienstleistungen/advisory/deals-und-performance/laenderrisikopraemie.html" },
-        EN: { label: "Go to Country Data", url: "https://kpmg.com/de/en/services/advisory/deals-and-performance/country-risk-premium.html" }
+        DE: { heading: "Länderrisikoprämie", label: "Länderdaten", url: "https://kpmg.com/de/de/dienstleistungen/advisory/deals-und-performance/laenderrisikopraemie.html" },
+        EN: { heading: "Country risk premium", label: "Country data", url: "https://kpmg.com/de/en/services/advisory/deals-and-performance/country-risk-premium.html" }
       }
     };
     function renderCardHeader(titleText, ctaKey, showCta) {
@@ -213,10 +257,11 @@ export function generateLiveAemSnippet({
         return '<h3 class="kpmg-chart-title">' + titleText + '</h3>';
       }
       var cta = OVERVIEW_CTAS[ctaKey][lang === "DE" ? "DE" : "EN"];
-      return '<div class="kpmg-card-header">' +
-        '<h3 class="kpmg-chart-title">' + titleText + '</h3>' +
+      return '<div class="kpmg-section-header">' +
+        '<h5 class="kpmg-section-title">' + cta.heading + '</h5>' +
         '<a class="kpmg-cta-btn" href="' + cta.url + '">' + cta.label + '</a>' +
-      '</div>';
+      '</div>' +
+      '<h3 class="kpmg-chart-title">' + titleText + '</h3>';
     }
     function escapeXml(str) {
       if (!str) return "";
@@ -306,9 +351,9 @@ export function generateLiveAemSnippet({
                '<text x="' + scaleX(i) + '" y="' + (pT + cH + 29) + '" fill="#666" font-size="10" text-anchor="middle">' + (parts[1] || "") + '</text>';
       }).join("");
 
-      var medianLabel = lang === "DE" ? "Median des WACC" : "Median of WACC";
-      var rangeLabel = lang === "DE" ? "Bandbreite des WACC" : "Range of WACC";
-      var titleText = sector + " - " + (lang === "DE" ? "WACC im Zeitverlauf" : "WACC Over Time");
+      var medianLabel = lang === "DE" ? "WACC Median" : "Median of WACC";
+      var rangeLabel = lang === "DE" ? "WACC Bandbreite" : "Range of WACC";
+      var titleText = sector + " - " + (lang === "DE" ? "Gewichtete durchschnittliche Kapitalkosten (WACC) im Zeitverlauf" : "Weighted average cost of capital over time");
 
       var rangeHits = rows.map(function(r, i) {
         var qHeader = fmtDateQ(r.Date_Data);
@@ -354,7 +399,7 @@ export function generateLiveAemSnippet({
 
       var dObj = new Date(latest.Date_Data);
       var dateStr = (dObj.getDate() < 10 ? "0" : "") + dObj.getDate() + "." + ((dObj.getMonth() + 1) < 10 ? "0" : "") + (dObj.getMonth() + 1) + "." + dObj.getFullYear();
-      var tableTitle = sector + " - " + (lang === "DE" ? "Gewichtete durchschnittliche Kapitalkosten zum " : "Weighted Average Cost of Capital as of ") + dateStr;
+      var tableTitle = sector + " - " + (lang === "DE" ? "Gewichtete durchschnittliche Kapitalkosten (WACC) zum " : "Weighted average cost of capital as at ") + dateStr;
 
       return '<div style="background:#fff; padding:6px 0;">' +
         '<h3 class="kpmg-chart-title">' + tableTitle + '</h3>' +
@@ -362,11 +407,11 @@ export function generateLiveAemSnippet({
           '<thead><tr><th colspan="2" style="color:#333; font-size:12.5px; font-weight:700; text-transform:none;">' + (lang === "DE" ? "Eigenkapitalkosten" : "Cost of Equity") + '</th></tr></thead>' +
           '<tbody>' +
             '<tr><td>' + (lang === "DE" ? "Basiszinssatz" : "Risk-free rate") + '</td><td class="num-col">' + fmtPct(latest.Rf) + '</td></tr>' +
-            '<tr><td>Unlevered Beta</td><td class="num-col">' + fmtNum(latest.UnlevBeta, 2) + '</td></tr>' +
-            '<tr><td>Debt Beta</td><td class="num-col">' + fmtNum(latest.BetaRelevered, 2) + '</td></tr>' +
+            '<tr><td>' + (lang === "DE" ? "Unverschuldetes Beta" : "Unlevered Beta") + '</td><td class="num-col">' + fmtNum(latest.UnlevBeta, 2) + '</td></tr>' +
+            '<tr><td>' + (lang === "DE" ? "Verschuldetes Beta" : "Debt Beta") + '</td><td class="num-col">' + fmtNum(latest.BetaRelevered, 2) + '</td></tr>' +
             '<tr><td>' + (lang === "DE" ? "Marktrisikoprämie" : "Market risk premium") + '</td><td class="num-col">' + fmtPct(latest.MRP) + '</td></tr>' +
             '<tr style="border-top:1px solid #CBD5E1;"><td>' + (lang === "DE" ? "Verschuldete Eigenkapitalkosten" : "Levered cost of equity") + '</td><td class="num-col">' + fmtPct(latest.LevCostOfEquity) + '</td></tr>' +
-            '<tr><td>' + (lang === "DE" ? "Eigenkapitalquote" : "Equity ratio") + '</td><td class="num-col">' + fmtPct(latest.Equity_ratio) + '</td></tr>' +
+            '<tr><td>' + (lang === "DE" ? "Durchschnittliche EK - Quote" : "Equity ratio") + '</td><td class="num-col">' + fmtPct(latest.Equity_ratio) + '</td></tr>' +
           '</tbody>' +
           '<thead><tr><th colspan="2" style="color:#333; font-size:12.5px; font-weight:700; text-transform:none;">' + (lang === "DE" ? "Fremdkapitalkosten" : "Cost of Debt") + '</th></tr></thead>' +
           '<tbody>' +
@@ -374,11 +419,11 @@ export function generateLiveAemSnippet({
             '<tr><td>Credit Spread</td><td class="num-col">' + fmtPct(latest.CreditSpread) + '</td></tr>' +
             '<tr><td>Tax Shield</td><td class="num-col">' + fmtPct(latest.TaxRate) + '</td></tr>' +
             '<tr style="border-top:1px solid #CBD5E1;"><td>' + (lang === "DE" ? "Fremdkapitalkosten" : "Cost of debt") + '</td><td class="num-col">' + fmtPct(latest.CostOfDebtAfterTax) + '</td></tr>' +
-            '<tr><td>' + (lang === "DE" ? "Fremdkapitalquote" : "Debt ratio") + '</td><td class="num-col">' + fmtPct(latest.Debt_ratio) + '</td></tr>' +
+            '<tr><td>' + (lang === "DE" ? "Durchschnittliche FK - Quote" : "Debt ratio") + '</td><td class="num-col">' + fmtPct(latest.Debt_ratio) + '</td></tr>' +
           '</tbody>' +
-          '<tfoot><tr style="border-top:1px solid #333; border-bottom:1px solid #333; font-weight:700;"><td style="color:#333; font-size:13px; font-weight:600; padding:5px 8px;">' + (lang === "DE" ? "Gewichtete durchschnittliche Kapitalkosten (WACC)" : "Weighted Average Cost of Capital (WACC)") + '</td><td class="num-col" style="font-size:13px; color:#333; font-weight:700; padding:5px 8px;">' + fmtPct(latest.WACC_Value_Median) + '</td></tr></tfoot>' +
+          '<tfoot><tr style="border-top:1px solid #333; border-bottom:1px solid #333; font-weight:700;"><td style="color:#333; font-size:13px; font-weight:600; padding:5px 8px;">' + (lang === "DE" ? "Gewichtete durchschnittliche Kapitalkosten (WACC)*" : "Weighted Average Cost of Capital (WACC)") + '</td><td class="num-col" style="font-size:13px; color:#333; font-weight:700; padding:5px 8px;">' + fmtPct(latest.WACC_Value_Median) + '</td></tr></tfoot>' +
         '</table>' +
-        '<p style="font-size:11px; color:#666; margin-top:14px; line-height:1.45;">' + (lang === "DE" ? "*Der WACC stellt den Median der einzelnen Unternehmens-WACCs dar." : "*WACC represents the median across individual peer companies.") + '</p>' +
+        '<p style="font-size:11px; color:#666; margin-top:14px; line-height:1.45;">' + (lang === "DE" ? "*Der WACC entspricht dem Median der WACCs der einzelnen Unternehmen innerhalb der ausgewählten Branche und lässt sich daher nicht direkt aus den in dieser Tabelle dargestellten Durchschnittswerten der einzelnen WACC-Komponenten ableiten." : "*WACC represents the median across individual peer companies.") + '</p>' +
       '</div>';
     }
 
@@ -399,7 +444,7 @@ export function generateLiveAemSnippet({
       }).join("");
 
       return '<div style="background:#fff; padding:6px 0;">' +
-        '<h3 class="kpmg-chart-title">' + sector + ' - ' + (lang === "DE" ? "Herkunft der Unternehmen" : "Origin of all companies included in the entire database") + '</h3>' +
+        '<h3 class="kpmg-chart-title">' + sector + ' - ' + (lang === "DE" ? "Herkunftsländer und die Anzahl der Unternehmen in der Vollversion" : "Origin of all companies included in the entire database") + '</h3>' +
         '<table class="atlas-table">' +
           '<thead><tr><th style="padding:5px 8px;">' + (lang === "DE" ? "Land" : "Country") + '</th><th style="text-align:right; padding:5px 8px;">' + (lang === "DE" ? "Anzahl Unternehmen" : "Number of Companies") + '</th></tr></thead>' +
           '<tbody>' + trs + '</tbody>' +
@@ -423,9 +468,9 @@ export function generateLiveAemSnippet({
       }).join("");
 
       return '<div style="background:#fff; padding:6px 0;">' +
-        '<h3 class="kpmg-chart-title">' + sector + ' - ' + (lang === "DE" ? "Teilsektoren" : "Sub-Sectors") + '</h3>' +
+        '<h3 class="kpmg-chart-title">' + sector + ' - ' + (lang === "DE" ? "Sub-Sektoren und die Anzahl der Unternehmen in der Vollversion" : "Sub-sectors included in the entire database") + '</h3>' +
         '<table class="atlas-table">' +
-          '<thead><tr><th style="padding:5px 8px;">' + (lang === "DE" ? "Teilsektor" : "Sub-Sector") + '</th><th style="text-align:right; padding:5px 8px;">' + (lang === "DE" ? "Anzahl Unternehmen" : "Number of Companies") + '</th></tr></thead>' +
+          '<thead><tr><th style="padding:5px 8px;">' + (lang === "DE" ? "Sub-Industrien" : "Sub-Industry") + '</th><th style="text-align:right; padding:5px 8px;">' + (lang === "DE" ? "Anzahl Unternehmen" : "Number of Companies") + '</th></tr></thead>' +
           '<tbody>' + trs + '</tbody>' +
         '</table></div>';
     }
@@ -461,7 +506,7 @@ export function generateLiveAemSnippet({
         var colW = cW / Math.max(rows.length - 1, 1);
         var totalTipLabel = lang === "DE" ? "Gesamtrendite" : "Total rate of return";
         var mrpTipLabel = lang === "DE" ? "Marktrisikoprämie" : "Market risk premium";
-        var rfTipLabel = lang === "DE" ? "Basiszinssatz" : "Risk-free rate";
+        var rfTipLabel = lang === "DE" ? "Basiszins" : "Risk-free rate";
         var tipHtml = "<div style='font-weight:700; color:#FFFFFF; margin-bottom:6px; font-size:12px;'>" + qHeader + "</div>" +
           "<div style='display:flex; align-items:center; gap:6px; font-size:11.5px; color:#E2E8F0; margin-bottom:4px;'><span style='display:inline-block; width:10px; height:10px; background:#00338D; border:1px solid #FFFFFF;'></span><span>" + totalTipLabel + ": <span style='color:#FFFFFF; font-weight:normal;'>" + fmtPct(r.Gesamtrendite) + "</span></span></div>" +
           "<div style='display:flex; align-items:center; gap:6px; font-size:11.5px; color:#E2E8F0; margin-bottom:4px;'><span style='display:inline-block; width:10px; height:10px; background:#00b8f5; border:1px solid #FFFFFF;'></span><span>" + mrpTipLabel + ": <span style='color:#FFFFFF; font-weight:normal;'>" + fmtPct(r.MRP) + "</span></span></div>" +
@@ -474,7 +519,7 @@ export function generateLiveAemSnippet({
 
       var totalLegendLabel = lang === "DE" ? "Gesamtrendite" : "Total rate of return";
       var mrpLegendLabel = lang === "DE" ? "Marktrisikoprämie" : "Market risk premium";
-      var rfLegendLabel = lang === "DE" ? "Basiszinssatz" : "Risk-free rate";
+      var rfLegendLabel = lang === "DE" ? "Basiszins" : "Risk-free rate";
       var legShift = lang === "DE" ? (w / 2 - 188) : (w / 2 - 206);
 
       var legend = '<g transform="translate(' + legShift + ', ' + (pT + cH + 48) + ')">' +
@@ -487,7 +532,7 @@ export function generateLiveAemSnippet({
       '</g>';
 
       return '<div style="background:#fff; padding:6px 0;">' +
-        renderCardHeader((lang === "DE" ? "Marktrisikoprämie, Basiszinssatz & Gesamtrendite" : "Total Return, Risk-Free Rate & MRP"), "mrp", showCta) +
+        renderCardHeader((lang === "DE" ? "Gesamtrendite, Basiszins und MRP für Deutschland im Zeitverlauf" : "Total rate of return, risk-free rate and market risk premium for Germany over time"), "mrp", showCta) +
         '<svg viewBox="0 0 ' + w + ' ' + h + '" style="width:100%; height:auto;">' +
           '<line x1="' + pL + '" y1="' + pT + '" x2="' + pL + '" y2="' + (pT + cH) + '" stroke="#CBD5E1" stroke-width="1"/>' +
           '<line x1="' + pL + '" y1="' + (pT + cH) + '" x2="' + (w - pR) + '" y2="' + (pT + cH) + '" stroke="#CBD5E1" stroke-width="1"/>' +
@@ -523,10 +568,9 @@ export function generateLiveAemSnippet({
       rows.forEach(function(r, i) {
         var x = scaleX(r.Tenure);
         var y = scaleY(r.BZ);
-        if (i === 0) { stepPath += "M " + x + " " + y; }
-        else { stepPath += " H " + x + " V " + y; }
+        stepPath += (i === 0 ? "M " : " L ") + x + " " + y;
 
-        var tipHtml = "<div style='font-weight:700; color:#FFFFFF; margin-bottom:5px; font-size:12px;'>" + r.Tenure + "</div><div style='display:flex; align-items:center; gap:6px; font-size:11.5px; color:#E2E8F0;'><span style='display:inline-block; width:10px; height:10px; background:#fd349c; border:1px solid #FFFFFF;'></span><span>" + (lang === "DE" ? "Basiszinssatz (gerundet): " : "Risk-free rate (rounded): ") + fmtPct(r.BZ) + "</span></div>";
+        var tipHtml = "<div style='font-weight:700; color:#FFFFFF; margin-bottom:5px; font-size:12px;'>" + r.Tenure + "</div><div style='display:flex; align-items:center; gap:6px; font-size:11.5px; color:#E2E8F0;'><span style='display:inline-block; width:10px; height:10px; background:#fd349c; border:1px solid #FFFFFF;'></span><span>" + (lang === "DE" ? "Laufzeitspezifischer Basiszins (gerundet): " : "Risk-free rate (rounded): ") + fmtPct(r.BZ) + "</span></div>";
         hitboxes += '<g class="has-tooltip tenure-pt" data-tooltip="' + tipHtml + '" style="cursor:pointer;">' +
                     '<rect x="' + (x - colW/2) + '" y="' + pT + '" width="' + colW + '" height="' + cH + '" fill="transparent"/>' +
                     '<circle class="tenure-glow" cx="' + x + '" cy="' + y + '" r="7" fill="#fd349c" opacity="0" pointer-events="none"/>' +
@@ -540,7 +584,7 @@ export function generateLiveAemSnippet({
       }
 
       return '<div style="background:#fff; padding:6px 0;">' +
-        '<h3 class="kpmg-chart-title">' + (lang === "DE" ? "Aktuelle Zinsstrukturkurve des Basiszinssatzes" : "Current Risk-Free Rate Step Curve") + '</h3>' +
+        '<h3 class="kpmg-chart-title">' + (lang === "DE" ? "Laufzeitspezifische Basiszinsen" : "Current risk-free rates") + '</h3>' +
         '<svg viewBox="0 0 ' + w + ' ' + h + '" style="width:100%; height:auto;">' +
           '<line x1="' + pL + '" y1="' + pT + '" x2="' + pL + '" y2="' + (pT + cH) + '" stroke="#CBD5E1" stroke-width="1"/>' +
           '<line x1="' + pL + '" y1="' + (pT + cH) + '" x2="' + (w - pR) + '" y2="' + (pT + cH) + '" stroke="#CBD5E1" stroke-width="1"/>' +
@@ -548,10 +592,10 @@ export function generateLiveAemSnippet({
           '<path d="' + stepPath + '" fill="none" stroke="#7213ea" stroke-width="2.5"/>' +
           hitboxes + xTicks +
           '<text x="' + (w/2) + '" y="' + (pT + cH + 32) + '" fill="#666" font-size="11" text-anchor="middle">' + (lang === "DE" ? "Laufzeit (in Jahren)" : "Tenure (in years)") + '</text>' +
-          '<text x="18" y="' + (pT + cH/2) + '" fill="#666" font-size="11" transform="rotate(-90 18 ' + (pT + cH/2) + ')" text-anchor="middle">' + (lang === "DE" ? "Basiszinssatz (in %)" : "Risk-free rate (in %)") + '</text>' +
-          '<g transform="translate(' + (w / 2 - 85) + ', ' + (pT + cH + 48) + ')">' +
+          '<text x="18" y="' + (pT + cH/2) + '" fill="#666" font-size="11" transform="rotate(-90 18 ' + (pT + cH/2) + ')" text-anchor="middle">' + (lang === "DE" ? "Basiszins" : "Risk-free rate") + '</text>' +
+          '<g transform="translate(' + (lang === "DE" ? (w / 2 - 115) : (w / 2 - 85)) + ', ' + (pT + cH + 48) + ')">' +
             '<line x1="0" y1="0" x2="26" y2="0" stroke="#7213ea" stroke-width="5"/>' +
-            '<text x="32" y="4" font-size="11" fill="#333">' + (lang === "DE" ? "Basiszinssatz (gerundet)" : "Risk-free rate (rounded)") + '</text>' +
+            '<text x="32" y="4" font-size="11" fill="#333">' + (lang === "DE" ? "Laufzeitspezifischer Basiszins (gerundet)" : "Risk-free rate (rounded)") + '</text>' +
           '</g>' +
         '</svg></div>';
     }
@@ -569,7 +613,7 @@ export function generateLiveAemSnippet({
       }).join("");
 
       return '<div style="background:#fff; padding:6px 0;">' +
-        '<h3 class="kpmg-chart-title">' + (lang === "DE" ? "Länderrisikoprämie ausgewählter Länder" : "Country Risk Premium of Selected Countries") + '</h3>' +
+        '<h3 class="kpmg-chart-title">' + (lang === "DE" ? "Länderrisikoprämien für ausgewählte Länder" : "Country risk premium for selected countries at current reporting date") + '</h3>' +
         '<table class="atlas-table">' +
           '<thead>' +
             '<tr><th style="padding:5px 8px;">Rating</th><th style="padding:5px 8px;">' + (lang === "DE" ? "Land" : "Country") + '</th><th style="text-align:right; padding:5px 8px;">6M</th><th style="text-align:right; padding:5px 8px;">1J</th><th style="text-align:right; padding:5px 8px;">2J</th></tr>' +
@@ -612,7 +656,7 @@ export function generateLiveAemSnippet({
       }).join("");
 
       return '<div style="background:#fff; padding:6px 0;">' +
-        '<h3 class="kpmg-chart-title">' + (lang === "DE" ? "Länderrisikoprämie im Zeitverlauf" : "Country Risk Premium Over Time") + '</h3>' +
+        '<h3 class="kpmg-chart-title">' + (lang === "DE" ? "Länderrisikoprämien für ausgewählte Ratings im Zeitverlauf" : "Country risk premium over time for countries with BBB rating codes") + '</h3>' +
         '<svg viewBox="0 0 ' + w + ' ' + h + '" style="width:100%; height:auto;">' +
           '<line x1="' + pL + '" y1="' + pT + '" x2="' + pL + '" y2="' + (pT + cH) + '" stroke="#CBD5E1" stroke-width="1"/>' +
           '<line x1="' + pL + '" y1="' + (pT + cH) + '" x2="' + (w - pR) + '" y2="' + (pT + cH) + '" stroke="#CBD5E1" stroke-width="1"/>' +
@@ -657,7 +701,7 @@ export function generateLiveAemSnippet({
       });
 
       return '<div style="background:#fff; padding:6px 0;">' +
-        renderCardHeader((lang === "DE" ? "Aktuelle Länderrisikoprämie nach Rating" : "Current country risk premium per rating"), "crp", showCta) +
+        renderCardHeader((lang === "DE" ? "Aktuelle Länderrisikoprämien je Rating" : "Current country risk premium per rating"), "crp", showCta) +
         '<svg viewBox="0 0 ' + w + ' ' + h + '" style="width:100%; height:auto;">' +
           gridLines + bars +
           '<g transform="translate(' + (w / 2 - (lang === "DE" ? 115 : 95)) + ', ' + (pT + cH + 40) + ')">' +
@@ -726,8 +770,8 @@ export function generateLiveAemSnippet({
       var colGroupW = cW / Math.max(dates.length, 1);
       var barW = Math.min(colGroupW * 0.35, 18);
 
-      var ebitLabel = lang === "DE" ? "Bandbreite der EBIT-Multiplikatoren" : "Range of EBIT multiples";
-      var ebitdaLabel = lang === "DE" ? "Bandbreite der EBITDA-Multiplikatoren" : "Range of EBITDA multiples";
+      var ebitLabel = lang === "DE" ? "EBIT Multiple Bandbreite" : "Range of EBIT multiples";
+      var ebitdaLabel = lang === "DE" ? "EBITDA Multiple Bandbreite" : "Range of EBITDA multiples";
 
       var bars = dates.map(function(d, i) {
         var cx = pL + (i + 0.5) * colGroupW;
@@ -760,14 +804,14 @@ export function generateLiveAemSnippet({
       }).join("");
 
       return '<div style="background:#fff; padding:6px 0;">' +
-        '<h3 class="kpmg-chart-title">' + sector + ' - ' + (lang === "DE" ? "Multiples im Zeitverlauf" : "Average multiples over time") + '</h3>' +
+        '<h3 class="kpmg-chart-title">' + sector + ' - ' + (lang === "DE" ? "Multiplikatoren im Zeitverlauf" : "Average multiples over time") + '</h3>' +
         '<svg viewBox="0 0 ' + w + ' ' + h + '" style="width:100%; height:auto;">' +
           '<line x1="' + pL + '" y1="' + pT + '" x2="' + pL + '" y2="' + (pT + cH) + '" stroke="#CBD5E1" stroke-width="1"/>' +
           '<line x1="' + pL + '" y1="' + (pT + cH) + '" x2="' + (w - pR) + '" y2="' + (pT + cH) + '" stroke="#CBD5E1" stroke-width="1"/>' +
           gridLines + bars + xLabels +
-          '<g transform="translate(' + (lang === "DE" ? w / 2 - 260 : w / 2 - 190) + ', ' + (pT + cH + 48) + ')">' +
+          '<g transform="translate(' + (lang === "DE" ? w / 2 - 175 : w / 2 - 190) + ', ' + (pT + cH + 48) + ')">' +
             '<rect x="0" y="-3" width="16" height="8" fill="#00338D"/><text x="22" y="4" font-size="11" fill="#333">' + ebitdaLabel + '</text>' +
-            '<rect x="' + (lang === "DE" ? 280 : 210) + '" y="-3" width="16" height="8" fill="#00b8f5"/><text x="' + (lang === "DE" ? 302 : 232) + '" y="4" font-size="11" fill="#333">' + ebitLabel + '</text>' +
+            '<rect x="' + (lang === "DE" ? 195 : 210) + '" y="-3" width="16" height="8" fill="#00b8f5"/><text x="' + (lang === "DE" ? 217 : 232) + '" y="4" font-size="11" fill="#333">' + ebitLabel + '</text>' +
           '</g>' +
         '</svg></div>';
     }
@@ -817,8 +861,8 @@ export function generateLiveAemSnippet({
                      '<text x="' + x + '" y="' + (h - pB + 16) + '" fill="#666" font-size="10.5" text-anchor="middle">' + fmtNum(v, 1) + ' x</text>';
       }
 
-      var ebitLabel = lang === "DE" ? "Bandbreite der EBIT-Multiplikatoren" : "Range of EBIT multiples";
-      var ebitdaLabel = lang === "DE" ? "Bandbreite der EBITDA-Multiplikatoren" : "Range of EBITDA multiples";
+      var ebitLabel = lang === "DE" ? "EBIT Multiple Bandbreite" : "Range of EBIT multiples";
+      var ebitdaLabel = lang === "DE" ? "EBITDA Multiple Bandbreite" : "Range of EBITDA multiples";
 
       var bars = "";
       horizons.forEach(function(hItem, idx) {
@@ -845,7 +889,7 @@ export function generateLiveAemSnippet({
         }
       });
 
-      var titleText = sector + " - " + (lang === "DE" ? "Multiples zum " : "Average multiples as at ") + (latestDate ? latestDate.split("T")[0] : "30/09/2026");
+      var titleText = sector + " - " + (lang === "DE" ? "Multiplikatoren zum " : "Average multiples as at ") + fmtDateStr(latestDate);
 
       return '<div style="background:#fff; padding:6px 0;">' +
         '<h3 class="kpmg-chart-title">' + titleText + '</h3>' +
@@ -853,9 +897,9 @@ export function generateLiveAemSnippet({
           '<line x1="' + pL + '" y1="' + pT + '" x2="' + pL + '" y2="' + (h - pB) + '" stroke="#CBD5E1" stroke-width="1"/>' +
           '<line x1="' + pL + '" y1="' + (h - pB) + '" x2="' + (pL + cW) + '" y2="' + (h - pB) + '" stroke="#CBD5E1" stroke-width="1"/>' +
           gridLines + bars +
-          '<g transform="translate(' + (lang === "DE" ? w / 2 - 260 : w / 2 - 190) + ', ' + (h - 15) + ')">' +
+          '<g transform="translate(' + (lang === "DE" ? w / 2 - 175 : w / 2 - 190) + ', ' + (h - 15) + ')">' +
             '<rect x="0" y="0" width="12" height="12" fill="#00338D"/><text x="18" y="10" font-size="11" fill="#333">' + ebitdaLabel + '</text>' +
-            '<rect x="' + (lang === "DE" ? 280 : 210) + '" y="0" width="12" height="12" fill="#00b8f5"/><text x="' + (lang === "DE" ? 298 : 228) + '" y="10" font-size="11" fill="#333">' + ebitLabel + '</text>' +
+            '<rect x="' + (lang === "DE" ? 195 : 210) + '" y="0" width="12" height="12" fill="#00b8f5"/><text x="' + (lang === "DE" ? 213 : 228) + '" y="10" font-size="11" fill="#333">' + ebitLabel + '</text>' +
           '</g>' +
         '</svg></div>';
     }
@@ -878,7 +922,7 @@ export function generateLiveAemSnippet({
       }
 
       var rowH = cH / Math.max(items.length, 1);
-      var rangeWaccLabel = lang === "DE" ? "Bandbreite des WACC" : "Range of WACC";
+      var rangeWaccLabel = lang === "DE" ? "WACC Bandbreite" : "Range of WACC";
       var bars = "";
       items.forEach(function(item, idx) {
         var y = pT + (idx + 0.5) * rowH;
@@ -890,7 +934,7 @@ export function generateLiveAemSnippet({
       });
 
       return '<div style="background:#fff; padding:6px 0;">' +
-        renderCardHeader((lang === "DE" ? "Aktuelle gewichtete durchschnittliche Kapitalkosten (WACC)" : "Current weighted average cost of capital (WACC)"), "multiples", showCta) +
+        renderCardHeader((lang === "DE" ? "Aktuell gewichtete durchschnittliche Kapitalkosten (WACC)" : "Current weighted average cost of capital (WACC)"), "wacc", showCta) +
         '<svg viewBox="0 0 ' + w + ' ' + h + '" style="width:100%; height:auto;">' +
           gridLines + bars +
           '<g transform="translate(' + (w / 2 - 80) + ', ' + (pT + cH + 40) + ')">' +
@@ -922,8 +966,8 @@ export function generateLiveAemSnippet({
                      '<text x="' + x + '" y="' + (pT + cH + 17) + '" fill="#666" font-size="10.5" text-anchor="middle">' + fmtNum(v, 1) + ' x</text>';
       }
 
-      var ebitLabel = lang === "DE" ? "Bandbreite der EBIT-Multiplikatoren" : "Range of EBIT multiples";
-      var ebitdaLabel = lang === "DE" ? "Bandbreite der EBITDA-Multiplikatoren" : "Range of EBITDA multiples";
+      var ebitLabel = lang === "DE" ? "EBIT Multiple Bandbreite" : "Range of EBIT multiples";
+      var ebitdaLabel = lang === "DE" ? "EBITDA Multiple Bandbreite" : "Range of EBITDA multiples";
 
       var rowH = cH / Math.max(sectors.length, 1);
       var bars = "";
@@ -946,12 +990,12 @@ export function generateLiveAemSnippet({
       });
 
       return '<div style="background:#fff; padding:6px 0;">' +
-        renderCardHeader((lang === "DE" ? "Aktuelle Bandbreiten der Branchenmultiplikatoren" : "Current Industry Multiple Ranges"), "multiples", showCta) +
+        renderCardHeader((lang === "DE" ? "Aktuelle Branchenmultiplikatoren" : "Current Industry Multiple Ranges"), "multiples", showCta) +
         '<svg viewBox="0 0 ' + w + ' ' + h + '" style="width:100%; height:auto;">' +
           gridLines + bars +
-          '<g transform="translate(' + (w / 2 - (lang === 'DE' ? 260 : 190)) + ', ' + (pT + cH + 42) + ')">' +
+          '<g transform="translate(' + (w / 2 - (lang === 'DE' ? 175 : 190)) + ', ' + (pT + cH + 42) + ')">' +
             '<rect x="0" y="-10" width="12" height="12" fill="#00b8f5"/><text x="18" y="0" fill="#666" font-size="11">' + ebitLabel + '</text>' +
-            '<rect x="' + (lang === "DE" ? 270 : 200) + '" y="-10" width="12" height="12" fill="#00338D"/><text x="' + (lang === "DE" ? 288 : 218) + '" y="0" fill="#666" font-size="11">' + ebitdaLabel + '</text>' +
+            '<rect x="' + (lang === "DE" ? 185 : 200) + '" y="-10" width="12" height="12" fill="#00338D"/><text x="' + (lang === "DE" ? 203 : 218) + '" y="0" fill="#666" font-size="11">' + ebitdaLabel + '</text>' +
           '</g>' +
         '</svg></div>';
     }
@@ -1239,17 +1283,21 @@ export function generateLiveAemSnippet({
         var mrpRows = resArr[0], bzRows = resArr[1];
         var mrpDateStr = fmtDateStr(getLatestIsoDate(mrpRows, "Date"));
         var mrpHeading = lang === "DE" ? ("Marktrisikoprämie zum " + mrpDateStr) : ("Market risk premium as at " + mrpDateStr);
+        var mrpDesc = buildMrpPageDesc(mrpRows);
         if (stage) {
           var hSlot = stage.querySelector('[data-widget-slot="page_heading"]');
+          var dSlot = stage.querySelector('[data-widget-slot="page_desc"]');
           var tSlot = stage.querySelector('[data-widget-slot="mrp_trend"]');
           var sSlot = stage.querySelector('[data-widget-slot="mrp_step"]');
           if (tSlot && sSlot) {
             if (hSlot) hSlot.textContent = mrpHeading;
+            if (dSlot) dSlot.textContent = mrpDesc;
             tSlot.innerHTML = buildMrp3Line(mrpRows, false);
             sSlot.innerHTML = buildTenureStepCurve(bzRows);
           } else {
             stage.innerHTML = '<div style="background:#fff; padding:0;">' +
-              '<h3 class="kpmg-page-title" data-widget-slot="page_heading">' + mrpHeading + '</h3>' +
+              '<h3 class="kpmg-page-title kpmg-page-title--center" data-widget-slot="page_heading">' + mrpHeading + '</h3>' +
+              '<p class="kpmg-page-desc" data-widget-slot="page_desc">' + mrpDesc + '</p>' +
               '<div class="kpmg-dual-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap:40px 30px; align-items:start;">' +
                 '<div data-widget-slot="mrp_trend" style="padding:6px 0;">' + buildMrp3Line(mrpRows, false) + '</div>' +
                 '<div data-widget-slot="mrp_step" style="padding:6px 0;">' + buildTenureStepCurve(bzRows) + '</div>' +
@@ -1273,17 +1321,21 @@ export function generateLiveAemSnippet({
         var lrpRows = resArr[0], ctryRows = resArr[1];
         var crpDateStr = fmtDateStr(getLatestIsoDate(lrpRows, "Date"));
         var crpHeading = lang === "DE" ? ("Länderrisikoprämien zum " + crpDateStr) : ("Country risk premia as at " + crpDateStr);
+        var crpDesc = buildCrpPageDesc(lrpRows);
         if (stage) {
           var hSlot = stage.querySelector('[data-widget-slot="page_heading"]');
+          var dSlot = stage.querySelector('[data-widget-slot="page_desc"]');
           var rSlot = stage.querySelector('[data-widget-slot="crp_rating_lines"]');
           var cSlot = stage.querySelector('[data-widget-slot="crp_countries"]');
           if (rSlot && cSlot) {
             if (hSlot) hSlot.textContent = crpHeading;
+            if (dSlot) dSlot.textContent = crpDesc;
             rSlot.innerHTML = buildCrpRatingLines(lrpRows);
             cSlot.innerHTML = buildCrpCountriesTable(ctryRows);
           } else {
             stage.innerHTML = '<div style="background:#fff; padding:0;">' +
-              '<h3 class="kpmg-page-title" data-widget-slot="page_heading">' + crpHeading + '</h3>' +
+              '<h3 class="kpmg-page-title kpmg-page-title--center" data-widget-slot="page_heading">' + crpHeading + '</h3>' +
+              '<p class="kpmg-page-desc" data-widget-slot="page_desc">' + crpDesc + '</p>' +
               '<div class="kpmg-dual-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap:40px 30px; align-items:start;">' +
                 '<div data-widget-slot="crp_rating_lines" style="padding:6px 0;">' + buildCrpRatingLines(lrpRows) + '</div>' +
                 '<div data-widget-slot="crp_countries" style="padding:6px 0;">' + buildCrpCountriesTable(ctryRows) + '</div>' +
@@ -1325,7 +1377,7 @@ export function generateLiveAemSnippet({
             crpSlot.innerHTML = buildOvCrpBars(crpRows, true);
           } else {
             stage.innerHTML = '<div style="background:#fff; padding:0;">' +
-              '<h3 class="kpmg-page-title" data-widget-slot="page_heading">' + ovHeading + '</h3>' +
+              '<h3 class="kpmg-page-title kpmg-page-title--center" data-widget-slot="page_heading">' + ovHeading + '</h3>' +
               '<div class="overview-dashboard-grid">' +
                 '<div class="overview-chart-card" data-widget-slot="ov_wacc">' + buildOvWaccHoriz(waccRows, true) + '</div>' +
                 '<div class="overview-chart-card" data-widget-slot="ov_multiples">' + buildOvMultiplesHoriz(multRows, true) + '</div>' +

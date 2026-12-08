@@ -251,18 +251,18 @@ export default function App() {
     }
 
     const styleBlock = `<style>
-      text { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
-      .kpmg-chart-title { font-size: 16px; font-weight: 600; fill: #666666; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+      text { font-family: "Open Sans", Arial, sans-serif; }
+      .kpmg-chart-title { font-size: 16px; font-weight: ${templateId === 'ov_full_grid' ? '400' : '700'}; font-style: normal; letter-spacing: normal; line-height: 1.5; fill: rgb(102, 102, 102); font-family: "Open Sans", Arial, sans-serif; }
     </style>`;
 
     let svgContent = '';
 
     if (templateId === 'ov_full_grid' && svgMatches.length === 4) {
       const titles = [
-        lang === 'DE' ? 'Aktuelle gewichtete durchschnittliche Kapitalkosten (WACC)' : 'Current weighted average cost of capital (WACC)',
-        lang === 'DE' ? 'Aktuelle Bandbreiten der Branchenmultiplikatoren' : 'Current Industry Multiple Ranges',
-        lang === 'DE' ? 'Marktrisikoprämie, Basiszinssatz & Gesamtrendite' : 'Total Return, Risk-Free Rate & MRP',
-        lang === 'DE' ? 'Aktuelle Länderrisikoprämie nach Rating' : 'Current country risk premium per rating'
+        lang === 'DE' ? 'Aktuell gewichtete durchschnittliche Kapitalkosten (WACC)' : 'Current weighted average cost of capital (WACC)',
+        lang === 'DE' ? 'Aktuelle Branchenmultiplikatoren' : 'Current Industry Multiple Ranges',
+        lang === 'DE' ? 'Gesamtrendite, Basiszins und MRP für Deutschland im Zeitverlauf' : 'Total Return, Risk-Free Rate & MRP',
+        lang === 'DE' ? 'Aktuelle Länderrisikoprämien je Rating' : 'Current country risk premium per rating'
       ];
 
       const extractInner = (svgStr) => {
@@ -277,7 +277,7 @@ export default function App() {
   <rect width="100%" height="100%" fill="#F8FAFC"/>
   <!-- Top Left: WACC -->
   <g transform="translate(20, 20)">
-    <rect width="640" height="400" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect width="640" height="400" fill="#FFFFFF"/>
     <text x="20" y="32" class="kpmg-chart-title">${titles[0].replace(/&/g, '&amp;')}</text>
     <g transform="translate(0, 35)">
       ${extractInner(svgMatches[0])}
@@ -285,7 +285,7 @@ export default function App() {
   </g>
   <!-- Top Right: Multiples -->
   <g transform="translate(700, 20)">
-    <rect width="640" height="400" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect width="640" height="400" fill="#FFFFFF"/>
     <text x="20" y="32" class="kpmg-chart-title">${titles[1].replace(/&/g, '&amp;')}</text>
     <g transform="translate(0, 35)">
       ${extractInner(svgMatches[1])}
@@ -293,7 +293,7 @@ export default function App() {
   </g>
   <!-- Bottom Left: MRP -->
   <g transform="translate(20, 450)">
-    <rect width="640" height="400" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect width="640" height="400" fill="#FFFFFF"/>
     <text x="20" y="32" class="kpmg-chart-title">${titles[2].replace(/&/g, '&amp;')}</text>
     <g transform="translate(0, 35)">
       ${extractInner(svgMatches[2])}
@@ -301,7 +301,7 @@ export default function App() {
   </g>
   <!-- Bottom Right: CRP -->
   <g transform="translate(700, 450)">
-    <rect width="640" height="400" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect width="640" height="400" fill="#FFFFFF"/>
     <text x="20" y="32" class="kpmg-chart-title">${titles[3].replace(/&/g, '&amp;')}</text>
     <g transform="translate(0, 35)">
       ${extractInner(svgMatches[3])}
