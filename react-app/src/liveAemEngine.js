@@ -133,10 +133,11 @@ export function generateLiveAemSnippet({
       #${uid} .kpmg-section-header { gap: 10px 12px; margin-bottom: 20px; }
       #${uid} .kpmg-cta-btn { flex: 1 1 100%; width: 100%; min-width: 0; }
     }
-    #${uid} .atlas-table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 4px 0; line-height: 21px; }
+    #${uid} .atlas-table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 4px 0; line-height: 21px; border-bottom: 1px solid #333333; }
     #${uid} .atlas-table tr { line-height: 21px; }
     #${uid} .atlas-table th { text-align: left; padding: 5px 8px; font-size: 11.5px; font-weight: 700; color: #666666; letter-spacing: 0.5px; text-transform: uppercase; border-bottom: 1.5px solid #CBD5E1; line-height: 21px; }
-    #${uid} .atlas-table td { padding: 5px 8px; border-bottom: 1px solid #F1F5F9; color: #333333; font-weight: 400; line-height: 21px; }
+    #${uid} .atlas-table td { padding: 5px 8px; border-bottom: 1px solid #E2E8F0; color: #333333; font-weight: 400; line-height: 21px; }
+    #${uid} .atlas-table tbody:last-child tr:last-child td, #${uid} .atlas-table tfoot tr:last-child td { border-bottom: 1px solid #333333; }
     #${uid} .atlas-table .num-col { text-align: right; font-weight: 400; color: #333333; line-height: 21px; }
     #${uid} .kpmg-loading-box { padding: 36px 20px; text-align: center; color: #64748B; font-size: 13px; display: flex; align-items: center; justify-content: center; gap: 10px; background: #F8FAFC; border-radius: 8px; border: 1px dashed #CBD5E1; }
     #${uid} .kpmg-spinner { width: 16px; height: 16px; border: 2px solid #CBD5E1; border-top-color: #00338D; border-radius: 50%; animation: kpmgSpin 0.8s linear infinite; display: inline-block; }
@@ -272,6 +273,52 @@ export function generateLiveAemSnippet({
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&apos;");
     }
+    function approxSvgTextWidth(text) {
+      var w = 0, s = String(text || "");
+      for (var i = 0; i < s.length; i++) {
+        var ch = s.charAt(i);
+        if ("ijlI.,:;!' ".indexOf(ch) !== -1) w += 3.0;
+        else if ("frt-()[]".indexOf(ch) !== -1) w += 4.2;
+        else if ("mwMWGOQ".indexOf(ch) !== -1) w += 8.6;
+        else if (ch >= "A" && ch <= "Z") w += 7.0;
+        else if ("ÄÖÜ".indexOf(ch) !== -1) w += 7.2;
+        else if (ch >= "0" && ch <= "9") w += 6.3;
+        else w += 6.1;
+      }
+      return w;
+    }
+    function buildCenteredSvgLegend(cfg) {
+      var swatch = cfg.swatch || "box";
+      var gap = cfg.gap || 22;
+      var textColor = cfg.textColor || "#333333";
+      var swW = swatch === "line" ? 24 : swatch === "band" ? 22 : 12;
+      var swGap = 6;
+      var widths = [], totalW = 0;
+      for (var i = 0; i < cfg.items.length; i++) {
+        var iw = swW + swGap + approxSvgTextWidth(cfg.items[i].label);
+        widths.push(iw);
+        totalW += iw + (i > 0 ? gap : 0);
+      }
+      var startX = Math.max(4, Math.round(cfg.centerX - totalW / 2));
+      var curX = 0, body = "";
+      for (var j = 0; j < cfg.items.length; j++) {
+        var it = cfg.items[j];
+        var x = Math.round(curX);
+        curX += widths[j] + gap;
+        var sym = "";
+        if (swatch === "line") {
+          sym = '<line x1="' + x + '" y1="0" x2="' + (x + swW) + '" y2="0" stroke="' + it.color + '" stroke-width="5"/>';
+        } else if (swatch === "band") {
+          var op = it.opacity != null ? (' fill-opacity="' + it.opacity + '"') : "";
+          sym = '<rect x="' + x + '" y="-3" width="' + swW + '" height="6" fill="' + it.color + '"' + op + '/>';
+        } else {
+          sym = '<rect x="' + x + '" y="-9" width="' + swW + '" height="' + swW + '" fill="' + it.color + '"/>';
+        }
+        var textY = (swatch === "line" || swatch === "band") ? 4 : 1;
+        body += sym + '<text x="' + (x + swW + swGap) + '" y="' + textY + '" font-size="11" fill="' + textColor + '">' + it.label + '</text>';
+      }
+      return '<g transform="translate(' + startX + ', ' + cfg.y + ')">' + body + '</g>';
+    }
 
     // Floating Tooltip Event Listeners
     container.addEventListener("mousemove", function(e) {
@@ -327,7 +374,7 @@ export function generateLiveAemSnippet({
       }).sort(function(a, b) { return a.Date_Data.localeCompare(b.Date_Data); });
       if (!rows.length) return "<p>Keine Daten für " + sector + "</p>";
 
-      var w = 640, h = 340, pL = 75, pR = 30, pT = 25, pB = 65;
+      var w = 640, h = 360, pL = 62, pR = 30, pT = 25, pB = 85;
       var cW = w - pL - pR, cH = h - pT - pB;
       var minVal = 0.04, maxVal = 0.12;
       var scaleX = function(i) { return pL + (i / (rows.length - 1)) * cW; };
@@ -337,7 +384,7 @@ export function generateLiveAemSnippet({
       for (var v = 0.04; v <= 0.1201; v += 0.01) {
         var y = scaleY(v);
         gridLines += '<line x1="' + pL + '" y1="' + y + '" x2="' + (w - pR) + '" y2="' + y + '" stroke="#E2E8F0" stroke-width="1"/>' +
-                     '<text x="' + (pL - 10) + '" y="' + (y + 4) + '" fill="#666" font-size="10.5" text-anchor="end">' + fmtNum(v * 100, 2) + ' %</text>';
+                     '<text x="' + (pL - 8) + '" y="' + (y + 4) + '" fill="#666" font-size="10.5" text-anchor="end">' + fmtNum(v * 100, 2) + ' %</text>';
       }
 
       var upperPts = rows.map(function(r, i) { return scaleX(i) + "," + scaleY(r.WACC_Value_Upper); }).join(" ");
@@ -382,11 +429,16 @@ export function generateLiveAemSnippet({
           '<path d="' + bandD + '" fill="#00b8f5" fill-opacity="0.80"/>' +
           '<path d="' + medD + '" fill="none" stroke="#00338D" stroke-width="2.5"/>' +
           rangeHits + medHits + xLabels +
-          '<g transform="translate(' + (w / 2 - 120) + ', ' + (pT + cH + 48) + ')">' +
-            '<rect x="0" y="-3" width="22" height="6" fill="#00338D"/><text x="28" y="3" font-size="11" fill="#333">' + medianLabel + '</text>' +
-            '<rect x="140" y="-3" width="22" height="6" fill="#00b8f5" fill-opacity="0.80"/><text x="168" y="3" font-size="11" fill="#333">' + rangeLabel + '</text>' +
-          '</g>' +
-          '<text x="18" y="' + (pT + cH/2) + '" fill="#666" font-size="11" transform="rotate(-90 18 ' + (pT + cH/2) + ')" text-anchor="middle">WACC (in %)</text>' +
+          buildCenteredSvgLegend({
+            centerX: pL + cW / 2,
+            y: pT + cH + 66,
+            swatch: "band",
+            items: [
+              { label: medianLabel, color: "#00338D" },
+              { label: rangeLabel, color: "#00b8f5", opacity: "0.80" }
+            ]
+          }) +
+          '<text x="9" y="' + (pT + cH/2) + '" fill="#666" font-size="11" transform="rotate(-90 9 ' + (pT + cH/2) + ')" text-anchor="middle">WACC (in %)</text>' +
         '</svg></div>';
     }
 
@@ -421,9 +473,9 @@ export function generateLiveAemSnippet({
             '<tr style="border-top:1px solid #CBD5E1;"><td>' + (lang === "DE" ? "Fremdkapitalkosten" : "Cost of debt") + '</td><td class="num-col">' + fmtPct(latest.CostOfDebtAfterTax) + '</td></tr>' +
             '<tr><td>' + (lang === "DE" ? "Durchschnittliche FK - Quote" : "Debt ratio") + '</td><td class="num-col">' + fmtPct(latest.Debt_ratio) + '</td></tr>' +
           '</tbody>' +
-          '<tfoot><tr style="border-top:1px solid #333; border-bottom:1px solid #333; font-weight:700;"><td style="color:#333; font-size:13px; font-weight:600; padding:5px 8px;">' + (lang === "DE" ? "Gewichtete durchschnittliche Kapitalkosten (WACC)*" : "Weighted Average Cost of Capital (WACC)") + '</td><td class="num-col" style="font-size:13px; color:#333; font-weight:700; padding:5px 8px;">' + fmtPct(latest.WACC_Value_Median) + '</td></tr></tfoot>' +
+          '<tfoot><tr style="border-top:1px solid #333; border-bottom:1px solid #333; font-weight:700;"><td style="color:#333; font-size:13px; font-weight:600; padding:5px 8px;">' + (lang === "DE" ? "Gewichtete durchschnittliche Kapitalkosten (WACC)*" : "Weighted Average Cost of Capital (WACC)*") + '</td><td class="num-col" style="font-size:13px; color:#333; font-weight:700; padding:5px 8px;">' + fmtPct(latest.WACC_Value_Median) + '</td></tr></tfoot>' +
         '</table>' +
-        '<p style="font-size:11px; color:#666; margin-top:14px; line-height:1.45;">' + (lang === "DE" ? "*Der WACC entspricht dem Median der WACCs der einzelnen Unternehmen innerhalb der ausgewählten Branche und lässt sich daher nicht direkt aus den in dieser Tabelle dargestellten Durchschnittswerten der einzelnen WACC-Komponenten ableiten." : "*WACC represents the median across individual peer companies.") + '</p>' +
+        '<p style="font-size:11px; color:#666; margin-top:14px; line-height:1.45;">' + (lang === "DE" ? "*Der WACC entspricht dem Median der WACCs der einzelnen Unternehmen innerhalb der ausgewählten Branche und lässt sich daher nicht direkt aus den in dieser Tabelle dargestellten Durchschnittswerten der einzelnen WACC-Komponenten ableiten." : "*The WACC represents the median of the individual company WACCs within the selected industry and therefore cannot be directly derived from the average values of the individual WACC components presented in this table.") + '</p>' +
       '</div>';
     }
 
@@ -477,7 +529,7 @@ export function generateLiveAemSnippet({
 
     function buildMrp3Line(liveRows, isDashboard, showCta) {
       var rows = (liveRows || []).slice().sort(function(a, b) { return (a.Date || "").localeCompare(b.Date || ""); });
-      var w = 640, h = 340, pL = 55, pR = 25, pT = 30, pB = 65;
+      var w = 640, h = 360, pL = 41, pR = 25, pT = 30, pB = 85;
       var cW = w - pL - pR, cH = h - pT - pB;
       var minVal = 0.0, maxVal = 0.12;
       var scaleX = function(i) { return pL + (i / Math.max(rows.length - 1, 1)) * cW; };
@@ -520,16 +572,17 @@ export function generateLiveAemSnippet({
       var totalLegendLabel = lang === "DE" ? "Gesamtrendite" : "Total rate of return";
       var mrpLegendLabel = lang === "DE" ? "Marktrisikoprämie" : "Market risk premium";
       var rfLegendLabel = lang === "DE" ? "Basiszins" : "Risk-free rate";
-      var legShift = lang === "DE" ? (w / 2 - 188) : (w / 2 - 206);
 
-      var legend = '<g transform="translate(' + legShift + ', ' + (pT + cH + 48) + ')">' +
-        '<line x1="0" y1="0" x2="26" y2="0" stroke="#00338D" stroke-width="5"/>' +
-        '<text x="32" y="4" font-size="11" fill="#333">' + totalLegendLabel + '</text>' +
-        '<line x1="' + (lang === "DE" ? 120 : 145) + '" y1="0" x2="' + (lang === "DE" ? 146 : 171) + '" y2="0" stroke="#00b8f5" stroke-width="5"/>' +
-        '<text x="' + (lang === "DE" ? 152 : 177) + '" y="4" font-size="11" fill="#333">' + mrpLegendLabel + '</text>' +
-        '<line x1="' + (lang === "DE" ? 270 : 305) + '" y1="0" x2="' + (lang === "DE" ? 296 : 331) + '" y2="0" stroke="#fd349c" stroke-width="5"/>' +
-        '<text x="' + (lang === "DE" ? 302 : 337) + '" y="4" font-size="11" fill="#333">' + rfLegendLabel + '</text>' +
-      '</g>';
+      var legend = buildCenteredSvgLegend({
+        centerX: pL + cW / 2,
+        y: pT + cH + 66,
+        swatch: "line",
+        items: [
+          { label: totalLegendLabel, color: "#00338D" },
+          { label: mrpLegendLabel, color: "#00b8f5" },
+          { label: rfLegendLabel, color: "#fd349c" }
+        ]
+      });
 
       return '<div style="background:#fff; padding:6px 0;">' +
         renderCardHeader((lang === "DE" ? "Gesamtrendite, Basiszins und MRP für Deutschland im Zeitverlauf" : "Total rate of return, risk-free rate and market risk premium for Germany over time"), "mrp", showCta) +
@@ -548,7 +601,7 @@ export function generateLiveAemSnippet({
 
     function buildTenureStepCurve(liveRows) {
       var rows = (liveRows || []).slice().sort(function(a, b) { return Number(a.Tenure) - Number(b.Tenure); });
-      var w = 640, h = 340, pL = 65, pR = 25, pT = 30, pB = 65;
+      var w = 640, h = 360, pL = 54, pR = 25, pT = 30, pB = 85;
       var cW = w - pL - pR, cH = h - pT - pB;
       var minVal = 0.024, maxVal = 0.036;
       var maxTenure = 30;
@@ -592,11 +645,13 @@ export function generateLiveAemSnippet({
           '<path d="' + stepPath + '" fill="none" stroke="#7213ea" stroke-width="2.5"/>' +
           hitboxes + xTicks +
           '<text x="' + (w/2) + '" y="' + (pT + cH + 32) + '" fill="#666" font-size="11" text-anchor="middle">' + (lang === "DE" ? "Laufzeit (in Jahren)" : "Tenure (in years)") + '</text>' +
-          '<text x="18" y="' + (pT + cH/2) + '" fill="#666" font-size="11" transform="rotate(-90 18 ' + (pT + cH/2) + ')" text-anchor="middle">' + (lang === "DE" ? "Basiszins" : "Risk-free rate") + '</text>' +
-          '<g transform="translate(' + (lang === "DE" ? (w / 2 - 115) : (w / 2 - 85)) + ', ' + (pT + cH + 48) + ')">' +
-            '<line x1="0" y1="0" x2="26" y2="0" stroke="#7213ea" stroke-width="5"/>' +
-            '<text x="32" y="4" font-size="11" fill="#333">' + (lang === "DE" ? "Laufzeitspezifischer Basiszins (gerundet)" : "Risk-free rate (rounded)") + '</text>' +
-          '</g>' +
+          '<text x="9" y="' + (pT + cH/2) + '" fill="#666" font-size="11" transform="rotate(-90 9 ' + (pT + cH/2) + ')" text-anchor="middle">' + (lang === "DE" ? "Basiszins" : "Risk-free rate") + '</text>' +
+          buildCenteredSvgLegend({
+            centerX: pL + cW / 2,
+            y: pT + cH + 66,
+            swatch: "line",
+            items: [{ label: (lang === "DE" ? "Laufzeitspezifischer Basiszins (gerundet)" : "Risk-free rate (rounded)"), color: "#7213ea" }]
+          }) +
         '</svg></div>';
     }
 
@@ -628,7 +683,7 @@ export function generateLiveAemSnippet({
       (liveRows || []).forEach(function(r) { if (dates.indexOf(r.Date) === -1) dates.push(r.Date); });
       dates.sort();
 
-      var w = 640, h = 340, pL = 55, pR = 25, pT = 30, pB = 65;
+      var w = 640, h = 360, pL = 37, pR = 25, pT = 30, pB = 85;
       var cW = w - pL - pR, cH = h - pT - pB;
       var minVal = 0.006, maxVal = 0.020;
       var scaleX = function(i) { return pL + (i / Math.max(dates.length - 1, 1)) * cW; };
@@ -661,11 +716,16 @@ export function generateLiveAemSnippet({
           '<line x1="' + pL + '" y1="' + pT + '" x2="' + pL + '" y2="' + (pT + cH) + '" stroke="#CBD5E1" stroke-width="1"/>' +
           '<line x1="' + pL + '" y1="' + (pT + cH) + '" x2="' + (w - pR) + '" y2="' + (pT + cH) + '" stroke="#CBD5E1" stroke-width="1"/>' +
           gridLines + lines + xLabels +
-          '<g transform="translate(' + (w / 2 - 140) + ', ' + (pT + cH + 48) + ')">' +
-            '<line x1="0" y1="0" x2="26" y2="0" stroke="#00338D" stroke-width="5"/><text x="32" y="4" font-size="11" fill="#333">BBB-</text>' +
-            '<line x1="100" y1="0" x2="126" y2="0" stroke="#00b8f5" stroke-width="5"/><text x="132" y="4" font-size="11" fill="#333">BBB</text>' +
-            '<line x1="200" y1="0" x2="226" y2="0" stroke="#fd349c" stroke-width="5"/><text x="232" y="4" font-size="11" fill="#333">BBB+</text>' +
-          '</g>' +
+          buildCenteredSvgLegend({
+            centerX: pL + cW / 2,
+            y: pT + cH + 66,
+            swatch: "line",
+            items: [
+              { label: "BBB-", color: "#00338D" },
+              { label: "BBB", color: "#00b8f5" },
+              { label: "BBB+", color: "#fd349c" }
+            ]
+          }) +
         '</svg></div>';
     }
 
@@ -676,7 +736,7 @@ export function generateLiveAemSnippet({
         return order.indexOf(a.Rating) - order.indexOf(b.Rating);
       });
 
-      var w = 640, h = 330, pL = 60, pR = 30, pT = 25, pB = 55;
+      var w = 640, h = 352, pL = 38, pR = 30, pT = 25, pB = 77;
       var cW = w - pL - pR, cH = h - pT - pB;
       var maxX = 0.09;
       var scaleX = function(v) { return pL + (v / maxX) * cW; };
@@ -696,7 +756,7 @@ export function generateLiveAemSnippet({
         var y = pT + (idx + 0.5) * rowH;
         var x1 = scaleX(r.Min || 0), x2 = scaleX(r.Max || 0);
         var tipHtml = "<div style='font-weight:700; color:#FFFFFF; margin-bottom:5px; font-size:12px;'>" + r.Rating + "</div><div style='display:flex; align-items:center; gap:6px; font-size:11.5px; color:#E2E8F0;'><span style='display:inline-block; width:10px; height:10px; background:#00b8f5; border:1px solid #FFFFFF;'></span><span>" + crpLabel + " [" + fmtPct(r.Min) + ", " + fmtPct(r.Max) + "]</span></div>";
-        bars += '<text x="' + (pL - 12) + '" y="' + (y + 4) + '" fill="#666" font-size="12" font-weight="500" text-anchor="end">' + r.Rating + '</text>' +
+        bars += '<text x="' + (pL - 10) + '" y="' + (y + 4) + '" fill="#666" font-size="12" font-weight="500" text-anchor="end">' + r.Rating + '</text>' +
                 '<rect class="has-tooltip" data-tooltip="' + tipHtml + '" x="' + x1 + '" y="' + (y - 9) + '" width="' + Math.max(x2 - x1, 4) + '" height="18" fill="#00b8f5" style="cursor:pointer;"/>';
       });
 
@@ -704,9 +764,12 @@ export function generateLiveAemSnippet({
         renderCardHeader((lang === "DE" ? "Aktuelle Länderrisikoprämien je Rating" : "Current country risk premium per rating"), "crp", showCta) +
         '<svg viewBox="0 0 ' + w + ' ' + h + '" style="width:100%; height:auto;">' +
           gridLines + bars +
-          '<g transform="translate(' + (w / 2 - (lang === "DE" ? 115 : 95)) + ', ' + (pT + cH + 40) + ')">' +
-            '<rect x="0" y="-10" width="12" height="12" fill="#00b8f5"/><text x="18" y="0" fill="#666" font-size="11">' + crpLabel + '</text>' +
-          '</g>' +
+          buildCenteredSvgLegend({
+            centerX: pL + cW / 2,
+            y: pT + cH + 62,
+            textColor: "#666",
+            items: [{ label: crpLabel, color: "#00b8f5" }]
+          }) +
         '</svg></div>';
     }
 
@@ -718,7 +781,7 @@ export function generateLiveAemSnippet({
       sRows.forEach(function(r) { if (dates.indexOf(r.Date_Data) === -1) dates.push(r.Date_Data); });
       dates.sort();
 
-      var w = 620, h = 320, pL = 50, pR = 25, pT = 30, pB = 60;
+      var w = 620, h = 345, pL = 39, pR = 25, pT = 30, pB = 85;
       var cW = w - pL - pR, cH = h - pT - pB;
 
       var maxDataVal = 0;
@@ -809,10 +872,14 @@ export function generateLiveAemSnippet({
           '<line x1="' + pL + '" y1="' + pT + '" x2="' + pL + '" y2="' + (pT + cH) + '" stroke="#CBD5E1" stroke-width="1"/>' +
           '<line x1="' + pL + '" y1="' + (pT + cH) + '" x2="' + (w - pR) + '" y2="' + (pT + cH) + '" stroke="#CBD5E1" stroke-width="1"/>' +
           gridLines + bars + xLabels +
-          '<g transform="translate(' + (lang === "DE" ? w / 2 - 175 : w / 2 - 190) + ', ' + (pT + cH + 48) + ')">' +
-            '<rect x="0" y="-3" width="16" height="8" fill="#00338D"/><text x="22" y="4" font-size="11" fill="#333">' + ebitdaLabel + '</text>' +
-            '<rect x="' + (lang === "DE" ? 195 : 210) + '" y="-3" width="16" height="8" fill="#00b8f5"/><text x="' + (lang === "DE" ? 217 : 232) + '" y="4" font-size="11" fill="#333">' + ebitLabel + '</text>' +
-          '</g>' +
+          buildCenteredSvgLegend({
+            centerX: pL + cW / 2,
+            y: pT + cH + 66,
+            items: [
+              { label: ebitdaLabel, color: "#00338D" },
+              { label: ebitLabel, color: "#00b8f5" }
+            ]
+          }) +
         '</svg></div>';
     }
 
@@ -829,8 +896,8 @@ export function generateLiveAemSnippet({
         { label: lang === "DE" ? "Ist (2026)" : "Actual (2026)", date: "2026-12-31" }
       ];
 
-      var w = 620, h = 260;
-      var pL = 160, pR = 30, pT = 20, pB = 60;
+      var w = 620, h = 280;
+      var pL = lang === "DE" ? 118 : 134, pR = 30, pT = 20, pB = 80;
       var cW = w - pL - pR, cH = h - pT - pB;
 
       var maxDataX = 0;
@@ -872,7 +939,7 @@ export function generateLiveAemSnippet({
         var ebit = currentRows.find(function(r) { return r.Multiple_Name === "EBIT-Multiple" && (r.Multiple_Date || "").startsWith(hItem.date.slice(0,4)); }) ||
                    currentRows.find(function(r) { return r.Multiple_Name === "EBIT-Multiple"; });
 
-        bars += '<text x="' + (pL - 14) + '" y="' + (yCenter + 4) + '" fill="#333" font-size="11" font-weight="500" text-anchor="end">' + hItem.label + '</text>';
+        bars += '<text x="' + (pL - 10) + '" y="' + (yCenter + 4) + '" fill="#333" font-size="11" font-weight="500" text-anchor="end">' + hItem.label + '</text>';
 
         if (ebitda) {
           var x1 = scaleX(ebitda.Multiple_Value_Lower || 0);
@@ -897,10 +964,14 @@ export function generateLiveAemSnippet({
           '<line x1="' + pL + '" y1="' + pT + '" x2="' + pL + '" y2="' + (h - pB) + '" stroke="#CBD5E1" stroke-width="1"/>' +
           '<line x1="' + pL + '" y1="' + (h - pB) + '" x2="' + (pL + cW) + '" y2="' + (h - pB) + '" stroke="#CBD5E1" stroke-width="1"/>' +
           gridLines + bars +
-          '<g transform="translate(' + (lang === "DE" ? w / 2 - 175 : w / 2 - 190) + ', ' + (h - 15) + ')">' +
-            '<rect x="0" y="0" width="12" height="12" fill="#00338D"/><text x="18" y="10" font-size="11" fill="#333">' + ebitdaLabel + '</text>' +
-            '<rect x="' + (lang === "DE" ? 195 : 210) + '" y="0" width="12" height="12" fill="#00b8f5"/><text x="' + (lang === "DE" ? 213 : 228) + '" y="10" font-size="11" fill="#333">' + ebitLabel + '</text>' +
-          '</g>' +
+          buildCenteredSvgLegend({
+            centerX: pL + cW / 2,
+            y: h - 14,
+            items: [
+              { label: ebitdaLabel, color: "#00338D" },
+              { label: ebitLabel, color: "#00b8f5" }
+            ]
+          }) +
         '</svg></div>';
     }
 
@@ -908,7 +979,7 @@ export function generateLiveAemSnippet({
       var latestDate = (liveRows || []).reduce(function(m, r) { return (r.Date_Data && r.Date_Data > m) ? r.Date_Data : m; }, "");
       var items = (liveRows || []).filter(function(r) { return r.Date_Data === latestDate; });
 
-      var w = 640, h = 360, pL = 150, pR = 30, pT = 25, pB = 60;
+      var w = 640, h = 382, pL = lang === "DE" ? 130 : 140, pR = 30, pT = 25, pB = 82;
       var cW = w - pL - pR, cH = h - pT - pB;
       var minX = 0.05, maxX = 0.12;
       var scaleX = function(v) { return pL + ((v - minX) / (maxX - minX)) * cW; };
@@ -937,9 +1008,12 @@ export function generateLiveAemSnippet({
         renderCardHeader((lang === "DE" ? "Aktuell gewichtete durchschnittliche Kapitalkosten (WACC)" : "Current weighted average cost of capital (WACC)"), "wacc", showCta) +
         '<svg viewBox="0 0 ' + w + ' ' + h + '" style="width:100%; height:auto;">' +
           gridLines + bars +
-          '<g transform="translate(' + (w / 2 - 80) + ', ' + (pT + cH + 40) + ')">' +
-            '<rect x="0" y="-10" width="12" height="12" fill="#00338D"/><text x="18" y="0" fill="#666" font-size="11">' + rangeWaccLabel + '</text>' +
-          '</g>' +
+          buildCenteredSvgLegend({
+            centerX: pL + cW / 2,
+            y: pT + cH + 62,
+            textColor: "#666",
+            items: [{ label: rangeWaccLabel, color: "#00338D" }]
+          }) +
         '</svg></div>';
     }
 
@@ -953,7 +1027,7 @@ export function generateLiveAemSnippet({
         if (s && sectors.indexOf(s) === -1) sectors.push(s);
       });
 
-      var w = 640, h = 360, pL = 150, pR = 30, pT = 25, pB = 60;
+      var w = 640, h = 382, pL = lang === "DE" ? 130 : 140, pR = 30, pT = 25, pB = 82;
       var cW = w - pL - pR, cH = h - pT - pB;
       var maxX = 60.0;
       var scaleX = function(v) { return pL + (v / maxX) * cW; };
@@ -993,10 +1067,15 @@ export function generateLiveAemSnippet({
         renderCardHeader((lang === "DE" ? "Aktuelle Branchenmultiplikatoren" : "Current Industry Multiple Ranges"), "multiples", showCta) +
         '<svg viewBox="0 0 ' + w + ' ' + h + '" style="width:100%; height:auto;">' +
           gridLines + bars +
-          '<g transform="translate(' + (w / 2 - (lang === 'DE' ? 175 : 190)) + ', ' + (pT + cH + 42) + ')">' +
-            '<rect x="0" y="-10" width="12" height="12" fill="#00b8f5"/><text x="18" y="0" fill="#666" font-size="11">' + ebitLabel + '</text>' +
-            '<rect x="' + (lang === "DE" ? 185 : 200) + '" y="-10" width="12" height="12" fill="#00338D"/><text x="' + (lang === "DE" ? 203 : 218) + '" y="0" fill="#666" font-size="11">' + ebitdaLabel + '</text>' +
-          '</g>' +
+          buildCenteredSvgLegend({
+            centerX: pL + cW / 2,
+            y: pT + cH + 62,
+            textColor: "#666",
+            items: [
+              { label: ebitLabel, color: "#00b8f5" },
+              { label: ebitdaLabel, color: "#00338D" }
+            ]
+          }) +
         '</svg></div>';
     }
 

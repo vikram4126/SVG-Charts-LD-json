@@ -121,7 +121,7 @@ export const I18N = {
     credit_spread: "Credit Spread",
     tax_shield: "Tax Shield",
     debt_ratio: "Debt Ratio",
-    wacc_label: "Weighted Average Cost of Capital (WACC)",
+    wacc_label: "Weighted Average Cost of Capital (WACC)*",
     wacc_footnote: "*The WACC represents the median of the individual company WACCs within the selected industry and therefore cannot be directly derived from the average values of the individual WACC components presented in this table.",
     countries_title: "Origin of all companies included in the entire database",
     countries_subtitle: "Number of analyzed companies grouped by country of origin",
@@ -367,6 +367,43 @@ const escapeXml = (str) => {
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&apos;");
 };
+function approxSvgTextWidth(text) {
+  let w = 0;
+  for (const ch of String(text || "")) {
+    if ("ijlI.,:;!' ".includes(ch)) w += 3.0;
+    else if ("frt-()[]".includes(ch)) w += 4.2;
+    else if ("mwMWGOQ".includes(ch)) w += 8.6;
+    else if (ch >= "A" && ch <= "Z") w += 7.0;
+    else if ("ÄÖÜ".includes(ch)) w += 7.2;
+    else if (ch >= "0" && ch <= "9") w += 6.3;
+    else w += 6.1;
+  }
+  return w;
+}
+function buildCenteredSvgLegend({ centerX, y, items, swatch = "box", gap = 22, textColor = "#333333" }) {
+  const swW = swatch === "line" ? 24 : swatch === "band" ? 22 : 12;
+  const swGap = 6;
+  const widths = items.map(it => swW + swGap + approxSvgTextWidth(it.label));
+  const totalW = widths.reduce((s, v) => s + v, 0) + gap * Math.max(items.length - 1, 0);
+  const startX = Math.max(4, Math.round(centerX - totalW / 2));
+  let curX = 0;
+  const body = items.map((it, idx) => {
+    const x = Math.round(curX);
+    curX += widths[idx] + gap;
+    let sym = "";
+    if (swatch === "line") {
+      sym = `<line x1="${x}" y1="0" x2="${x + swW}" y2="0" stroke="${it.color}" stroke-width="5"/>`;
+    } else if (swatch === "band") {
+      const op = it.opacity != null ? ` fill-opacity="${it.opacity}"` : "";
+      sym = `<rect x="${x}" y="-3" width="${swW}" height="6" fill="${it.color}"${op}/>`;
+    } else {
+      sym = `<rect x="${x}" y="-9" width="${swW}" height="${swW}" fill="${it.color}"/>`;
+    }
+    const textY = (swatch === "line" || swatch === "band") ? 4 : 1;
+    return `${sym}<text x="${x + swW + swGap}" y="${textY}" font-size="11" fill="${textColor}">${it.label}</text>`;
+  }).join("");
+  return `<g transform="translate(${startX}, ${y})">${body}</g>`;
+}
 
 function onCategoryChange() {
   const cat = document.getElementById("categorySelect").value;
@@ -560,8 +597,8 @@ function renderWaccBandOverTime(sector, lang = "EN") {
   const rows = (DB.WACC_Values || []).filter(d => (d.Sector_name_EN === sector || d.Sector_name_DE === sector)).sort((a, b) => a.Date_Data.localeCompare(b.Date_Data));
   if (!rows.length) return `<p>No WACC data for ${sector}</p>`;
 
-  const w = 640, h = 340;
-  const pL = 75, pR = 30, pT = 25, pB = 65;
+  const w = 640, h = 360;
+  const pL = 62, pR = 30, pT = 25, pB = 85;
   const cW = w - pL - pR, cH = h - pT - pB;
 
   const minVal = 0.04, maxVal = 0.12; // 4.00% to 12.00% matching KPMG reference
@@ -573,7 +610,7 @@ function renderWaccBandOverTime(sector, lang = "EN") {
     const y = scaleY(v);
     gridLines += `
           <line x1="${pL}" y1="${y}" x2="${w - pR}" y2="${y}" stroke="#E2E8F0" stroke-width="1"/>
-          <text x="${pL - 10}" y="${y + 4}" fill="#666" font-size="10.5" text-anchor="end">${fmtNum(v * 100, 2, lang)} %</text>
+          <text x="${pL - 8}" y="${y + 4}" fill="#666" font-size="10.5" text-anchor="end">${fmtNum(v * 100, 2, lang)} %</text>
         `;
   }
 
@@ -593,14 +630,16 @@ function renderWaccBandOverTime(sector, lang = "EN") {
         `;
   }).join("");
 
-  const legend = `
-        <g transform="translate(${w / 2 - 120}, ${pT + cH + 48})">
-          <rect x="0" y="-3" width="22" height="6" fill="#00338D"/>
-          <text x="28" y="3" font-size="11" fill="#333" font-family="Inter, Arial, sans-serif">${(I18N[lang] || I18N.EN).median_wacc}</text>
-          <rect x="140" y="-3" width="22" height="6" fill="#00b8f5" fill-opacity="0.80"/>
-          <text x="168" y="3" font-size="11" fill="#333" font-family="Inter, Arial, sans-serif">${(I18N[lang] || I18N.EN).range_wacc}</text>
-        </g>
-      `;
+  const dict = I18N[lang] || I18N.EN;
+  const legend = buildCenteredSvgLegend({
+    centerX: pL + cW / 2,
+    y: pT + cH + 66,
+    swatch: "band",
+    items: [
+      { label: dict.median_wacc, color: "#00338D" },
+      { label: dict.range_wacc, color: "#00b8f5", opacity: "0.80" }
+    ]
+  });
 
   return `
         <div style="background:#fff; padding:6px 0;">
@@ -650,7 +689,7 @@ function renderWaccBandOverTime(sector, lang = "EN") {
             ${xLabels}
             ${legend}
             <!-- Rotated Y-axis label with plenty of clearance from percentage values -->
-            <text x="18" y="${pT + cH / 2}" fill="#666" font-size="11" transform="rotate(-90 18 ${pT + cH / 2})" text-anchor="middle">WACC (in %)</text>
+            <text x="9" y="${pT + cH / 2}" fill="#666" font-size="11" transform="rotate(-90 9 ${pT + cH / 2})" text-anchor="middle">WACC (in %)</text>
           </svg>
         </div>
       `;
@@ -659,13 +698,13 @@ function renderWaccBandOverTime(sector, lang = "EN") {
 // 2. Multiples Over Time Dual Columns
 function renderMultiplesColumnsOverTime(sector, lang = "EN") {
   const dict = I18N[lang] || I18N.EN;
-  const ebitLabel = lang === "DE" ? "Bandbreite der EBIT-Multiplikatoren" : "Range of EBIT multiples";
-  const ebitdaLabel = lang === "DE" ? "Bandbreite der EBITDA-Multiplikatoren" : "Range of EBITDA multiples";
+  const ebitLabel = lang === "DE" ? "EBIT Multiple Bandbreite" : "Range of EBIT multiples";
+  const ebitdaLabel = lang === "DE" ? "EBITDA Multiple Bandbreite" : "Range of EBITDA multiples";
   const allRows = (DB.Multiples_Values || []).filter(d => (d.Sector_name_EN === sector || d.Sector_name_DE === sector));
   const dates = [...new Set(allRows.map(d => d.Date_Data))].sort();
 
-  const w = 620, h = 320;
-  const pL = 50, pR = 25, pT = 30, pB = 60;
+  const w = 620, h = 345;
+  const pL = 39, pR = 25, pT = 30, pB = 85;
   const cW = w - pL - pR, cH = h - pT - pB;
 
   // Check max value for this sector
@@ -750,14 +789,14 @@ function renderMultiplesColumnsOverTime(sector, lang = "EN") {
         `;
   });
 
-  const legend = `
-        <g transform="translate(${lang === "DE" ? w / 2 - 260 : w / 2 - 190}, ${h - 15})">
-          <rect x="0" y="0" width="12" height="12" fill="#00338D"/>
-          <text x="18" y="10" font-size="11" fill="#333">${ebitdaLabel}</text>
-          <rect x="${lang === "DE" ? 280 : 210}" y="0" width="12" height="12" fill="#00b8f5"/>
-          <text x="${lang === "DE" ? 298 : 228}" y="10" font-size="11" fill="#333">${ebitLabel}</text>
-        </g>
-      `;
+  const legend = buildCenteredSvgLegend({
+    centerX: pL + cW / 2,
+    y: h - 14,
+    items: [
+      { label: ebitdaLabel, color: "#00338D" },
+      { label: ebitLabel, color: "#00b8f5" }
+    ]
+  });
 
   return `
         <div style="background:#fff; padding:6px 0;">
@@ -776,8 +815,8 @@ function renderMultiplesColumnsOverTime(sector, lang = "EN") {
 
 // 3. Multiples Forecast Horizon Bars
 function renderMultiplesForecastBars(sector, lang = "EN") {
-  const ebitLabel = lang === "DE" ? "Bandbreite der EBIT-Multiplikatoren" : "Range of EBIT multiples";
-  const ebitdaLabel = lang === "DE" ? "Bandbreite der EBITDA-Multiplikatoren" : "Range of EBITDA multiples";
+  const ebitLabel = lang === "DE" ? "EBIT Multiple Bandbreite" : "Range of EBIT multiples";
+  const ebitdaLabel = lang === "DE" ? "EBITDA Multiple Bandbreite" : "Range of EBITDA multiples";
   const allRows = (DB.Multiples_Values || []).filter(d => (d.Sector_name_EN === sector || d.Sector_name_DE === sector));
   const latestDate = allRows.reduce((m, r) => r.Date_Data > m ? r.Date_Data : m, "");
   const currentRows = allRows.filter(r => r.Date_Data === latestDate);
@@ -788,8 +827,8 @@ function renderMultiplesForecastBars(sector, lang = "EN") {
     { label: lang === "DE" ? "Ist (2026)" : "Actual (2026)", date: "2026-12-31" }
   ];
 
-  const w = 620, h = 260;
-  const pL = 160, pR = 30, pT = 20, pB = 60;
+  const w = 620, h = 280;
+  const pL = lang === "DE" ? 118 : 134, pR = 30, pT = 20, pB = 80;
   const cW = w - pL - pR, cH = h - pT - pB;
 
   // Check max value for current forecast rows
@@ -847,7 +886,7 @@ function renderMultiplesForecastBars(sector, lang = "EN") {
     const ebitda = currentRows.find(r => r.Multiple_Name === "EBITDA-Multiple" && (r.Multiple_Date || "").startsWith(hItem.date.slice(0, 4))) || currentRows.find(r => r.Multiple_Name === "EBITDA-Multiple");
     const ebit = currentRows.find(r => r.Multiple_Name === "EBIT-Multiple" && (r.Multiple_Date || "").startsWith(hItem.date.slice(0, 4))) || currentRows.find(r => r.Multiple_Name === "EBIT-Multiple");
 
-    bars += `<text x="${pL - 14}" y="${yCenter + 4}" fill="#333" font-size="11" font-weight="500" text-anchor="end">${hItem.label}</text>`;
+    bars += `<text x="${pL - 10}" y="${yCenter + 4}" fill="#333" font-size="11" font-weight="500" text-anchor="end">${hItem.label}</text>`;
 
     if (ebitda) {
       const x1 = scaleX(ebitda.Multiple_Value_Lower);
@@ -864,14 +903,14 @@ function renderMultiplesForecastBars(sector, lang = "EN") {
     }
   });
 
-  const legend = `
-        <g transform="translate(${lang === "DE" ? w / 2 - 260 : w / 2 - 190}, ${h - 15})">
-          <rect x="0" y="0" width="12" height="12" fill="#00338D"/>
-          <text x="18" y="10" font-size="11" fill="#333">${ebitdaLabel}</text>
-          <rect x="${lang === "DE" ? 280 : 210}" y="0" width="12" height="12" fill="#00b8f5"/>
-          <text x="${lang === "DE" ? 298 : 228}" y="10" font-size="11" fill="#333">${ebitLabel}</text>
-        </g>
-      `;
+  const legend = buildCenteredSvgLegend({
+    centerX: pL + cW / 2,
+    y: h - 14,
+    items: [
+      { label: ebitdaLabel, color: "#00338D" },
+      { label: ebitLabel, color: "#00b8f5" }
+    ]
+  });
 
   const barTitleSuffix = `${lang === "DE" ? "Multiplikatoren zum " : "Average multiples as at "}${fmtDateStr(latestDate, lang)}`;
   return `
@@ -1028,10 +1067,10 @@ function renderMrp3LineTrend(lang = "EN", isDashboard = false, showCta = false) 
   const dict = I18N[lang] || I18N.EN;
   const totalLabel = lang === "DE" ? "Gesamtrendite" : "Total rate of return";
   const mrpLabel = lang === "DE" ? "Marktrisikoprämie" : "Market risk premium";
-  const rfLabel = lang === "DE" ? "Basiszinssatz" : "Risk-free rate";
+  const rfLabel = lang === "DE" ? "Basiszins" : "Risk-free rate";
   const rows = DB.MRP_BZ || [];
-  const w = 640, h = 340;
-  const pL = 55, pR = 25, pT = 30, pB = 65;
+  const w = 640, h = 360;
+  const pL = 41, pR = 25, pT = 30, pB = 85;
   const cW = w - pL - pR, cH = h - pT - pB;
 
   const minVal = 0.02, maxVal = 0.10; // 2% to 10%
@@ -1079,16 +1118,16 @@ function renderMrp3LineTrend(lang = "EN", isDashboard = false, showCta = false) 
         `;
   }).join("");
 
-  const legend = `
-        <g transform="translate(${lang === "DE" ? w / 2 - 188 : w / 2 - 206}, ${pT + cH + 48})">
-          <line x1="0" y1="0" x2="26" y2="0" stroke="#00338D" stroke-width="5"/>
-          <text x="32" y="4" font-size="11" fill="#333">${totalLabel}</text>
-          <line x1="${lang === "DE" ? 120 : 145}" y1="0" x2="${lang === "DE" ? 146 : 171}" y2="0" stroke="#00b8f5" stroke-width="5"/>
-          <text x="${lang === "DE" ? 152 : 177}" y="4" font-size="11" fill="#333">${mrpLabel}</text>
-          <line x1="${lang === "DE" ? 270 : 305}" y1="0" x2="${lang === "DE" ? 296 : 331}" y2="0" stroke="#fd349c" stroke-width="5"/>
-          <text x="${lang === "DE" ? 302 : 337}" y="4" font-size="11" fill="#333">${rfLabel}</text>
-        </g>
-      `;
+  const legend = buildCenteredSvgLegend({
+    centerX: pL + cW / 2,
+    y: pT + cH + 66,
+    swatch: "line",
+    items: [
+      { label: totalLabel, color: "#00338D" },
+      { label: mrpLabel, color: "#00b8f5" },
+      { label: rfLabel, color: "#fd349c" }
+    ]
+  });
 
   return `
         <div style="background:#fff; padding:0;">
@@ -1136,8 +1175,8 @@ function renderTenureStepCurve(lang = "EN") {
   const tenureLabel = lang === "DE" ? "Laufzeit (in Jahren)" : "Tenure (in years)";
   const rfAxisLabel = lang === "DE" ? "Basiszins" : "Risk-free rate";
   const rows = [...(DB.BZ_CreditSpread || [])].sort((a, b) => Number(a.Tenure) - Number(b.Tenure));
-  const w = 640, h = 340;
-  const pL = 65, pR = 25, pT = 30, pB = 65;
+  const w = 640, h = 360;
+  const pL = 54, pR = 25, pT = 30, pB = 85;
   const cW = w - pL - pR, cH = h - pT - pB;
 
   const minVal = 0.024, maxVal = 0.036; // 2.4% to 3.6%
@@ -1181,12 +1220,14 @@ function renderTenureStepCurve(lang = "EN") {
     xTicks += `<text x="${scaleX(t)}" y="${pT + cH + 16}" fill="#666" font-size="9" text-anchor="middle">${t}</text>`;
   }
 
-  const legend = `
-        <g transform="translate(${lang === "DE" ? (w / 2 - 115) : (w / 2 - 85)}, ${pT + cH + 48})">
-          <line x1="0" y1="0" x2="26" y2="0" stroke="#7213ea" stroke-width="5"/>
-          <text x="32" y="4" font-size="11" fill="#333">${rfRoundedLabel}</text>
-        </g>
-      `;
+  const legend = buildCenteredSvgLegend({
+    centerX: pL + cW / 2,
+    y: pT + cH + 66,
+    swatch: "line",
+    items: [
+      { label: rfRoundedLabel, color: "#7213ea" }
+    ]
+  });
 
   return `
         <div style="background:#fff; padding:6px 0;">
@@ -1202,7 +1243,7 @@ function renderTenureStepCurve(lang = "EN") {
             ${xTicks}
             <text x="${w / 2}" y="${pT + cH + 32}" fill="#666" font-size="11" text-anchor="middle">${tenureLabel}</text>
             <!-- Left Y-axis Rotated Label -->
-            <text x="18" y="${pT + cH / 2}" fill="#666" font-size="11" transform="rotate(-90 18 ${pT + cH / 2})" text-anchor="middle">${rfAxisLabel}</text>
+            <text x="9" y="${pT + cH / 2}" fill="#666" font-size="11" transform="rotate(-90 9 ${pT + cH / 2})" text-anchor="middle">${rfAxisLabel}</text>
             ${legend}
           </svg>
         </div>
@@ -1216,8 +1257,8 @@ function renderCrpRatingLines(lang = "EN") {
   const ratings = ["BBB-", "BBB", "BBB+"];
   const dates = [...new Set(rows.map(d => d.Date))].sort();
 
-  const w = 640, h = 340;
-  const pL = 55, pR = 25, pT = 30, pB = 65;
+  const w = 640, h = 360;
+  const pL = 37, pR = 25, pT = 30, pB = 85;
   const cW = w - pL - pR, cH = h - pT - pB;
 
   const minVal = 0.006, maxVal = 0.020;
@@ -1274,16 +1315,16 @@ function renderCrpRatingLines(lang = "EN") {
         `;
   }).join("");
 
-  const legend = `
-        <g transform="translate(${w / 2 - 140}, ${pT + cH + 48})">
-          <line x1="0" y1="0" x2="26" y2="0" stroke="#00338D" stroke-width="5"/>
-          <text x="32" y="4" font-size="11" fill="#333">BBB-</text>
-          <line x1="100" y1="0" x2="126" y2="0" stroke="#00b8f5" stroke-width="5"/>
-          <text x="132" y="4" font-size="11" fill="#333">BBB</text>
-          <line x1="200" y1="0" x2="226" y2="0" stroke="#fd349c" stroke-width="5"/>
-          <text x="232" y="4" font-size="11" fill="#333">BBB+</text>
-        </g>
-      `;
+  const legend = buildCenteredSvgLegend({
+    centerX: pL + cW / 2,
+    y: pT + cH + 66,
+    swatch: "line",
+    items: [
+      { label: "BBB-", color: "#00338D" },
+      { label: "BBB", color: "#00b8f5" },
+      { label: "BBB+", color: "#fd349c" }
+    ]
+  });
 
   return `
         <div style="background:#fff; padding:6px 0;">
@@ -1321,7 +1362,7 @@ function renderSelectedCountriesCrpTable(lang = "EN") {
   return `
         <div style="background:#fff; padding:6px 0;">
           <h3 class="kpmg-chart-title">${(I18N[lang] || I18N.EN).crp_table_title}</h3>
-          <table class="atlas-table" style="border-bottom:1.5px solid #CBD5E1;">
+          <table class="atlas-table">
             <thead>
               <tr>
                 <th rowspan="2" style="vertical-align:bottom; padding:5px 8px; color:#666666; border-bottom:1.5px solid #CBD5E1;">RATING</th>
@@ -1368,8 +1409,8 @@ function renderOverviewWaccHoriz(lang = "EN", showCta = false) {
   const latestDate = (DB.WACC_Values || []).reduce((m, r) => r.Date_Data > m ? r.Date_Data : m, "");
   const items = (DB.WACC_Values || []).filter(r => r.Date_Data === latestDate);
 
-  const w = 640, h = 360;
-  const pL = 150, pR = 30, pT = 25, pB = 60;
+  const w = 640, h = 382;
+  const pL = lang === 'DE' ? 130 : 140, pR = 30, pT = 25, pB = 82;
   const cW = w - pL - pR, cH = h - pT - pB;
 
   const minX = 0.05, maxX = 0.12;
@@ -1401,12 +1442,12 @@ function renderOverviewWaccHoriz(lang = "EN", showCta = false) {
         `;
   });
 
-  const legend = `
-        <g transform="translate(${w / 2 - (lang === 'DE' ? 75 : 50)}, ${pT + cH + 42})">
-          <rect x="0" y="-10" width="12" height="12" fill="#00338D"/>
-          <text x="18" y="0" fill="#666" font-size="11" font-family="Inter, Arial, sans-serif">${rangeWaccLabel}</text>
-        </g>
-      `;
+  const legend = buildCenteredSvgLegend({
+    centerX: pL + cW / 2,
+    y: pT + cH + 62,
+    textColor: "#666",
+    items: [{ label: rangeWaccLabel, color: "#00338D" }]
+  });
 
   return `
         <div style="background:#fff; padding:0;">
@@ -1431,8 +1472,8 @@ function renderOverviewMultiplesHoriz(lang = "EN", showCta = false) {
   const secKey = lang === 'DE' ? 'Sector_name_DE' : 'Sector_name_EN';
   const sectors = [...new Set(allRows.map(r => r[secKey] || r.Sector_name_EN))];
 
-  const w = 640, h = 360;
-  const pL = 150, pR = 30, pT = 25, pB = 60;
+  const w = 640, h = 382;
+  const pL = lang === 'DE' ? 130 : 140, pR = 30, pT = 25, pB = 82;
   const cW = w - pL - pR, cH = h - pT - pB;
 
   const maxX = 60.0;
@@ -1448,8 +1489,8 @@ function renderOverviewMultiplesHoriz(lang = "EN", showCta = false) {
         `;
   }
 
-  const ebitLabel = lang === 'DE' ? 'Bandbreite der EBIT-Multiplikatoren' : 'Range of EBIT multiples';
-  const ebitdaLabel = lang === 'DE' ? 'Bandbreite der EBITDA-Multiplikatoren' : 'Range of EBITDA multiples';
+  const ebitLabel = lang === 'DE' ? 'EBIT Multiple Bandbreite' : 'Range of EBIT multiples';
+  const ebitdaLabel = lang === 'DE' ? 'EBITDA Multiple Bandbreite' : 'Range of EBITDA multiples';
 
   let bars = "";
   const rowH = cH / sectors.length;
@@ -1480,15 +1521,15 @@ function renderOverviewMultiplesHoriz(lang = "EN", showCta = false) {
     }
   });
 
-  const legend = `
-        <g transform="translate(${w / 2 - (lang === 'DE' ? 260 : 190)}, ${pT + cH + 42})">
-          <rect x="0" y="-10" width="12" height="12" fill="#00b8f5"/>
-          <text x="18" y="0" fill="#666" font-size="11" font-family="Inter, Arial, sans-serif">${ebitLabel}</text>
-          
-          <rect x="${lang === 'DE' ? 270 : 200}" y="-10" width="12" height="12" fill="#00338D"/>
-          <text x="${lang === 'DE' ? 288 : 218}" y="0" fill="#666" font-size="11" font-family="Inter, Arial, sans-serif">${ebitdaLabel}</text>
-        </g>
-      `;
+  const legend = buildCenteredSvgLegend({
+    centerX: pL + cW / 2,
+    y: pT + cH + 62,
+    textColor: "#666",
+    items: [
+      { label: ebitLabel, color: "#00b8f5" },
+      { label: ebitdaLabel, color: "#00338D" }
+    ]
+  });
 
   return `
         <div style="background:#fff; padding:0;">
@@ -1512,8 +1553,8 @@ function renderOverviewCrpBars(lang = "EN", showCta = false) {
   const order = ["CCC", "B", "BB", "BBB", "A", "AA"];
   const sortedRows = [...rows].sort((a, b) => order.indexOf(a.Rating) - order.indexOf(b.Rating));
 
-  const w = 640, h = 330;
-  const pL = 60, pR = 30, pT = 25, pB = 55;
+  const w = 640, h = 352;
+  const pL = 38, pR = 30, pT = 25, pB = 77;
   const cW = w - pL - pR, cH = h - pT - pB;
 
   const maxX = 0.09;
@@ -1540,17 +1581,17 @@ function renderOverviewCrpBars(lang = "EN", showCta = false) {
 
     const tipHtml = `&lt;div style='font-weight:700; color:#FFFFFF; margin-bottom:5px; font-size:12px;'&gt;${r.Rating}&lt;/div&gt;&lt;div style='display:flex; align-items:center; gap:6px; font-size:11.5px; color:#E2E8F0;'&gt;&lt;span style='display:inline-block; width:10px; height:10px; background:#00b8f5; border:1px solid #FFFFFF; border-radius:0px; box-sizing:border-box; flex-shrink:0;'&gt;&lt;/span&gt;&lt;span&gt;${crpLabel} &lt;span style='color:#FFFFFF; font-weight:normal;'&gt;[${fmtPct(r.Min)}, ${fmtPct(r.Max)}]&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;`;
     bars += `
-          <text x="${pL - 12}" y="${y + 4}" fill="#666666" font-size="12" font-weight="500" text-anchor="end">${r.Rating}</text>
+          <text x="${pL - 10}" y="${y + 4}" fill="#666666" font-size="12" font-weight="500" text-anchor="end">${r.Rating}</text>
           <rect class="has-tooltip" data-tooltip="${tipHtml}" x="${x1}" y="${y - 9}" width="${Math.max(x2 - x1, 4)}" height="18" fill="#00b8f5" style="cursor:pointer;"/>
         `;
   });
 
-  const legend = `
-        <g transform="translate(${w / 2 - (lang === 'DE' ? 115 : 95)}, ${pT + cH + 40})">
-          <rect x="0" y="-10" width="12" height="12" fill="#00b8f5"/>
-          <text x="18" y="0" fill="#666" font-size="11" font-family="Inter, Arial, sans-serif">${crpLabel}</text>
-        </g>
-      `;
+  const legend = buildCenteredSvgLegend({
+    centerX: pL + cW / 2,
+    y: pT + cH + 62,
+    textColor: "#666",
+    items: [{ label: crpLabel, color: "#00b8f5" }]
+  });
 
   return `
         <div style="background:#fff; padding:0;">
@@ -1896,11 +1937,12 @@ function updateGeneratedCode(renderedMarkup, chartTitle, templateId, sector, tem
     .overview-dashboard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 32px 24px; box-sizing: border-box; width: 100%; }
     .kpmg-dual-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 40px 30px; box-sizing: border-box; width: 100%; }
     .overview-dashboard-grid > div, .overview-chart-card { background: #FFFFFF; border: none; border-radius: 0; padding: 12px 0; box-sizing: border-box; box-shadow: none; }
-    .kpmg-atlas-chart-container .atlas-table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 4px 0; line-height: 21px; }
+    .kpmg-atlas-chart-container .atlas-table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 4px 0; line-height: 21px; border-bottom: 1px solid #333333; }
     .kpmg-atlas-chart-container .atlas-table tr { line-height: 21px; }
     .kpmg-atlas-chart-container .atlas-table th { text-align: left; padding: 5px 8px; font-size: 11.5px; font-weight: 700; color: #666666; letter-spacing: 0.5px; text-transform: uppercase; border-bottom: 1.5px solid #CBD5E1; line-height: 21px; }
-    .kpmg-atlas-chart-container .atlas-table td { padding: 5px 8px; border-bottom: 1px solid #F1F5F9; color: #333; font-weight: 400; line-height: 21px; }
-    .kpmg-atlas-chart-container .atlas-table .num-col { text-align: right; font-weight: 400; color: #333; line-height: 21px; }
+    .kpmg-atlas-chart-container .atlas-table td { padding: 5px 8px; border-bottom: 1px solid #E2E8F0; color: #333333; font-weight: 400; line-height: 21px; }
+    .kpmg-atlas-chart-container .atlas-table tbody:last-child tr:last-child td, .kpmg-atlas-chart-container .atlas-table tfoot tr:last-child td { border-bottom: 1px solid #333333; }
+    .kpmg-atlas-chart-container .atlas-table .num-col { text-align: right; font-weight: 400; color: #333333; line-height: 21px; }
     @media (max-width: 768px) {
       .kpmg-atlas-chart-container { padding: 16px 12px !important; }
       .overview-dashboard-grid, .kpmg-dual-grid { grid-template-columns: 1fr !important; gap: 20px !important; }
@@ -2323,11 +2365,12 @@ export function generateAemSnippetForReact(renderedMarkup, chartTitle, templateI
     .overview-dashboard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 32px 24px; box-sizing: border-box; width: 100%; }
     .kpmg-dual-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 40px 30px; box-sizing: border-box; width: 100%; }
     .overview-dashboard-grid > div, .overview-chart-card { background: #FFFFFF; border: none; border-radius: 0; padding: 12px 0; box-sizing: border-box; box-shadow: none; }
-    .kpmg-atlas-chart-container .atlas-table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 4px 0; line-height: 21px; }
+    .kpmg-atlas-chart-container .atlas-table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 4px 0; line-height: 21px; border-bottom: 1px solid #333333; }
     .kpmg-atlas-chart-container .atlas-table tr { line-height: 21px; }
     .kpmg-atlas-chart-container .atlas-table th { text-align: left; padding: 5px 8px; font-size: 11.5px; font-weight: 700; color: #666666; letter-spacing: 0.5px; text-transform: uppercase; border-bottom: 1.5px solid #CBD5E1; line-height: 21px; }
-    .kpmg-atlas-chart-container .atlas-table td { padding: 5px 8px; border-bottom: 1px solid #F1F5F9; color: #333; font-weight: 400; line-height: 21px; }
-    .kpmg-atlas-chart-container .atlas-table .num-col { text-align: right; font-weight: 400; color: #333; line-height: 21px; }
+    .kpmg-atlas-chart-container .atlas-table td { padding: 5px 8px; border-bottom: 1px solid #E2E8F0; color: #333333; font-weight: 400; line-height: 21px; }
+    .kpmg-atlas-chart-container .atlas-table tbody:last-child tr:last-child td, .kpmg-atlas-chart-container .atlas-table tfoot tr:last-child td { border-bottom: 1px solid #333333; }
+    .kpmg-atlas-chart-container .atlas-table .num-col { text-align: right; font-weight: 400; color: #333333; line-height: 21px; }
     @media (max-width: 768px) {
       .kpmg-atlas-chart-container { padding: 16px 12px !important; }
       .overview-dashboard-grid, .kpmg-dual-grid { grid-template-columns: 1fr !important; gap: 20px !important; }

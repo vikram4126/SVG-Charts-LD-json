@@ -846,6 +846,7 @@ body {
   font-size: 13px;
   margin: 4px 0;
   line-height: 21px;
+  border-bottom: 1px solid #333333;
 }
 
 .atlas-table tr {
@@ -866,10 +867,15 @@ body {
 
 .atlas-table td {
   padding: 5px 8px;
-  border-bottom: 1px solid #F1F5F9;
-  color: #333;
+  border-bottom: 1px solid #E2E8F0;
+  color: #333333;
   font-weight: 400;
   line-height: 21px;
+}
+
+.atlas-table tbody:last-child tr:last-child td,
+.atlas-table tfoot tr:last-child td {
+  border-bottom: 1px solid #333333;
 }
 
 .atlas-table tr:hover td {
